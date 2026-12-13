@@ -1,0 +1,57 @@
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+
+# Python packaging
+build/
+dist/
+*.egg-info/
+
+# Testing and code quality
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local datasets
+/data/
+/artifacts/
+
+# Local databases
+*.duckdb
+*.duckdb.wal
+*.sqlite3
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Frontend dependencies and builds
+node_modules/
+dist/
+.vite/
+
+# IDE configuration
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
