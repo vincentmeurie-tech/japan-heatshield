@@ -25,6 +25,10 @@ dev = [
     "build>=1.2",
 ]
 
+research = [
+    "openpyxl>=3.1.5,<4",
+]
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
