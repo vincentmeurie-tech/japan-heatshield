@@ -795,6 +795,20 @@ Related requirements:
 - FR-PRD-007
 - FR-EVL-002
 
+### Feature and target isolation
+
+Model input schemas must explicitly exclude the target
+column and any inadmissible target-derived information.
+
+Inference interfaces must receive feature representations
+without access to future observed outcomes.
+
+Evaluation targets must be associated with generated
+predictions only within the evaluation workflow.
+
+Admissible lagged outcome features require separate
+point-in-time availability verification.
+
 ## 16. DC-010: Dataset Version Manifest
 
 ### Purpose
@@ -996,6 +1010,17 @@ Raw source keys may differ from normalised keys.
 
 Multiple dataset versions require version-aware
 physical identities.
+
+Historical revisions of the same logical observation
+must remain distinguishable through version-aware
+physical identities.
+
+Point-in-time reconstruction requires retaining the
+historical value and availability metadata associated
+with each relevant revision.
+
+A latest-version snapshot alone is insufficient for
+historical information reconstruction.
 
 ### 19.2 Foreign keys
 

@@ -266,6 +266,20 @@ observations wherever possible.
 Coverage differences and unavailable predictions
 must be reported separately.
 
+### Prediction availability
+
+Model evaluation must report the proportion of eligible
+prediction requests producing valid predictions.
+
+Failed or unavailable predictions must not be silently
+excluded in a manner that favours a candidate model.
+
+Comparative metrics must be calculated on explicitly
+identified common evaluation observations.
+
+Performance on the common subset must be reported
+alongside prediction availability and failure patterns.
+
 ## 10. Point prediction metrics
 
 ### 10.1 Mean Absolute Error

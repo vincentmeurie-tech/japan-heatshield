@@ -330,6 +330,19 @@ $$
 \beta_0 + \beta^\top X_{g,t}
 $$
 
+The Poisson distribution may be extended to the
+boundary case lambda = 0, representing a degenerate
+distribution concentrated at zero.
+
+This case may arise in historical baseline models.
+
+Log-link Poisson regression with a finite linear
+predictor produces strictly positive rates.
+
+Zero-rate baseline predictions must be handled
+explicitly, including their implications for
+logarithmic scoring.
+
 ### 7.3 Population exposure
 
 Let $N_{g,t} > 0$ denote population exposure.
