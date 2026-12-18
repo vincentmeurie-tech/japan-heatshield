@@ -1,0 +1,1312 @@
+
+# Japan HeatShield: Data Contracts
+
+## 1. Purpose
+
+This document defines the preliminary canonical data
+contracts of Japan HeatShield.
+
+Data contracts establish structural, semantic, temporal
+and scientific guarantees between data producers and
+consumers.
+
+They translate system requirements and domain invariants
+into verifiable dataset constraints.
+
+These contracts are provisional until validated against
+actual institutional source data.
+
+Related documents:
+
+- project-charter.md
+- requirements.md
+- mathematical-framework.md
+- functional-decomposition.md
+- domain-model.md
+- architecture.md
+
+## 2. Contract principles
+
+Each data contract must document:
+
+- Contract identifier and schema version.
+- Dataset purpose and semantic definition.
+- Observation granularity.
+- Field definitions and logical data types.
+- Measurement units.
+- Nullability.
+- Primary and foreign keys.
+- Field-level and dataset-level constraints.
+- Temporal availability requirements.
+- Provenance requirements.
+- Validation and failure handling policies.
+
+Canonical schemas must remain distinguishable from
+source-specific file structures.
+
+Physical storage types will be selected after source
+inspection and implementation benchmarking.
+
+## 3. Logical type conventions
+
+| Logical type | Meaning |
+| --- | --- |
+| String | Unicode text |
+| Identifier | Non-empty canonical identifier |
+| Integer | Integer numerical value |
+| Float | Finite real numerical value |
+| Boolean | True or false |
+| Date | Calendar date |
+| Timestamp | Timezone-aware instant |
+| Enum | Value from a defined enumeration |
+| List[T] | Ordered collection of values of type T |
+| Object | Structured value with an explicit sub-schema |
+
+Nullability conventions:
+
+- Required: a non-null value must be present.
+- Nullable: an explicit null value is permitted.
+- Conditional: required under documented conditions.
+
+NaN and infinite numerical values must not silently
+be treated as valid finite observations.
+
+Boolean values must not be accepted as integer counts.
+
+Canonical text encoding is UTF-8.
+
+Source encodings must be detected or established
+explicitly during acquisition and parsing.
+
+## 4. Common temporal conventions
+
+Calendar observation periods use half-open intervals:
+
+$$
+I = [t_{\mathrm{start}}, t_{\mathrm{end}})
+$$
+
+With:
+
+$$
+t_{\mathrm{start}} < t_{\mathrm{end}}
+$$
+
+Japanese calendar dates are interpreted in Japan
+Standard Time where applicable.
+
+Technical timestamps must be timezone-aware and
+should be normalised to UTC.
+
+The following concepts remain distinct:
+
+| Field | Meaning |
+| --- | --- |
+| period_start | Start of observation or target period |
+| period_end_exclusive | Exclusive end of period |
+| reference_date | Statistical reference date |
+| available_at | Earliest established availability time |
+| ingested_at | Actual system acquisition time |
+| issued_at | Forecast issuance time |
+| generated_at | Actual result generation time |
+
+Unknown historical publication timestamps must not
+be silently replaced by statistical reference dates.
+
+Historical acquisition performed today does not
+establish historical information availability.
+
+Availability assumptions must be explicit, conservative
+and traceable to supporting evidence.
+
+## 5. Common observation status
+
+Candidate canonical observation statuses:
+
+| Status | Meaning |
+| --- | --- |
+| OBSERVED | Valid observed value |
+| MISSING | Expected observation unavailable |
+| NOT_COLLECTED | Outside established collection coverage |
+
+Invalid source records are handled through validation
+failure or quarantine rather than admitted as valid
+analytical observations.
+
+For a count observation:
+
+- OBSERVED requires a non-negative integer.
+- MISSING requires a null count.
+- NOT_COLLECTED requires a null count.
+
+Source-specific quality flags must be retained where
+scientifically relevant.
+
+The final status mapping depends on source inspection.
+
+## 6. Contract registry
+
+| ID | Contract |
+| --- | --- |
+| DC-001 | Raw Resource Manifest |
+| DC-002 | Prefecture Reference |
+| DC-003 | Emergency Transport Observation |
+| DC-004 | Weather Station Reference |
+| DC-005 | Weather Observation |
+| DC-006 | Demographic Profile |
+| DC-007 | WBGT Observation |
+| DC-008 | Weather Forecast |
+| DC-009 | Analytical Dataset |
+| DC-010 | Dataset Version Manifest |
+| DC-011 | Prediction Result |
+| DC-012 | Evaluation Result |
+
+All contracts initially have draft version 0.1.0.
+
+Unless otherwise specified, observation keys are
+defined within an immutable dataset version.
+
+Physical storage combining multiple versions must
+include the dataset version identifier in its keys.
+
+## 7. DC-001: Raw Resource Manifest
+
+### Purpose
+
+Document acquired original source resources and
+their integrity, availability and provenance.
+
+### Granularity
+
+One record per successfully registered acquisition
+of an original source resource.
+
+### Schema
+
+| Field | Type | Nullability |
+| --- | --- | --- |
+| acquisition_id | Identifier | Required |
+| resource_id | Identifier | Required |
+| source_id | Identifier | Required |
+| institution | String | Required |
+| source_url | String | Required |
+| original_filename | String | Required |
+| media_type | String | Nullable |
+| content_size_bytes | Integer | Required |
+| sha256 | String | Required |
+| ingested_at | Timestamp | Required |
+| available_at | Timestamp | Nullable |
+| availability_evidence | String | Nullable |
+| local_resource_path | String | Required |
+| usage_terms_reference | String | Nullable |
+
+### Primary key
+
+    acquisition_id
+
+### Constraints
+
+- content_size_bytes must be non-negative.
+- sha256 must contain exactly 64 hexadecimal characters.
+- Original resource bytes must remain unchanged.
+- The recorded checksum must match the stored content.
+- Resource paths must resolve within approved storage.
+- Source URLs must not contain embedded credentials.
+
+Distinct acquisitions may retrieve identical content.
+
+Content equality must remain distinguishable from
+acquisition identity.
+
+Failed acquisition attempts are recorded separately
+as execution or error records.
+
+Related requirements:
+
+- FR-DAQ-005
+- FR-DAQ-006
+- NFR-REP-003
+- NFR-SEC-001
+
+## 8. DC-002: Prefecture Reference
+
+### Purpose
+
+Provide canonical geographical identifiers for
+supported Japanese prefectures.
+
+### Granularity
+
+One record per prefecture in a reference version.
+
+### Schema
+
+| Field | Type | Nullability |
+| --- | --- | --- |
+| prefecture_code | Identifier | Required |
+| name_en | String | Required |
+| name_ja | String | Required |
+| area_km2 | Float | Nullable |
+| valid_from | Date | Nullable |
+| valid_to_exclusive | Date | Nullable |
+| reference_version | Identifier | Required |
+
+### Primary key
+
+    prefecture_code
+
+### Constraints
+
+- Prefecture codes must be unique within a version.
+- Leading zeros must be preserved.
+- Available area values must be strictly positive.
+- Known validity periods must be ordered.
+- Names and codes must correspond to the adopted
+  geographical reference scheme.
+
+The complete initial reference is expected to contain
+47 prefectures.
+
+The definitive coding scheme and historical boundary
+compatibility must be verified.
+
+National totals must not be represented as additional
+prefectures.
+
+Related invariants:
+
+- DI-003
+- DI-011
+
+## 9. DC-003: Emergency Transport Observation
+
+### Purpose
+
+Represent canonical FDMA heat-related emergency
+medical transport counts.
+
+### Granularity
+
+One total count per prefecture and observation period
+within an immutable dataset version.
+
+### Schema
+
+| Field | Type | Nullability |
+| --- | --- | --- |
+| prefecture_code | Identifier | Required |
+| period_start | Date | Required |
+| period_end_exclusive | Date | Required |
+| transport_count | Integer | Conditional |
+| observation_status | Enum | Required |
+| available_at | Timestamp | Nullable |
+| source_resource_id | Identifier | Required |
+| dataset_version_id | Identifier | Required |
+
+### Primary key
+
+    prefecture_code
+    period_start
+    period_end_exclusive
+
+### Foreign key
+
+    prefecture_code -> DC-002.prefecture_code
+
+### Constraints
+
+- Observation periods must have positive duration.
+- Observed counts must be non-negative integers.
+- Missing and uncollected counts must be null.
+- Duplicate canonical observation keys are invalid.
+- Reporting definitions must remain traceable.
+- Overlapping count periods must not be summed
+  without an established aggregation policy.
+
+Age categories, severity categories and other source
+reporting dimensions may require separate normalised
+relations before constructing canonical total counts.
+
+Published totals and component categories must not
+be double-counted.
+
+Daily observations remain the preferred resolution.
+
+Related invariants:
+
+- DI-001
+- DI-003
+- DI-004
+- DI-011
+- DI-020
+
+## 10. DC-004: Weather Station Reference
+
+### Purpose
+
+Identify meteorological measurement locations and
+their geographical metadata.
+
+### Granularity
+
+One record per station metadata version.
+
+### Schema
+
+| Field | Type | Nullability |
+| --- | --- | --- |
+| station_id | Identifier | Required |
+| station_version_id | Identifier | Required |
+| station_name | String | Required |
+| latitude | Float | Required |
+| longitude | Float | Required |
+| elevation_m | Float | Nullable |
+| prefecture_code | Identifier | Nullable |
+| valid_from | Date | Nullable |
+| valid_to_exclusive | Date | Nullable |
+| source_resource_id | Identifier | Required |
+
+### Primary key
+
+    station_id
+    station_version_id
+
+### Constraints
+
+$$
+-90 \leq latitude \leq 90
+$$
+
+$$
+-180 \leq longitude \leq 180
+$$
+
+Station identity must remain distinguishable from
+historical station metadata.
+
+Station relocation, metadata changes and measurement
+coverage must be considered where relevant.
+
+Station-to-prefecture mapping must be documented
+and valid for the observation period.
+
+Administrative membership does not establish
+meteorological representativeness.
+
+## 11. DC-005: Weather Observation
+
+### Purpose
+
+Represent normalised meteorological observations.
+
+### Granularity
+
+One station and observation period within a dataset
+version.
+
+The initial schema targets daily weather summaries.
+
+Higher-frequency source measurements may require
+a separate contract.
+
+### Schema
+
+| Field | Type | Nullability |
+| --- | --- | --- |
+| station_id | Identifier | Required |
+| station_version_id | Identifier | Required |
+| period_start | Date | Required |
+| period_end_exclusive | Date | Required |
+| temperature_min_c | Float | Nullable |
+| temperature_max_c | Float | Nullable |
+| temperature_mean_c | Float | Nullable |
+| relative_humidity_pct | Float | Nullable |
+| quality_flags | Object | Required |
+| available_at | Timestamp | Nullable |
+| source_resource_id | Identifier | Required |
+| dataset_version_id | Identifier | Required |
+
+### Primary key
+
+    station_id
+    period_start
+    period_end_exclusive
+
+### Foreign key
+
+    station_id, station_version_id -> DC-004
+
+### Constraints
+
+Where comparable temperature measurements exist:
+
+$$
+T_{\min} \leq T_{\max}
+$$
+
+For mean temperature calculated over a compatible
+period and measurement population:
+
+$$
+T_{\min} \leq T_{\mathrm{mean}} \leq T_{\max}
+$$
+
+Relative humidity must satisfy:
+
+$$
+0 \leq RH \leq 100
+$$
+
+Units, measurement conventions, aggregation methods
+and source quality flags must be explicit.
+
+Missing meteorological values must not become zeros.
+
+Station-level measurements must not be treated as
+prefecture-level observations without an explicit
+aggregation procedure.
+
+Related invariants:
+
+- DI-005
+- DI-015
+- DI-016
+- DI-020
+
+## 12. DC-006: Demographic Profile
+
+### Purpose
+
+Represent demographic characteristics and population
+exposure for supported territories.
+
+### Granularity
+
+One prefecture, statistical reference date and
+harmonised population definition within a version.
+
+### Schema
+
+| Field | Type | Nullability |
+| --- | --- | --- |
+| prefecture_code | Identifier | Required |
+| reference_date | Date | Required |
+| population_definition_id | Identifier | Required |
+| population_total | Integer | Required |
+| population_65_plus | Integer | Nullable |
+| population_density_km2 | Float | Nullable |
+| available_at | Timestamp | Nullable |
+| source_resource_id | Identifier | Required |
+| dataset_version_id | Identifier | Required |
+
+### Primary key
+
+    prefecture_code
+    reference_date
+    population_definition_id
+
+### Foreign key
+
+    prefecture_code -> DC-002.prefecture_code
+
+### Constraints
+
+$$
+N > 0
+$$
+
+Where the age category is compatible with the total:
+
+$$
+0 \leq N_{65+} \leq N
+$$
+
+The derived proportion is:
+
+$$
+s_{65+} = \frac{N_{65+}}{N}
+$$
+
+Consequently:
+
+$$
+0 \leq s_{65+} \leq 1
+$$
+
+Population density, when available, must be
+non-negative and expressed in persons per square
+kilometre.
+
+Population estimates and census observations must
+remain distinguishable where definitions differ.
+
+Reference dates must not substitute for publication
+or information availability timestamps.
+
+Historical revisions must remain identifiable.
+
+Related invariants:
+
+- DI-002
+- DI-003
+- DI-013
+
+## 13. DC-007: WBGT Observation
+
+### Purpose
+
+Represent available observed heat stress indicators.
+
+### Granularity
+
+One WBGT measurement location and observation period
+within a dataset version.
+
+### Schema
+
+| Field | Type | Nullability |
+| --- | --- | --- |
+| location_id | Identifier | Required |
+| location_reference_version | Identifier | Required |
+| period_start | Date | Required |
+| period_end_exclusive | Date | Required |
+| wbgt_max_c | Float | Nullable |
+| wbgt_mean_c | Float | Nullable |
+| measurement_method | String | Required |
+| quality_flags | Object | Required |
+| available_at | Timestamp | Nullable |
+| source_resource_id | Identifier | Required |
+| dataset_version_id | Identifier | Required |
+
+### Primary key
+
+    location_id
+    period_start
+    period_end_exclusive
+
+### Constraints
+
+- WBGT measurement and estimation methods must be
+  documented.
+- Observed and forecast WBGT must remain distinct.
+- Location identifiers must reference a validated
+  geographical or measurement-site definition.
+- Missing values must remain explicit.
+- Temporal aggregation semantics must be documented.
+
+WBGT location identifiers must not be assumed to
+match JMA station identifiers.
+
+A dedicated measurement-site reference may be
+required.
+
+Historical availability and measurement definitions
+remain subject to source investigation.
+
+## 14. DC-008: Weather Forecast
+
+### Purpose
+
+Represent meteorological information available for
+future target periods.
+
+### Granularity
+
+One source forecast, location, issuance, target
+period and ensemble member where applicable.
+
+### Schema
+
+| Field | Type | Nullability |
+| --- | --- | --- |
+| forecast_record_id | Identifier | Required |
+| source_id | Identifier | Required |
+| forecast_model_id | Identifier | Required |
+| forecast_cycle_id | Identifier | Required |
+| location_id | Identifier | Required |
+| ensemble_member_id | Identifier | Nullable |
+| issued_at | Timestamp | Required |
+| available_at | Timestamp | Nullable |
+| target_period_start | Timestamp | Required |
+| target_period_end_exclusive | Timestamp | Required |
+| temperature_min_c | Float | Nullable |
+| temperature_max_c | Float | Nullable |
+| temperature_mean_c | Float | Nullable |
+| relative_humidity_pct | Float | Nullable |
+| source_resource_id | Identifier | Required |
+| dataset_version_id | Identifier | Required |
+
+### Primary key
+
+    forecast_record_id
+
+### Candidate uniqueness dimensions
+
+    source_id
+    forecast_model_id
+    forecast_cycle_id
+    location_id
+    issued_at
+    target_period_start
+    target_period_end_exclusive
+    ensemble_member_id
+
+Null ensemble identifiers must have explicit
+deterministic forecast semantics.
+
+### Constraints
+
+- Target periods must have positive duration.
+- Issuance must precede the relevant future target
+  period for operational forecasting.
+- Known availability must not precede issuance.
+- Temperature and humidity constraints from DC-005
+  apply where measurements are comparable.
+- Forecast revisions must remain distinguishable.
+- Forecast products must not be confused with
+  realised meteorological observations.
+
+For a prediction cutoff s:
+
+$$
+t_{\mathrm{issued}} \leq s
+$$
+
+$$
+t_{\mathrm{available}} \leq s
+$$
+
+Unknown availability must be handled under an
+explicit scientific policy.
+
+The availability of suitable historical forecast
+archives remains an unresolved feasibility question.
+
+Related invariants:
+
+- DI-008
+- DI-010
+- DI-013
+
+## 15. DC-009: Analytical Dataset
+
+### Purpose
+
+Provide validated model-ready datasets for
+exploration, training and predictive inference.
+
+### Granularity
+
+One canonical territorial target period within a
+dataset version and information context.
+
+### Core schema
+
+| Field | Type | Nullability |
+| --- | --- | --- |
+| prefecture_code | Identifier | Required |
+| period_start | Date | Required |
+| period_end_exclusive | Date | Required |
+| population_total | Integer | Required |
+| transport_count | Integer | Conditional |
+| target_status | Enum | Conditional |
+| information_cutoff | Timestamp | Conditional |
+| dataset_version_id | Identifier | Required |
+
+### Candidate feature columns
+
+| Field | Type | Unit |
+| --- | --- | --- |
+| temperature_min_c | Float | Celsius |
+| temperature_max_c | Float | Celsius |
+| temperature_mean_c | Float | Celsius |
+| relative_humidity_pct | Float | Percent |
+| heat_exposure_degree_days | Float | Celsius-days |
+| population_65_plus_share | Float | Ratio |
+| population_density_km2 | Float | Persons/km2 |
+| wbgt_max_c | Float | Celsius |
+
+Candidate features are not mandatory until their
+availability and scientific relevance are established.
+
+### Primary key
+
+For a fixed information context:
+
+    prefecture_code
+    period_start
+    period_end_exclusive
+
+Datasets containing multiple simulated forecast
+issuances must also identify the issuance context.
+
+### Feature schema
+
+Each dataset must reference a versioned feature schema.
+
+Every feature definition must establish:
+
+- Unique name.
+- Logical type.
+- Measurement unit.
+- Admissible domain.
+- Transformation semantics.
+- Missing-value policy.
+- Temporal availability policy.
+
+### Dataset roles
+
+Candidate roles:
+
+- EXPLORATORY
+- TRAINING
+- VALIDATION
+- TEST
+- INFERENCE
+
+Training and evaluation datasets require admissible
+observed targets.
+
+Inference datasets must not require future observed
+target values.
+
+Observed outcomes used for evaluation must remain
+separate from prediction input construction.
+
+Retrospective and operational feature contexts must
+remain distinguishable.
+
+### Constraints
+
+- Canonical observation keys must be unique within
+  their dataset and information context.
+- Geographic references must be valid.
+- Population denominators must be positive.
+- Features must conform to the declared schema.
+- Target missingness must remain explicit.
+- Point-in-time restrictions must be enforced for
+  operational prediction contexts.
+- Integration must not duplicate target counts.
+
+Related requirements:
+
+- FR-DPR-006 to FR-DPR-010
+- FR-MOD-003
+- FR-PRD-007
+- FR-EVL-002
+
+### Feature and target isolation
+
+Model input schemas must explicitly exclude the target
+column and any inadmissible target-derived information.
+
+Inference interfaces must receive feature representations
+without access to future observed outcomes.
+
+Evaluation targets must be associated with generated
+predictions only within the evaluation workflow.
+
+Admissible lagged outcome features require separate
+point-in-time availability verification.
+
+## 16. DC-010: Dataset Version Manifest
+
+### Purpose
+
+Provide reproducible metadata for normalised and
+analytical datasets.
+
+### Schema
+
+| Field | Type | Nullability |
+| --- | --- | --- |
+| dataset_id | Identifier | Required |
+| version_id | Identifier | Required |
+| contract_id | Identifier | Required |
+| schema_version | String | Required |
+| generated_at | Timestamp | Required |
+| source_resource_ids | List[Identifier] | Required |
+| parent_dataset_versions | List[Identifier] | Required |
+| transformation_config_hash | String | Required |
+| software_revision | String | Required |
+| content_sha256 | String | Required |
+| record_count | Integer | Required |
+| temporal_coverage | Object | Required |
+| geographic_coverage | Object | Required |
+| validation_report_id | Identifier | Required |
+| feature_schema_version | String | Conditional |
+
+### Primary key
+
+    dataset_id
+    version_id
+
+### Constraints
+
+- Record count must be non-negative.
+- Resource references must be resolvable.
+- Published dataset versions must be immutable.
+- Content checksums must match persisted artifacts.
+- Versioned lineage must be acyclic.
+- Transformation configuration must be recoverable.
+- Software revision must identify reproducible code.
+
+Multi-file datasets may use a canonical file manifest
+with an aggregate content digest.
+
+A checksum identifies content integrity rather than
+scientific correctness.
+
+Related invariants:
+
+- DI-018
+- DI-019
+
+## 17. DC-011: Prediction Result
+
+### Purpose
+
+Represent traceable probabilistic predictions and
+their uncertainty summaries.
+
+### Schema
+
+| Field | Type | Nullability |
+| --- | --- | --- |
+| prediction_id | Identifier | Required |
+| prefecture_code | Identifier | Required |
+| target_period_start | Date | Required |
+| target_period_end_exclusive | Date | Required |
+| prediction_mode | Enum | Required |
+| model_id | Identifier | Required |
+| feature_dataset_version | Identifier | Required |
+| information_cutoff | Timestamp | Conditional |
+| generated_at | Timestamp | Required |
+| distribution_family | String | Required |
+| distribution_parameters | Object | Required |
+| expected_count | Float | Required |
+| prediction_intervals | List[Object] | Required |
+| threshold_probabilities | List[Object] | Required |
+| uncertainty_metadata | Object | Required |
+| limitations | List[String] | Required |
+
+### Primary key
+
+    prediction_id
+
+### Prediction modes
+
+- RETROSPECTIVE
+- FORECAST
+- SCENARIO
+
+### Prediction interval structure
+
+| Field | Type |
+| --- | --- |
+| nominal_coverage | Float |
+| lower | Integer |
+| upper | Integer |
+
+### Mathematical constraints
+
+$$
+0 \leq l \leq u
+$$
+
+$$
+0 < c < 1
+$$
+
+$$
+\mathbb{E}[Y] \geq 0
+$$
+
+The predictive distribution must be valid and
+supported on non-negative integer counts.
+
+Distribution parameters must conform to their
+family-specific mathematical contract.
+
+The persisted distribution representation must
+contain enough information to reconstruct the
+supported probability operations.
+
+Derived summaries must be consistent with the
+underlying predictive distribution.
+
+Central prediction intervals must be nested for
+increasing nominal coverage.
+
+FORECAST mode requires an established information
+cutoff and admissible prediction inputs.
+
+SCENARIO mode requires documented hypothetical
+input assumptions.
+
+Related invariants:
+
+- DI-006 to DI-008
+- DI-010
+- DI-014
+- DI-021
+
+## 18. DC-012: Evaluation Result
+
+### Purpose
+
+Represent individual scientific performance metrics
+and their evaluation context.
+
+### Schema
+
+| Field | Type | Nullability |
+| --- | --- | --- |
+| metric_result_id | Identifier | Required |
+| evaluation_run_id | Identifier | Required |
+| evaluation_protocol_version | Identifier | Required |
+| model_id | Identifier | Required |
+| dataset_version_id | Identifier | Required |
+| metric_id | Identifier | Required |
+| metric_value | Float | Conditional |
+| metric_status | Enum | Required |
+| sample_size | Integer | Required |
+| evaluation_scope | Object | Required |
+| prediction_mode | Enum | Required |
+| forecast_horizon_days | Integer | Nullable |
+| generated_at | Timestamp | Required |
+
+### Primary key
+
+    metric_result_id
+
+### Candidate metric statuses
+
+- VALID
+- UNDEFINED
+- NON_FINITE
+
+### Constraints
+
+- Sample size must be non-negative.
+- Valid metrics must have an admissible finite value.
+- Undefined and non-finite outcomes must be explicitly
+  represented and must not silently become zero.
+- Metric-specific value domains must be enforced.
+- Evaluation populations and aggregation conventions
+  must remain identifiable.
+- Forecast horizons must be defined consistently.
+- Retrospective and operational forecast performance
+  must remain distinguishable.
+
+## 19. Relational integrity
+
+### 19.1 Primary keys
+
+Primary keys must uniquely identify canonical records
+at their declared granularity.
+
+Raw source keys may differ from normalised keys.
+
+Multiple dataset versions require version-aware
+physical identities.
+
+Historical revisions of the same logical observation
+must remain distinguishable through version-aware
+physical identities.
+
+Point-in-time reconstruction requires retaining the
+historical value and availability metadata associated
+with each relevant revision.
+
+A latest-version snapshot alone is insufficient for
+historical information reconstruction.
+
+### 19.2 Foreign keys
+
+Foreign key validation must establish:
+
+- Existence of the referenced record.
+- Compatibility of reference versions.
+- Compatibility of geographical boundaries.
+- Validity for the relevant reference period.
+
+### 19.3 Functional dependencies
+
+Within a fixed geographical reference version:
+
+    prefecture_code -> name_en, name_ja
+
+Within a compatible demographic dataset version:
+
+    prefecture_code, reference_date,
+    population_definition_id -> population_total
+
+Within a canonical outcome dataset version:
+
+    prefecture_code, period_start,
+    period_end_exclusive -> transport_count,
+    observation_status
+
+Functional dependencies must be verified against
+actual source semantics.
+
+## 20. Integration contracts
+
+### 20.1 Join cardinalities
+
+| Integration | Expected cardinality |
+| --- | --- |
+| Outcome to prefecture reference | Many-to-one |
+| Weather observation to station reference | Many-to-one |
+| Outcome to aggregated prefectural weather | One-to-one |
+| Outcome to selected demographic profile | Many-to-one |
+
+Cardinalities apply to the selected canonical
+versions and information contexts.
+
+Unexpected many-to-many joins must fail validation
+unless explicitly justified by the transformation.
+
+### 20.2 Spatial weather aggregation
+
+Station-level meteorological observations must be
+aggregated or mapped to the analytical geographic
+resolution before outcome integration.
+
+A candidate weighted aggregation is:
+
+$$
+W_{g,t} =
+\sum_{j \in S_g} w_{g,j} W_{j,t}
+$$
+
+With:
+
+$$
+w_{g,j} \geq 0
+$$
+
+$$
+\sum_{j \in S_g} w_{g,j} = 1
+$$
+
+The selected method must document:
+
+- Station selection.
+- Weight definitions.
+- Missing-station policies.
+- Historical station changes.
+- Measurement aggregation semantics.
+- Geographic representativeness limitations.
+
+No definitive aggregation method is established
+before data investigation.
+
+### 20.3 Point-in-time integration
+
+For prediction cutoff s, an information item is
+admissible only under the documented availability
+policy.
+
+Known information availability must satisfy:
+
+$$
+t_{\mathrm{available}} \leq s
+$$
+
+Demographic selection must account for statistical
+reference dates, publication dates and revisions.
+
+Weather forecast selection must account for issuance,
+availability and target validity.
+
+Temporal joins must not introduce future information.
+
+### 20.4 Row count preservation
+
+When integrating a canonical outcome dataset through
+many-to-one or one-to-one left joins, the number of
+outcome rows must remain unchanged.
+
+Target values must remain unchanged unless an
+explicit target transformation is specified.
+
+Dropped, unmatched or rejected observations must
+be reported separately.
+
+## 21. Validation architecture
+
+### 21.1 Field-level validation
+
+- Logical type.
+- Nullability.
+- Identifier format.
+- Numerical domain.
+- Measurement unit.
+- Timestamp representation.
+
+### 21.2 Row-level validation
+
+- Temperature ordering.
+- Observation period ordering.
+- Population consistency.
+- Observation status and value consistency.
+- Forecast issuance and availability consistency.
+
+### 21.3 Dataset-level validation
+
+- Primary key uniqueness.
+- Schema completeness.
+- Temporal coverage.
+- Geographical coverage.
+- Duplicate detection.
+- Missing-value profiles.
+- Unexpected overlapping periods.
+
+### 21.4 Cross-dataset validation
+
+- Referential integrity.
+- Join cardinalities.
+- Version compatibility.
+- Point-in-time correctness.
+- Geographic compatibility.
+- Provenance consistency.
+
+### 21.5 Validation outcomes
+
+Candidate validation severities:
+
+- ERROR: contract violation preventing acceptance.
+- WARNING: documented quality issue requiring review.
+- INFO: diagnostic information.
+
+Errors must prevent publication of affected validated
+dataset versions.
+
+Warnings must not be silently discarded.
+
+The validation policy must distinguish full dataset
+rejection from explicitly authorised row quarantine.
+
+Quarantined observations must remain traceable to
+their source resources and rejection reasons.
+
+## 22. Validation report contract
+
+Each validation report should record:
+
+- Validation report identifier.
+- Contract identifier and schema version.
+- Dataset identifier and version.
+- Validation execution timestamp.
+- Number of examined records.
+- Number of accepted records.
+- Number of rejected or quarantined records.
+- Rule identifiers.
+- Violation counts and severity.
+- Relevant diagnostic examples.
+- Final acceptance status.
+
+A successful validation report establishes compliance
+with the implemented contract rules.
+
+It does not establish the absence of all possible
+scientific or reporting biases.
+
+## 23. Missing-value and imputation policies
+
+Missing values must remain distinguishable from:
+
+- Observed zero values.
+- Invalid source values.
+- Uncollected periods.
+- Unavailable forecast inputs.
+
+Target counts must not be imputed by default.
+
+Feature imputation requires:
+
+- Explicit feature-specific policy.
+- Documented scientific justification.
+- Training-only estimation of learned parameters.
+- Reproducible transformation metadata.
+- Evaluation of the resulting limitations.
+
+Source-specific sentinel values must be interpreted
+only after verification of source documentation.
+
+## 24. Schema evolution
+
+Contracts use explicit schema versions.
+
+Candidate versioning conventions:
+
+- MAJOR: incompatible schema or semantic change.
+- MINOR: backward-compatible extension.
+- PATCH: clarification without incompatible behaviour.
+
+Compatibility must be assessed against actual
+consumers rather than inferred solely from the
+version number.
+
+Changes to units, granularity, meaning, identity or
+availability rules may constitute breaking changes
+even when physical field types remain unchanged.
+
+Dataset version and schema version represent
+different concepts and must remain distinguishable.
+
+## 25. Verification strategy
+
+Contract verification will include:
+
+- Unit tests for field and row constraints.
+- Synthetic invalid input fixtures.
+- Primary key and foreign key tests.
+- Join cardinality tests.
+- Dataset version compatibility tests.
+- Point-in-time leakage tests.
+- Source checksum verification.
+- Integration tests for normalisation pipelines.
+- Scientific validation of transformation assumptions.
+
+Validation rules must be linked to relevant system
+requirements and domain invariants.
+
+## 26. Implementation strategy
+
+Candidate implementation mechanisms include:
+
+- Python value objects for small domain structures.
+- Typed tabular schemas for analytical datasets.
+- Database constraints and validation queries.
+- Explicit vectorised validation functions.
+- Structured metadata manifests.
+- Application-level scientific integrity checks.
+
+No dedicated data validation framework is mandatory
+until its practical benefit has been established.
+
+Canonical contracts define expected behaviour.
+
+Specific libraries and physical storage schemas
+are implementation decisions.
+
+## 27. Open contract questions
+
+- What is the actual FDMA historical file structure?
+- Which temporal and geographical resolutions exist?
+- Which source reporting categories must be retained?
+- Which administrative coding scheme is appropriate?
+- Which source-specific missing-value conventions exist?
+- Which station metadata histories are accessible?
+- How are WBGT measurement locations identified?
+- Which demographic definitions are compatible?
+- Which publication and revision timestamps are available?
+- Which historical forecast products are accessible?
+- Which spatial weather aggregation method is justified?
+- Which physical schema and validation tools are suitable?
+
+These questions must be investigated before the
+candidate contracts are considered final.
