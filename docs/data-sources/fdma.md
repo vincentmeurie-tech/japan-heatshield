@@ -6,21 +6,19 @@ Between May and September 2025, 100,510 people were transported by Japanese emer
 
 These figures give an indication of the scale of the problem: approximately one hundred thousand people required emergency transport during each of these two summers.
 
-However, a national total tells us relatively little about the conditions under which emergency demand arises. Emergency services operate within geographical boundaries, and the people they assist are not uniformly distributed across either space or time. A hundred thousand transports spread evenly over five months would represent a substantially different operational problem from the same number concentrated within a few weeks.
+A national total, however, tells us relatively little about the conditions under which emergency demand arises. Emergency services operate within geographical boundaries, and the people they assist are not uniformly distributed across either space or time. A hundred thousand transports spread evenly over five months would represent a substantially different operational problem from the same number concentrated within a few weeks.
 
 For Japan HeatShield, the first question is therefore whether these national figures can be broken down into observations at a spatial and temporal resolution suitable for statistical modelling.
 
 The Fire and Disaster Management Agency (FDMA, 総務省消防庁) publishes such data under the designation 熱中症による救急搬送人員に関するデータ.
 
-The variable measured is the number of persons transported by emergency services for heat-related illness. This distinction matters. People experiencing heat-related illness without requiring emergency transport are not represented in these figures. The dataset measures a component of emergency medical demand, not the total incidence of heat-related illness in Japan.
+The variable measured is the number of persons transported by emergency services for heat-related illness. People experiencing heat-related illness without being transported are not represented in these figures. The dataset measures a component of emergency medical demand, not the total incidence of heat-related illness in Japan.
 
-**Institutional source:** [FDMA historical data archive](https://www.fdma.go.jp/disaster/heatstroke/post4.html)
-
-**Investigation date:** 18 December 2026.
+Institutional source: [FDMA historical data archive](https://www.fdma.go.jp/disaster/heatstroke/post4.html).
 
 ## 2. How much historical information is available?
 
-The FDMA archive extends back to 2008. As of December 2026, nineteen summer seasons are listed.
+The FDMA archive extends back to 2008. As of December 2026, nineteen summer seasons are available and have been acquired for this investigation.
 
 The period covered by the collection has nevertheless changed over time.
 
@@ -49,15 +47,15 @@ The number of records must not be confused with the amount of independent statis
 
 The changing collection period also has a direct consequence for data interpretation. A day outside the collection calendar is not a day on which no transport occurred. It is a day for which the archive does not provide an observation.
 
-This distinction must be preserved throughout the processing pipeline. Filling unobserved winter days with zeros would introduce information that the source does not contain.
+Filling unobserved winter days with zeros would introduce information that the source does not contain.
 
-The present investigation examines the 2024 and 2025 seasons. The completeness of the remaining seventeen seasons has not yet been established.
+All nineteen annual workbooks have now been acquired and their physical schemas inspected. Exhaustive observation-level validation has been completed for 2024 and 2025 only.
 
 ## 3. From an institutional publication to a statistical observation
 
-The first two annual workbooks inspected contain one worksheet per month, from May to September. Each worksheet begins with a header row, followed by records organised by date and prefecture.
+The nineteen annual workbooks contain 85 monthly worksheets.
 
-The three fields required to construct the primary outcome variable are present in both files.
+The three fields required to construct the primary outcome variable are common to all identified schema families.
 
 | Original field | Proposed normalized field |
 |---|---|
@@ -65,9 +63,9 @@ The three fields required to construct the primary outcome variable are present 
 | 都道府県コード | `prefecture_code` |
 | 搬送人員（計） | `transport_count` |
 
-The physical representation is already close to the relational structure required by the project. Each row describes a geographical territory over a single day, rather than a monthly aggregate or a cell within a statistical cross-tabulation.
+The physical representation is already close to the relational structure required by the project. Each observation is intended to describe a geographical territory over a single day.
 
-There is consequently no need to reconstruct daily observations from aggregated data.
+There is consequently no need to reconstruct daily observations from monthly or national aggregates.
 
 For a prefecture $g$ and a date $t$, the outcome can be represented as:
 
@@ -75,12 +73,12 @@ $$
 Y_{g,t} \in \mathbb{N}_0
 $$
 
-where $Y_{g,t}$ denotes the number of reported heat-related emergency transports.
+where $Y_{g,t}$ denotes the reported number of persons transported.
 
 The proposed observation key is:
 
 $$
-K = (g,t)
+K=(g,t)
 $$
 
 For a complete month of 31 days, the expected number of observations is:
@@ -91,62 +89,102 @@ $$
 
 A month of 30 days should contain 1,410 observations.
 
-The dimensions of all ten inspected worksheets correspond to these expectations. Nevertheless, counting rows is not sufficient to establish completeness. A worksheet containing one missing observation and one duplicate would have the expected number of rows while providing an incomplete representation of the territory.
+These figures provide a reference against which the physical dimensions of the workbooks can be compared. They do not establish completeness on their own.
 
-The investigation therefore verifies the actual combinations of dates and prefecture identifiers, rather than relying solely on worksheet dimensions.
+A worksheet containing one missing observation and one duplicate would have the expected number of rows while providing an incomplete representation of the territory.
 
-## 4. Do the data describe all expected observations?
+The validation process must therefore examine the observation keys themselves.
 
-An inspection script was developed to examine every record in the two annual workbooks.
+## 4. How has the statistical representation evolved?
 
-The expected set of observations for a collection period is defined as:
+The historical archive does not follow a single physical schema.
 
-$$
-\Omega_{\mathrm{expected}}
-=
-\mathcal{G} \times \mathcal{T}
-$$
+After normalization of peripheral header whitespace and investigation of unnamed columns, all 85 monthly worksheets could be classified into three families.
 
-where $\mathcal{G}$ contains the 47 prefectures and $\mathcal{T}$ contains the dates within the corresponding collection period.
+| Period | Significant columns | Monthly worksheets |
+|---|---:|---:|
+| 2008-2016 | 14 | 36 |
+| 2017-2023 and 2025-2026 | 22 | 44 |
+| 2024 | 21 | 5 |
+| Total | | 85 |
 
-The observed keys are compared with this set. Missing keys, unexpected keys and repeated keys are reported separately.
+The differences concern the statistical classifications supplied alongside the transport totals, rather than the three fields required to identify and measure the primary outcome.
 
-For both seasons, the results are as follows.
+### 4.1. A common statistical foundation
 
-| Month | Expected observations | 2024 | 2025 |
+The three schema families share thirteen fields.
+
+| Field group | Family A | Family B | Family C |
 |---|---:|---:|---:|
-| May | 1,457 | 1,457 | 1,457 |
-| June | 1,410 | 1,410 | 1,410 |
-| July | 1,457 | 1,457 | 1,457 |
-| August | 1,457 | 1,457 | 1,457 |
-| September | 1,410 | 1,410 | 1,410 |
-| Total | 7,191 | 7,191 | 7,191 |
+| Observation identity | 2 | 2 | 2 |
+| Total transport count | 1 | 1 | 1 |
+| Known age categories | 5 | 5 | 5 |
+| Unknown age category | 1 | 1 | 0 |
+| Severity categories | 5 | 5 | 5 |
+| Place-of-occurrence categories | 0 | 8 | 8 |
+| Total | 14 | 22 | 21 |
 
-No missing, unexpected or duplicate observation keys were detected.
+Let $C_A$, $C_B$ and $C_C$ denote the corresponding sets of normalized column names.
 
-For the two inspected seasons, it is therefore possible to establish that:
+The observed schemas satisfy:
 
 $$
-\Omega_{\mathrm{observed}}
-=
-\Omega_{\mathrm{expected}}
+C_A \subset C_B
 $$
 
-Both datasets constitute complete, balanced daily prefecture-level panels over their respective collection periods.
+$$
+C_C \subset C_B
+$$
 
-This result supports the spatial and temporal resolution initially proposed for Japan HeatShield. It also removes, within the inspected scope, the need to reconstruct missing outcome observations.
+$$
+|C_A \cap C_C|=13
+$$
 
-Whether the same property holds for earlier seasons remains an empirical question.
+$$
+C_A \cup C_C=C_B
+$$
+
+The relationship between these schemas has a practical consequence for software design.
+
+Three entirely independent parsers would reproduce much of the same processing logic. A common parser, supplied with explicit source schema definitions, should instead be able to handle the shared fields and the extensions associated with each family.
+
+This remains an implementation proposal. Compatibility of the observation values themselves must still be verified across the complete archive.
+
+### 4.2. The age classification did not change monotonically
+
+An initial comparison of the 2024 and 2025 workbooks suggested that the unknown-age category had been introduced in 2025.
+
+The historical investigation establishes that this interpretation was incomplete.
+
+The field `年齢区分：不明` is present in the workbooks dating back to 2008. It is also present in the 2017-2023 workbooks, absent from the 2024 workbook and present again in 2025 and 2026.
+
+The reason for its absence in 2024 has not been established.
+
+A schema must therefore be identified from its actual contents rather than inferred solely from its position in a chronological sequence.
+
+The absence of a category also cannot be interpreted as a zero count. Absence of a field and presence of a field containing zero are different statements.
+
+### 4.3. The introduction of place-of-occurrence data
+
+The workbooks inspected for 2008-2016 contain age and severity classifications but no place-of-occurrence breakdown.
+
+From 2017 onwards, eight additional fields describe the location associated with each reported transport.
+
+This extends the range of possible statistical investigations, but also establishes a limitation on their historical depth.
+
+An analysis of residential transports, for example, cannot draw on the entire nineteen-season archive using these workbooks alone.
+
+The primary transport count remains available as a common field across all identified schema families.
 
 ## 5. What else do the records tell us?
 
-In addition to the total number of persons transported, the FDMA provides separate breakdowns by age, severity and place of occurrence.
+In addition to the total number of persons transported, the FDMA provides separate breakdowns by age, severity and, for the more recent workbooks, place of occurrence.
 
 These dimensions describe the circumstances and characteristics of the reported transports. Their statistical interpretation requires some care.
 
 ### 5.1. Age
 
-The age classification distinguishes five known age categories, with an additional unknown-age category present in the 2025 workbook.
+The reference workbook distinguishes five known age categories.
 
 | Original field | Proposed normalized field | Age range |
 |---|---|---|
@@ -183,8 +221,6 @@ Nevertheless, the severity breakdown provides a possible basis for future invest
 
 ### 5.3. Place of occurrence
 
-The place-of-occurrence classification distinguishes eight categories.
-
 | Original field | Proposed normalized field | Description |
 |---|---|---|
 | 発生場所：住居 | `location_residence_count` | Residence and associated premises |
@@ -196,9 +232,7 @@ The place-of-occurrence classification distinguishes eight categories.
 | 発生場所：道路 | `location_road_count` | Roads and pedestrian routes |
 | 発生場所：その他 | `location_other_count` | Other locations |
 
-These categories may help characterize the circumstances in which heat-related emergency transports arise.
-
-A count of residential transports does not, however, establish the conditions inside the corresponding buildings. The records contain no direct information about indoor temperature, building insulation, ventilation or air-conditioning equipment.
+A count of residential transports does not establish the conditions inside the corresponding buildings. The records contain no direct information about indoor temperature, building insulation, ventilation or air-conditioning equipment.
 
 Such interpretations would require additional observations.
 
@@ -206,7 +240,7 @@ Such interpretations would require additional observations.
 
 The age, severity and location distributions are separate descriptions of the same population.
 
-For example, on 1 August 2024, the prefecture of Hokkaido reported 15 transports. Ten concerned people aged 65 or over, and six occurred at residential locations.
+On 1 August 2024, the prefecture of Hokkaido reported 15 transports. Ten concerned people aged 65 or over, and six occurred at residential locations.
 
 These figures do not reveal how many of the six residential transports concerned elderly people.
 
@@ -216,79 +250,130 @@ No processing operation can recover information that was not recorded in the sup
 
 For the initial modelling scope, the total daily transport count remains the primary outcome. The additional breakdowns will be preserved for possible subsequent analysis.
 
-## 6. What happens when the source changes?
+## 6. Do the data describe all expected observations?
 
-The 2024 workbook contains 21 columns. The 2025 workbook contains 22.
+An inspection script was developed to examine every record in the 2024 and 2025 workbooks.
 
-The additional field is:
+The expected set of observations for a collection period is defined as:
 
-`年齢区分：不明`
+$$
+\Omega_{\mathrm{expected}}
+=
+\mathcal G \times \mathcal T
+$$
 
-It records transports for which the age is unknown.
+where $\mathcal G$ contains the 47 prefectures and $\mathcal T$ contains the dates within the corresponding collection period.
 
-Although the change consists of a single column, it has an important consequence for automated processing. The field is inserted between the existing age and severity classifications, shifting the physical positions of the subsequent columns.
+The observed keys are compared with this set. Missing keys, unexpected keys and repeated keys are reported separately.
 
-A parser that identifies severity by column position could therefore assign an age count to a severity field without producing a type error. The resulting dataset might contain valid integers while being statistically incorrect.
+### 6.1. Validated coverage for 2024 and 2025
 
-Column names, rather than physical positions, will consequently define the mapping between the source and normalized representations.
+| Month | Expected observations | 2024 | 2025 |
+|---|---:|---:|---:|
+| May | 1,457 | 1,457 | 1,457 |
+| June | 1,410 | 1,410 | 1,410 |
+| July | 1,457 | 1,457 | 1,457 |
+| August | 1,457 | 1,457 | 1,457 |
+| September | 1,410 | 1,410 | 1,410 |
+| Total | 7,191 | 7,191 | 7,191 |
 
-A second difficulty concerns the distinction between an absent category and a reported zero. In 2025, the unknown-age category is explicitly present and its aggregate count is zero. In 2024, the category is absent.
+No missing, unexpected or duplicate observation keys were detected.
 
-The normalized representation must preserve this distinction. An absent field will remain null unless a separately documented derivation establishes a value.
+For the two inspected seasons, it is therefore possible to establish that:
 
-The 2024 age categories reconcile with the total transport count, so their numerical residual is zero. This does not make the residual an explicitly published unknown-age count.
+$$
+\Omega_{\mathrm{observed}}
+=
+\Omega_{\mathrm{expected}}
+$$
 
-Finally, one of the source headers contains trailing whitespace. Header normalization must remove peripheral whitespace while detecting any duplicate names introduced by this operation.
+Both datasets constitute complete, balanced daily prefecture-level panels over their respective collection periods.
 
-These observations illustrate why a source-specific parser cannot be reduced to a sequence of positional column assignments.
+### 6.2. Historical discrepancies
 
-## 7. Geographical identifiers and Unicode normalization
+The earlier workbooks do not all exhibit the same physical dimensions.
 
-Integrating FDMA observations with meteorological and demographic data requires a common representation of geographical identity.
+Between 2010 and 2013, several worksheets contain fewer rows than would be expected from complete daily coverage of all 47 prefectures.
 
-The FDMA reference workbook contains 47 prefecture identifiers. Their physical representations are not homogeneous. Some identifiers are stored as integers, while others are stored as strings containing fullwidth Unicode digits.
+Conversely, worksheets in 2015 and 2023 contain more physical rows than expected.
 
-For example:
+These discrepancies cannot yet be interpreted as counts of missing or duplicate observations. Worksheet dimensions may include empty but formatted rows, annotations or records falling outside the expected geographical or temporal domain.
 
-```python
-42
-"42"
-"４２"
-```
+The actual contents must be examined before a statistical interpretation can be assigned.
 
-These values can identify the same prefecture while remaining distinct Python objects.
+In particular, if an absent observation corresponds to a day with no transport, its statistical treatment would differ from that of an unreported observation.
 
-A direct relational join that does not account for these differences may fail to associate otherwise corresponding observations.
+The archive does not yet provide sufficient evidence to distinguish these possibilities for the affected periods.
 
-The investigation script applies Unicode NFKC normalization to string-valued identifiers before validating their numerical representation and geographical domain.
+No missing outcome will therefore be replaced with zero on the basis of worksheet dimensions alone.
+
+## 7. Physical representation and source anomalies
+
+The structure of a spreadsheet is not necessarily identical to the structure of the statistical dataset it contains.
+
+The FDMA reference workbook illustrates this distinction. Some prefecture identifiers are stored as integers, while others are stored as strings containing fullwidth Unicode digits.
+
+For example, `42`, `"42"` and `"４２"` can refer to the same prefecture while remaining distinct Python objects.
+
+A relational join that does not account for these differences may fail to associate otherwise corresponding observations.
+
+The investigation applies Unicode NFKC normalization to string-valued identifiers before validating their numerical representation and geographical domain.
 
 The normalized reference contains exactly 47 unique identifiers, covering the integer range from 1 to 47.
 
-Normalization is restricted to the fields for which compatibility conversion is required. Applying it indiscriminately to all source text could alter characters whose original representation needs to be preserved.
+Normalization is restricted to the fields for which compatibility conversion is required. The canonical geographical representation remains a two-character string.
 
-The investigation uses integers internally. The proposed canonical representation remains a two-character string, preserving identifiers such as `"01"` and `"42"` consistently across future source integrations.
+### 7.1. Spreadsheet dimensions and unnamed columns
+
+Five historical worksheets contain trailing columns without source headers.
+
+In four cases, inspection established that the unnamed columns contain no values under the examination performed by the profiling script.
+
+The fifth case, concerning August 2008, is different.
+
+Sixteen cells in the unnamed fifteenth column contain the integer zero. They concern a single prefecture over sixteen consecutive days. No statistical definition is associated with these values.
+
+Rejecting the worksheet entirely would discard up to 1,457 potentially usable observations. Ignoring all unnamed columns without examination would, on the other hand, create a mechanism through which meaningful information could disappear without detection.
+
+A narrowly defined exception was therefore introduced for this particular resource version, worksheet, cell range and set of values.
+
+The exception is recorded as FDMA-008. It allows schema classification to proceed but does not establish the validity of the corresponding observations.
+
+The original workbook remains unchanged.
+
+### 7.2. Other physical conventions
+
+Worksheet names do not follow a completely uniform naming convention. Some worksheets from 2013 use a period rather than an underscore as the separator between year and month.
+
+Peripheral whitespace is also present in certain source headers.
+
+Neither characteristic changes the statistical meaning of an observation, but both must be handled explicitly by the parser.
+
+The distinction between physical representation and statistical content allows these variations to be accommodated without weakening the validation of the data themselves.
+
+The detailed findings and documented exceptions are maintained in the [FDMA source anomaly register](fdma-source-anomalies.md).
 
 ## 8. Are the transport counts internally consistent?
 
-The existence of a reported total alongside three separate statistical breakdowns makes it possible to establish additional numerical constraints.
+The existence of a reported total alongside separate statistical breakdowns makes it possible to establish additional numerical constraints.
 
-For a given prefecture and date, the sum of the age categories should reconcile with the total number of transports. The same applies independently to the severity and place-of-occurrence classifications.
+For a given prefecture and date, the sum of the age categories should reconcile with the total number of transports. The same applies independently to the severity and place-of-occurrence classifications where they are available.
 
-Expressed mathematically:
+For a record containing all three breakdowns with valid category counts:
 
 $$
 Y_{g,t}
 =
-\sum_{a \in \mathcal{A}_y} Y_{g,t}^{(a)}
+\sum_{a \in \mathcal A_y}Y_{g,t}^{(a)}
 =
-\sum_{s \in \mathcal{S}} Y_{g,t}^{(s)}
+\sum_{s \in \mathcal S}Y_{g,t}^{(s)}
 =
-\sum_{\ell \in \mathcal{L}} Y_{g,t}^{(\ell)}
+\sum_{\ell \in \mathcal L}Y_{g,t}^{(\ell)}
 $$
 
-The age classification is indexed by year because its structure differs between 2024 and 2025.
+The age classification is indexed by year because the supplied categories are not identical throughout the archive.
 
-Every observation in the two annual workbooks was checked against these constraints. The inspection also verified date validity, prefecture identifiers and the non-negative integer nature of the reported counts.
+Every observation in the 2024 and 2025 workbooks was checked against these constraints using the corresponding source schema.
 
 | Validation indicator | 2024 | 2025 |
 |---|---:|---:|
@@ -302,7 +387,7 @@ Every observation in the two annual workbooks was checked against these constrai
 | Severity reconciliation violations | 0 | 0 |
 | Location reconciliation violations | 0 | 0 |
 
-No violations were reported by the investigation script.
+No violations were reported.
 
 Internal consistency does not establish that every observation accurately describes the underlying event. It does establish that the inspected records satisfy the tested structural and arithmetic properties.
 
@@ -313,12 +398,30 @@ A further control consists in comparing the aggregate counts with the figures pu
 | 2024 | 97,578 | 97,578 | 0 |
 | 2025 | 100,510 | 100,510 | 0 |
 
-The two workbooks together contain 14,382 daily prefecture-level observations, representing 198,088 reported transports.
+The two validated workbooks contain 14,382 daily prefecture-level observations, representing 198,088 reported transports.
 
 Reference publications:
 
 - [2024 Fire Service White Paper](https://www.fdma.go.jp/publication/hakusho/r6/chapter2/section5/68144.html)
 - [2025 Fire Service White Paper](https://www.fdma.go.jp/publication/hakusho/r7/chapter2/section5/69383.html)
+
+### 8.1. Missing values in secondary classifications
+
+The 2026 workbook contains an unknown-age column, but preliminary inspection revealed missing values in that column.
+
+The presence of the field therefore does not guarantee the availability of its values.
+
+Three situations must remain distinguishable:
+
+- A category absent from the source schema.
+- A category present with a reported count of zero.
+- A category present with a missing value.
+
+The last situation may prevent full reconciliation of a statistical breakdown without invalidating the primary transport count.
+
+Outcome validation and supplementary classification validation must therefore produce separate results.
+
+The prevalence of missing age counts in 2026 has not yet been established.
 
 ## 9. What can already be learned from two summers?
 
@@ -339,15 +442,13 @@ The increase recorded in June alone was more than three times the increase obser
 
 In every other month, the number of transports was lower in 2025 than in 2024.
 
-This is one reason why an annual aggregate is of limited use for anticipating emergency demand. A relatively small change in the seasonal total may conceal a substantial redistribution of demand within the season.
+A relatively small change in the seasonal total may therefore conceal a substantial redistribution of demand within the season.
 
-It is also a reason to investigate whether calendar-based statistical baselines can be improved by incorporating meteorological observations.
+This is one reason to investigate whether calendar-based statistical baselines can be improved by incorporating meteorological observations.
 
 No such improvement has yet been demonstrated. The corresponding weather data have not been integrated at this stage, and the table above does not establish the causes of the observed differences.
 
 ### 9.1. The interpretation of zero counts
-
-Of the 7,191 observations available for 2024, 1,130 contain a transport count of zero. For 2025, the corresponding figure is 1,156.
 
 | Month | 2024 zero counts | 2025 zero counts |
 |---|---:|---:|
@@ -366,7 +467,7 @@ In May 2025, 639 out of 1,457 prefecture-day observations contain no reported tr
 For a Poisson-distributed outcome with conditional expectation $\lambda$, the probability of observing a zero is:
 
 $$
-P(Y=0 \mid \lambda) = e^{-\lambda}
+P(Y=0 \mid \lambda)=e^{-\lambda}
 $$
 
 A mixture of observations with substantially different conditional expectations may therefore contain many zeros without requiring a distinct zero-generating mechanism.
@@ -376,8 +477,6 @@ The observed frequency of zeros does not, by itself, justify the introduction of
 ## 10. Knowing what happened is not the same as knowing it in advance
 
 The annual FDMA workbooks describe past events. They do not establish when the corresponding observations first became available to someone attempting to produce a forecast.
-
-This distinction becomes important if previous transport counts are used as explanatory variables.
 
 Suppose that a forecast is issued on a Monday morning. Sunday's transport count may be present in the annual workbook downloaded several months later, but that does not establish that the count was available when the forecast would have been issued.
 
@@ -393,7 +492,15 @@ The same restriction applies to the contemporaneous age, severity and location b
 
 ## 11. Provenance and reproducibility
 
-The investigation uses three original institutional resources.
+The historical acquisition includes nineteen annual workbooks and a separate reference workbook.
+
+The acquisition script discovers the annual resource URLs from the institutional archive rather than constructing them from an assumed filename pattern.
+
+This distinction is necessary because both the filenames and the directory structure used by the institution vary across the archive.
+
+The original resources are preserved outside the software repository.
+
+### 11.1. Reference resources
 
 | Resource | Size (bytes) | Worksheets |
 |---|---:|---:|
@@ -401,7 +508,7 @@ The investigation uses three original institutional resources.
 | `heatstroke003_data_r7.xlsx` | 606,835 | 5 |
 | `heatstroke003_code.xlsx` | 13,408 | 1 |
 
-### 11.1. Original acquisition URLs
+Original acquisition URLs:
 
 - [2024 annual workbook](https://www.fdma.go.jp/disaster/heatstroke/items/heatstroke003_data_r6.xlsx)
 - [2025 annual workbook](https://www.fdma.go.jp/disaster/heatstroke/items/heatstroke003_data_r7.xlsx)
@@ -409,7 +516,7 @@ The investigation uses three original institutional resources.
 
 ### 11.2. Resource fingerprints
 
-The following SHA-256 digests identify the exact binary resources inspected.
+The following SHA-256 digests identify resources associated with completed validation or documented source exceptions.
 
 **2024 workbook**
 
@@ -423,33 +530,72 @@ The following SHA-256 digests identify the exact binary resources inspected.
 
 `ce39927260fc760f331f4da74dc08d599db31dfa921faaabc696eec5b4e25bb1`
 
+**2008 workbook associated with FDMA-008**
+
+`713af5a019e6a3b4bc32a65692331da7ed0936a8d91202fbe5614d94b0403644`
+
 If the institution replaces a workbook at its original URL, its fingerprint may change even though the filename remains identical.
 
 The resource URL alone is consequently insufficient to identify a specific dataset version.
 
 The fingerprints establish the identity of the inspected files. They do not establish their original publication dates, revision histories or authenticity independently of their acquisition provenance.
 
-### 11.3. Reproducing the investigation
+### 11.3. Acquisition and inspection
 
-The original workbooks must be placed under `data/raw/fdma/`, with the reference workbook under `data/raw/fdma/reference/`.
-
-From the repository root, install the declared research dependencies:
+Install the declared research dependencies from the repository root:
 
 ```bash
 python -m pip install -e ".[research]"
 ```
 
-Execute the inspection script:
+Discover the annual resources:
+
+```bash
+python scripts/research/acquire_fdma.py
+```
+
+Download the missing annual resources:
+
+```bash
+python scripts/research/acquire_fdma.py --download
+```
+
+The reference workbook must be obtained separately and placed under `data/raw/fdma/reference/`.
+
+Profile the historical schemas:
+
+```bash
+python scripts/research/profile_fdma_schemas.py
+```
+
+Reproduce the exhaustive validation of the two recent seasons:
 
 ```bash
 python scripts/research/inspect_fdma.py
 ```
 
-The script examines the workbooks without modifying them. The original resources are excluded from Git.
+The scripts operate on the original workbooks without modifying their contents.
 
-Its outputs include resource fingerprints, observation coverage, category reconciliation results, monthly transport counts and annual totals.
+The acquisition inventory is stored locally under `data/raw/fdma/acquisition-inventory.json`. It records the resource URLs, fingerprints, sizes and acquisition information available to the investigation.
 
-A different resource fingerprint indicates that the reproduced investigation may concern a different version of the institutional data.
+This inventory is not yet a complete implementation of the canonical provenance contract. In particular, it does not reconstruct historical publication times or preserve a complete history of successive acquisition events.
+
+### 11.4. Historical schema profiling result
+
+The completed profiling run reported:
+
+```text
+Workbooks: 19
+Worksheets: 85
+Classified worksheets: 85
+Rejected worksheets: 0
+Schema families: 3
+Documented exceptions: 1
+```
+
+This result establishes that the physical schemas of all inspected worksheets could be classified.
+
+It does not establish that every record within those worksheets is valid or that the historical panel is complete.
 
 ## 12. Conditions of use
 
@@ -477,14 +623,16 @@ For the 2024 and 2025 seasons, the answer is affirmative.
 
 Both workbooks provide complete daily observations across the 47 prefectures. The reported counts satisfy the tested structural and numerical constraints, and their aggregates reconcile with the annual reference publications.
 
+The historical schema investigation also establishes that the fields required to construct the outcome are present across all nineteen acquired annual workbooks.
+
 There is therefore no empirical reason, within the inspected scope, to abandon the spatial and temporal resolution proposed in the mathematical framework.
 
-Two summer seasons are nevertheless a limited basis for estimating a statistical relationship between weather conditions and emergency demand, particularly if part of the available history must be reserved for out-of-sample evaluation.
+The remaining difficulty is no longer the identification of the physical schemas. It is the determination of which historical observations can be used without introducing distortions arising from incomplete coverage, changes in classification or unresolved source anomalies.
 
-The next step is to determine how much of the earlier FDMA archive can be incorporated without introducing inconsistencies in observation coverage, geographical identity or statistical definitions.
+Observation-level validation must now be extended to the remaining seventeen seasons.
 
 The availability of suitable meteorological and demographic observations must then be established. A well-structured outcome dataset is necessary for the proposed research, but it does not establish that the corresponding explanatory information exists at a compatible resolution.
 
 Finally, the ability to describe historical emergency demand must remain distinct from the ability to anticipate future demand.
 
-The present investigation establishes the former dataset's structural and numerical consistency for two seasons. Predictive performance, causal interpretation, historical information availability and operational usefulness remain to be investigated.
+Predictive performance, causal interpretation, historical information availability and operational usefulness remain to be investigated.

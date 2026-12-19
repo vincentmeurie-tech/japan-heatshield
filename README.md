@@ -258,6 +258,9 @@ scientific artifacts are excluded from Git by default.
 | [Scientific Validation Strategy](docs/validation-strategy.md) | Evaluation methodology and scoring rules |
 | [Architecture Decision Records](docs/adr/README.md) | Rationale and consequences of architectural decisions |
 | [Initial Design Review](docs/design-review.md) | Design consistency and unresolved feasibility questions |
+| [Institutional Data Source Investigation](docs/data-sources/README.md) | Empirical assessment of institutional datasets |
+| [FDMA Source Investigation](docs/data-sources/fdma.md) | Emergency transport data, historical schemas and validation findings |
+| [FDMA Source Anomaly Register](docs/data-sources/fdma-source-anomalies.md) | Historical source irregularities and documented exceptions |
 
 ## Development status
 
@@ -268,18 +271,21 @@ protocol have been defined.
 The Python development environment and cross-platform
 continuous integration pipeline are established.
 
-The next step is to confront the proposed methodology
-with the actual institutional datasets, beginning
-with FDMA emergency transport records.
+The investigation of the primary outcome dataset is underway.
 
-At this stage, no empirical conclusion regarding
-predictive performance can be drawn.
+Nineteen annual FDMA workbooks, covering the collection seasons from 2008 to 2026, have been acquired. Their 85 monthly worksheets have been classified into three source schema families.
+
+For 2024 and 2025, exhaustive validation establishes complete daily coverage of the 47 Japanese prefectures during the collection periods. These two seasons contain 14,382 observations representing 198,088 reported transports.
+
+The remaining historical observations are being assessed for coverage, numerical consistency and compatibility across source versions.
+
+Meteorological and demographic integration, statistical estimation and predictive evaluation have not yet been completed.
 
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 0 | Environment setup | Complete |
 | 1 | Requirements and system design | Complete |
-| 2 | Data source investigation | Planned |
+| 2 | Data source investigation | In progress |
 | 3 | Data engineering | Planned |
 | 4 | Exploratory data analysis | Planned |
 | 5 | Statistical modelling | Planned |

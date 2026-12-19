@@ -85,3 +85,45 @@ Proceed to Phase 2 after completing the exit criteria.
 
 Implementation decisions may be revised in response
 to empirical evidence.
+
+## 8. Empirical follow-up: FDMA historical investigation
+
+**Checkpoint: 19 December 2026**
+
+The initial design review retained several open questions concerning the availability of the primary outcome, its geographical and temporal resolution, and the consistency of historical reporting.
+
+The FDMA investigation provides the first empirical evidence against which these design assumptions can be assessed.
+
+Nineteen annual workbooks have been acquired, covering collection seasons from 2008 to 2026. Their 85 monthly worksheets have been classified into three source schema families.
+
+The primary outcome fields are common to the identified families.
+
+Exhaustive validation of the 2024 and 2025 seasons establishes complete daily coverage of the 47 prefectures over their respective collection periods. Both datasets satisfy the tested observation identity, count validity and classification reconciliation constraints.
+
+Their combined 14,382 observations represent 198,088 reported transports.
+
+This evidence supports retaining the proposed daily prefecture-level outcome representation.
+
+It does not establish the completeness of the remaining historical seasons. Preliminary examination has revealed discrepancies between expected observation counts and physical worksheet dimensions, particularly in the 2010-2013 workbooks.
+
+The historical archive also demonstrates that source schemas are not immutable. Statistical classifications change, geographical identifiers may have heterogeneous physical representations, and a spreadsheet may contain values that are not associated with identified statistical fields.
+
+These findings support the architectural separation between source-specific parsing, canonical domain representations and independent validation.
+
+No architectural replacement is justified by the evidence obtained so far.
+
+| Design question | Empirical status |
+|---|---|
+| Existence of the primary outcome | Established |
+| Daily prefecture-level representation | Established for the validated seasons |
+| Historical schema identification | Completed for the acquired archive |
+| Complete historical observation coverage | Partially established |
+| Historical semantic consistency | Further investigation required |
+| Meteorological integration | Not established |
+| Demographic integration | Not established |
+| Historical information availability | Not established |
+| Operational forecasting feasibility | Not established |
+
+The next investigation will extend observation-level validation to the remaining seasons before determining the usable historical sample.
+
+See the [institutional data source investigation](data-sources/README.md), the [FDMA source assessment](data-sources/fdma.md) and the [FDMA anomaly register](data-sources/fdma-source-anomalies.md).

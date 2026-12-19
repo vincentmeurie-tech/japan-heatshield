@@ -340,6 +340,40 @@ Related invariants:
 - DI-011
 - DI-020
 
+### Source schema variability and supplementary classifications
+
+The physical representation of emergency transport observations may vary across source versions and collection periods.
+
+Historical FDMA workbooks exhibit three identified schema families containing 14, 21 or 22 statistical fields. The primary outcome fields are common to all three families.
+
+Source-specific parsers must identify the applicable schema from its normalized column names. Physical column positions and observation years must not be used as the sole basis for field identification.
+
+The canonical emergency transport contract describes the primary outcome independently of supplementary age, severity and place-of-occurrence classifications.
+
+An incomplete supplementary classification must not automatically invalidate an otherwise valid primary outcome.
+
+However, invalid or incomplete supplementary values must remain identifiable and must not be presented as validated counts.
+
+The normalized representation must distinguish the following situations:
+
+| Source condition | Normalized interpretation |
+|---|---|
+| Category absent from the source schema | Category not supplied |
+| Category present with a valid zero count | Observed zero |
+| Category present with an empty value | Missing category value |
+| Category present with an invalid value | Validation violation |
+| Category present with a positive integer count | Observed positive count |
+
+These distinctions apply to supplementary fields independently of the observation status assigned to the primary outcome.
+
+Category reconciliation is applicable when the classification is known to be exhaustive and all required component counts are available and valid.
+
+A reconciliation check that cannot be performed must be reported as unevaluated rather than successful.
+
+Source-specific exceptions must be explicitly identified in the validation report and must not weaken the canonical constraints applied to unrelated observations.
+
+See the [FDMA source investigation](data-sources/fdma.md) and its [source anomaly register](data-sources/fdma-source-anomalies.md) for the empirical basis of these requirements.
+
 ## 10. DC-004: Weather Station Reference
 
 ### Purpose
@@ -1192,6 +1226,35 @@ rejection from explicitly authorised row quarantine.
 Quarantined observations must remain traceable to
 their source resources and rejection reasons.
 
+### 21.6 Independent validation dimensions
+
+Source validation must distinguish the physical structure of a resource from the statistical validity of its observations.
+
+The following validation dimensions are evaluated independently.
+
+| Dimension | Responsibility |
+|---|---|
+| Physical structure | Resource readability, worksheets, headers and unnamed cells |
+| Schema compatibility | Recognition of required and supplementary source fields |
+| Observation identity | Valid geographical identifiers and observation periods |
+| Primary outcome | Validity of the reported transport count |
+| Supplementary classifications | Validity and reconciliation of available category counts |
+| Coverage | Completeness and uniqueness within the expected observation domain |
+| External reconciliation | Agreement with independently documented reference totals |
+| Provenance | Resource identity, lineage and applicable exceptions |
+
+Each applicable validation check must distinguish success, failure and non-evaluation.
+
+Successful schema identification must not be interpreted as successful observation validation.
+
+Likewise, equality between an expected observation count and the physical row count of a worksheet must not be interpreted as proof of coverage.
+
+Coverage is established by comparing observed keys with the explicitly defined expected geographical and temporal domain.
+
+Where this domain cannot be established, completeness must be reported as undetermined.
+
+An exception recognized during schema profiling does not automatically authorize exclusion or transformation of data during subsequent processing. The relevant processing stage must enforce the same documented conditions or establish a separately justified treatment.
+
 ## 22. Validation report contract
 
 Each validation report should record:
@@ -1213,6 +1276,26 @@ with the implemented contract rules.
 
 It does not establish the absence of all possible
 scientific or reporting biases.
+
+### Validation dimension results
+
+In addition to the overall acceptance status, validation reports must retain the results of individual validation dimensions.
+
+Each evaluated rule must identify its scope and execution outcome.
+
+| Outcome | Meaning |
+|---|---|
+| `PASS` | The applicable constraint was evaluated and satisfied |
+| `FAIL` | The applicable constraint was evaluated and violated |
+| `NOT_EVALUATED` | The constraint could not be evaluated or was not applicable |
+
+A non-evaluated constraint must include the reason for its non-evaluation.
+
+Rule outcomes remain distinct from validation severities. A rule result describes the outcome of an individual check, whereas its severity determines the consequences of a detected issue.
+
+Recognized source exceptions must retain their documented identifiers, applicable resource fingerprints and affected source locations.
+
+Acceptance of a primary outcome does not establish acceptance of its supplementary statistical classifications.
 
 ## 23. Missing-value and imputation policies
 
@@ -1295,11 +1378,15 @@ are implementation decisions.
 
 ## 27. Open contract questions
 
-- What is the actual FDMA historical file structure?
-- Which temporal and geographical resolutions exist?
-- Which source reporting categories must be retained?
-- Which administrative coding scheme is appropriate?
-- Which source-specific missing-value conventions exist?
+- Which historical FDMA observations satisfy the identified source schemas
+  and canonical observation constraints?
+- Which collection periods provide complete daily prefecture-level coverage?
+- Which supplementary reporting categories remain semantically comparable
+  across historical source versions?
+- Are the identified prefecture codes and administrative boundaries
+  historically compatible with the other institutional sources?
+- Which source-specific missing-value conventions can be established,
+  particularly for the incomplete historical panels and the 2026 age counts?
 - Which station metadata histories are accessible?
 - How are WBGT measurement locations identified?
 - Which demographic definitions are compatible?
