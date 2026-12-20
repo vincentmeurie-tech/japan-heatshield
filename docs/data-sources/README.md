@@ -19,7 +19,7 @@ The purpose of this investigation is to establish that foundation before constru
 | Institution | Statistical contribution | Investigation |
 |---|---|---|
 | Fire and Disaster Management Agency (FDMA) | Heat-related emergency transport counts | Historical audit and information availability investigation completed |
-| Japan Meteorological Agency (JMA) | Meteorological observations | Reference investigation completed; measurement investigation pending |
+| Japan Meteorological Agency (JMA) | Meteorological observations | Reference and pilot observation investigations completed; national coverage and representativeness under investigation |
 | Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | Pending |
 | Ministry of the Environment (MOE) | Wet Bulb Globe Temperature observations | Pending |
 | Meteorological forecast archives | Historically available forecast information | Pending |
@@ -62,9 +62,19 @@ The reference investigation also establishes substantial geographical and tempor
 
 The resulting refinements distinguish station identity, historical metadata versions, measurement capability and statistical continuity.
 
-These findings establish the conditions required for the meteorological observation investigation. They do not yet establish that actual meteorological measurements are available across the intended geographical and temporal domain.
+The subsequent investigation examined three original meteorological exports containing 309 station-day observations and 1,236 measurements across four stations.
 
-The next step concerns the acquisition and examination of those measurements.
+All observations were associated with a unique historical station configuration. The resulting eight configurations were then reconciled with the prefectural identifier system established during the FDMA investigation.
+
+Of the 1,236 meteorological measurements, 1,234 carry normal quality codes and two carry quasi-normal quality codes.
+
+A primary quality policy and a separate sensitivity policy have been proposed to investigate the consequences of admitting observations calculated from incomplete source measurements.
+
+These investigations establish that the selected meteorological observations can be preserved, normalized and associated with the geographical domain of the emergency transport records.
+
+They do not establish that the population of a prefecture experiences the conditions measured at a particular weather station.
+
+The remaining meteorological investigation must therefore address national historical coverage and the construction of territorial indicators suitable for describing population exposure.
 
 
 ## 4. Investigation documents
@@ -75,8 +85,9 @@ The next step concerns the acquisition and examination of those measurements.
 | [FDMA source anomaly register](fdma-source-anomalies.md) | Source irregularities, documented exceptions and unresolved findings |
 | [FDMA data quality policy](fdma-data-quality-policy.md) | Reconstruction conditions, data preservation and analytical eligibility |
 | [FDMA historical information availability](fdma-information-availability.md) | Publication granularity, statistical revisions and point-in-time eligibility |
-| [JMA source investigation](jma.md) | Historical station references, measurement capabilities, identifier reconciliation and integration constraints |
+| [JMA source investigation](jma.md) | Historical station references, pilot observation normalization, geographical reconciliation and integration constraints |
 | [JMA source anomaly register](jma-source-anomalies.md) | Historical metadata irregularities, source representation differences and unresolved findings |
+| [JMA data quality policy](jma-data-quality-policy.md) | Measurement quality, statistical homogeneity and proposed analytical eligibility policies |
 
 
 Further source investigations will be added as their empirical basis becomes available.
@@ -98,6 +109,13 @@ The research scripts are maintained separately from the production package.
 | `scripts/research/profile_jma_surface_history.py` | Historical surface observatory metadata profiling |
 | `scripts/research/profile_jma_surface_discontinuities.py` | Examination of documented meteorological discontinuities |
 | `scripts/research/reconcile_jma_references.py` | Reconciliation of historical and contemporary station identifier systems |
+| `scripts/research/inspect_jma_observations.py` | Inspection and validation of original daily meteorological pilot exports |
+| `scripts/research/resolve_jma_pilot_stations.py` | Resolution of historical station configurations for individual observations |
+| `scripts/research/normalize_jma_pilot_reference.py` | Normalization of historical station coordinates and validity periods |
+| `scripts/research/normalize_jma_pilot_observations.py` | Normalization of meteorological observations with source quality and provenance |
+| `scripts/research/map_jma_pilot_prefectures.py` | Association of verified station configurations with FDMA prefectural identifiers |
+| `scripts/research/jma_quality_rules.py` | Reusable interpretation of measurement quality and analytical eligibility rules |
+| `scripts/research/assess_jma_pilot_quality.py` | Assessment of primary and sensitivity quality eligibility across the pilot resources |
 
 
 These tools serve to establish the properties that the future production components will need to accommodate.

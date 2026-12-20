@@ -337,6 +337,15 @@ The applicable usage and redistribution conditions must be established before ex
 
 ## 10. What remains to be established?
 
+The questions below describe the uncertainties retained
+at the conclusion of the institutional reference
+investigation.
+
+The subsequent pilot observation investigation,
+presented in Section 11, addresses part of these
+questions without establishing the feasibility of
+national meteorological integration.
+
 The reference investigation establishes that historical station identity, location, instrumentation and documented discontinuities can be examined independently of the meteorological observations.
 
 This supports the distinction between station identity and metadata versions introduced in DC-004.
@@ -350,3 +359,260 @@ The geographical mapping of stations to prefectures, the construction of represe
 These questions must be resolved before statistical modelling can begin.
 
 See the [JMA source anomaly register](jma-source-anomalies.md) for the documented reference irregularities and their treatment.
+
+## 11. From station references to meteorological observations
+
+Knowing that a weather station existed in July 2008
+does not establish that its temperature measurements
+are available for that month.
+
+Knowing that it was equipped with a temperature
+sensor does not establish that all the measurements
+required to calculate daily statistics were obtained.
+
+We consequently examined actual meteorological
+observations before considering the acquisition of
+the historical archive.
+
+Three pilot resources were downloaded from the
+[JMA historical meteorological data service](https://www.data.jma.go.jp/risk/obsdl/index.php).
+
+| Observation period | Stations | Station-days |
+| --- | ---: | ---: |
+| July 2008 | 4 | 124 |
+| November-December 2014 | 1 | 61 |
+| July 2024 | 4 | 124 |
+| Total | 4 distinct stations | 309 |
+
+The stations selected for the July exports were
+Sapporo, Tokyo, Osaka and Naha.
+
+These stations provide geographically distinct
+examples of meteorological observation conditions.
+They do not constitute a representative sample of
+the Japanese population or territory.
+
+The November and December 2014 observations concern
+Tokyo alone.
+
+Their purpose is to examine the consequences of
+a documented station relocation, rather than to
+increase the number of summer observations available
+for the statistical analysis.
+
+### 11.1. What information is actually contained in a meteorological CSV?
+
+The original exports contain four meteorological
+variables per station and day.
+
+| Source element | Variable | Unit |
+| --- | --- | --- |
+| 平均気温 | Daily mean temperature | °C |
+| 最高気温 | Daily maximum temperature | °C |
+| 最低気温 | Daily minimum temperature | °C |
+| 平均湿度 | Daily mean relative humidity | % |
+
+Each measurement is accompanied by a quality code
+and a statistical homogeneity number.
+
+The three exports consequently contain 1,236
+meteorological measurement slots.
+
+All 1,236 contain numerical values. However, two
+measurements carry a quasi-normal quality code.
+
+These describe the minimum and maximum temperatures
+recorded in Naha on 14 July 2008.
+
+A procedure that retained only the numerical columns
+would produce a smaller and rather convenient table.
+It would also remove the information that allows us
+to distinguish these two measurements from the
+remaining 1,234.
+
+The normalization procedure therefore retains the
+measurement, its original numerical representation,
+its quality code, its homogeneity number and its
+location within the source resource.
+
+No missing values or violations of the tested
+physical constraints were identified.
+
+The proposed analytical treatment of the quality
+categories is described in the
+[JMA data quality policy](jma-data-quality-policy.md).
+
+For the four-variable representation, the proposed
+primary and sensitivity policies respectively retain
+308 and 309 station-day observations.
+
+This difference says something about the three pilot
+resources. It does not yet tell us how much of the
+national historical archive would remain eligible.
+
+### 11.2. Can historical observations be associated with the conditions under which they were measured?
+
+The pilot CSV exports identify stations through their
+Japanese names and regional designations.
+
+The historical surface observatory reference uses
+a different representation, based on institutional
+station identifiers and successive metadata records.
+
+The connection between the two representations was
+investigated for every pilot station and observation
+date.
+
+All 309 station-day observations were associated
+with a unique historical station configuration under
+the candidate interpretation of inclusive source
+validity intervals.
+
+| Station | Surface identifier | Versions used | Station-days |
+| --- | --- | ---: | ---: |
+| Sapporo | 412 | 2 | 62 |
+| Tokyo | 662 | 2 | 123 |
+| Osaka | 772 | 2 | 62 |
+| Naha | 936 | 2 | 62 |
+| Total | 4 identifiers | 8 | 309 |
+
+Station identity and historical station configuration
+remain distinct in the normalized representation.
+
+Coordinates were converted from degrees and decimal
+minutes into decimal degrees. The original source
+representations remain recoverable.
+
+Finite source validity periods were transformed into
+half-open intervals under the tested candidate
+interpretation of inclusive end dates.
+
+The source altitude representations were preserved
+without numerical conversion because their scale
+has not yet been established with sufficient certainty.
+
+The Tokyo observations demonstrate the importance
+of the distinction between identity and configuration.
+
+On 2 December 2014, the station moved from Otemachi
+to Kitanomaru Park.
+
+The pilot observations exhibit a change in all four
+homogeneity numbers on that date.
+
+The change also coincides with the transition between
+the two corresponding historical station configurations.
+
+A station identifier can therefore establish the
+identity of an observation series without establishing
+that the conditions under which its measurements were
+obtained remained unchanged.
+
+### 11.3. Can the observations be associated with the prefectural domain?
+
+The emergency transport observations describe
+prefectures, whereas the meteorological measurements
+describe stations.
+
+The FDMA geographical reference was reused to verify
+the prefectural identifiers associated with the
+four pilot stations.
+
+| Station | Prefecture | Prefecture code | Station-days |
+| --- | --- | --- | ---: |
+| Sapporo | Hokkaido | 01 | 62 |
+| Tokyo | Tokyo | 13 | 123 |
+| Osaka | Osaka | 27 | 62 |
+| Naha | Okinawa | 47 | 62 |
+
+The mapping covers all eight historical station
+configurations and all 309 station-day observations.
+
+The Sapporo example illustrates a difficulty that
+would not be resolved by comparing administrative
+names alone.
+
+Its historical regional designation is 石狩支庁 in
+the 2008 configuration and 石狩振興 in the 2024
+configuration.
+
+Both correspond to the Ishikari administrative
+territory within Hokkaido.
+
+The administrative designation changed. The prefecture
+did not.
+
+The correspondence is documented by the
+[Hokkaido historical administrative information](https://www.pref.hokkaido.lg.jp/ss/scs/shichou/sichoutowa.html)
+and the
+[Ishikari regional administration](https://www.ishikari.pref.hokkaido.lg.jp/gaiyo/).
+
+The initial mapping retains the source regional
+designation, the historical station version, the
+prefectural identifier and the fingerprints of the
+supporting institutional references.
+
+It is restricted to the investigated pilot stations.
+
+There is, however, a considerable difference between
+knowing that Sapporo is located in Hokkaido and knowing
+the thermal exposure of the population of Hokkaido.
+
+The first question has an administrative answer.
+The second requires a meteorological and demographic
+investigation.
+
+### 11.4. What do the pilot resources establish?
+
+Of the 309 normalized station-day observations,
+248 describe days within the corresponding FDMA
+seasonal collection periods.
+
+The other 61 describe November and December 2014
+and serve the investigation of statistical continuity.
+
+The existence of a common seasonal domain does not
+establish that every corresponding emergency transport
+observation is available and analytically eligible.
+
+Nor does a station's prefectural association establish
+that its measurements represent the meteorological
+exposure of that prefecture.
+
+The pilot investigation establishes that the selected
+meteorological observations can be inspected,
+normalized, associated with historical station
+configurations and reconciled with the prefectural
+identifier system.
+
+The national availability of historical measurements,
+the consequences of quality-based selection and the
+construction of representative territorial indicators
+remain to be established.
+
+The next investigation concerns the estimation of
+prefectural meteorological exposure from measurements
+obtained at individual stations.
+
+### 11.5. Reproduction
+
+The original pilot resources are maintained under
+`data/raw/jma/observations/daily/pilot/`.
+
+| Relative resource path | SHA256 |
+| --- | --- |
+| `2008-07/data.csv` | `22bd47503f7a834c286d87b2a1caaea800a7a6814b309ac9a1bd609f8445cc0c` |
+| `2014-tokyo-relocation/data.csv` | `68c0c29fcde2b8b12b0470c6c3bb72f08d9472c12def778ae37edc64c0426596` |
+| `2024-07/data.csv` | `96e364fb30bc84185f414d92bf43d348ffbf1a4b9e5ceb15db89bca0afcca5fa` |
+
+The pilot inspection and normalization reports can
+be reproduced by executing the following modules
+from the repository root.
+
+```text
+python -m scripts.research.inspect_jma_observations
+python -m scripts.research.resolve_jma_pilot_stations
+python -m scripts.research.normalize_jma_pilot_reference
+python -m scripts.research.normalize_jma_pilot_observations
+python -m scripts.research.map_jma_pilot_prefectures
+python -m scripts.research.assess_jma_pilot_quality

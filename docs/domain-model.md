@@ -493,6 +493,32 @@ change in station identity.
 Raw station observations must remain distinguishable
 from derived prefectural weather indicators.
 
+The quality of a meteorological observation is not necessarily
+a property of the observation record as a whole.
+
+A station may provide a temperature measurement of normal quality
+and a measurement of another element requiring caution during
+the same observation period.
+
+Measurement quality must therefore remain associated with the
+meteorological element it describes.
+
+The quality attributed to a measurement by its producer and
+its eligibility for a particular scientific analysis are
+distinct concepts.
+
+An observation may be admissible for an analysis requiring mean
+temperature alone while being unsuitable for another analysis
+requiring a complete vector of temperature and humidity
+measurements.
+
+Analytical eligibility consequently depends on the required
+variables, the applicable quality policy and the scientific
+purpose of the analysis.
+
+An eligibility decision must not alter the original measurement
+or its source quality information.
+
 #### WeatherStation
 
 Classification: Reference identity concept.
@@ -546,6 +572,21 @@ Successive versions must remain distinguishable.
 Historical gaps and ambiguous validity intervals
 must not be concealed through arbitrary extension
 or selection of reference records.
+
+The physical presence of a metadata value does not establish
+that its canonical interpretation is known.
+
+Geographical measurements whose units or source representations
+cannot be established must remain distinguishable from
+successfully normalised quantities.
+
+A station version may therefore have an established location
+and validity period while some of its geographical properties
+remain unresolved.
+
+Similarly, administrative geographical membership establishes
+where a station is located, not the population or territory
+for which its measurements are representative.
 
 #### Temporal association
 
@@ -1256,6 +1297,7 @@ performance.
 | DI-027 | Established measurement capability, established absence of capability and unknown capability remain distinguishable. | FR-DPR-004 |
 | DI-028 | Station-level observations and derived territorial weather indicators retain distinguishable geographical meanings. | BR-011, FR-DPR-010 |
 | DI-029 | Documented meteorological discontinuities remain recoverable for the affected stations, periods and measurement elements. | FR-DPR-004, FR-DPR-010 |
+| DI-030 | Source measurement quality remains identifiable for each meteorological element independently of subsequent analytical eligibility decisions. | FR-DPR-004, FR-DPR-010 |
 
 
 Some invariants are enforced by domain objects.

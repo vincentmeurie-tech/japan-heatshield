@@ -361,3 +361,184 @@ information and historical coverage.
 See the [JMA source investigation](data-sources/jma.md)
 and the [JMA source anomaly register](data-sources/jma-source-anomalies.md).
 
+## 12. Empirical follow-up: JMA meteorological observation pilot
+
+Checkpoint: 21 December 2026
+
+### 12.1. From station references to actual measurements
+
+Knowing where a meteorological station is located is useful.
+Knowing what it measured is rather more useful to a statistical
+model intended to explain the consequences of heat.
+
+The reference investigation established the existence of
+historical station metadata. It did not establish the existence
+of the corresponding meteorological observations.
+
+Three original JMA daily observation exports were therefore
+acquired and examined.
+
+Two resources describe July 2008 and July 2024 for four
+surface observatories located in Sapporo, Tokyo, Osaka and Naha.
+
+The third covers November and December 2014 for Tokyo,
+encompassing a documented station relocation.
+
+The purpose of this additional resource was to examine whether
+the historical metadata representation could accommodate
+a change in measurement location without changing station
+identity.
+
+| Indicator | Result |
+|---|---:|
+| Original observation resources | 3 |
+| Distinct stations | 4 |
+| Historical station versions | 8 |
+| Station-day observations | 309 |
+| Meteorological measurement slots | 1,236 |
+| Normal-quality measurements | 1,234 |
+| Quasi-normal measurements | 2 |
+| Missing measurements | 0 |
+| Physical constraint violations | 0 |
+| Unresolved historical station assignments | 0 |
+| Ambiguous historical station assignments | 0 |
+| Unresolved prefecture assignments | 0 |
+
+All 309 station-day observations could be associated with an
+applicable historical station metadata version.
+
+Their geographical assignments were established against the
+previously inspected FDMA prefecture reference.
+
+The observation, historical identity and geographical
+representations are therefore compatible within the examined
+pilot domain.
+
+### 12.2. What does measurement quality establish?
+
+Of the 1,236 examined measurements, 1,234 carry the JMA
+normal-quality classification.
+
+The remaining two concern the maximum and minimum temperatures
+reported for Naha on 14 July 2008.
+
+Both values are physically admissible. Both carry a quasi-normal
+quality classification.
+
+The distinction matters because a numerical value can satisfy
+all elementary physical constraints without having been
+obtained under entirely satisfactory measurement conditions.
+
+The examination also establishes a change in the statistical
+homogeneity identifiers of all four selected meteorological
+elements in Tokyo on 2 December 2014.
+
+This date corresponds to the transition between two historical
+station metadata versions.
+
+All 244 measurements in the corresponding pilot resource
+nevertheless carry the normal-quality classification.
+
+A measurement series may consequently contain individually
+valid observations without constituting a statistically
+homogeneous historical series.
+
+The production representation must preserve both properties.
+
+### 12.3. Design refinements
+
+| Identifier | Refinement |
+|---|---|
+| DR-022 | Preserve source measurement quality independently for each meteorological element |
+| DR-023 | Distinguish measurement preservation from analytical eligibility |
+| DR-024 | Preserve statistical homogeneity information within its established source scope |
+| DR-025 | Prevent unsupported normalisation of geographical metadata |
+| DR-026 | Preserve the evidence supporting historical station-to-prefecture assignments |
+
+These refinements are reflected in the domain model and the
+revised DC-004 and DC-005 data contracts.
+
+The findings confirm the value of the existing separation
+between source-specific interpretation, canonical representation
+and analytical dataset construction.
+
+No replacement of the initial software architecture is required.
+
+### 12.4. Feasibility assessment
+
+| Design question | Empirical status |
+|---|---|
+| Acquisition of historical daily temperature and humidity observations | Established for the pilot resources |
+| Interpretation of daily observation CSV structure | Established for the inspected exports |
+| Preservation of element-specific quality information | Established for the inspected exports |
+| Historical station version assignment | Established for all pilot observations |
+| Geographic assignment to the prefectural domain | Established for the four pilot stations |
+| Interpretation of geographical coordinates | Established for the inspected surface records |
+| Normalisation of surface reference elevation values | Unresolved |
+| Historical discontinuity representation | Demonstrated for the Tokyo relocation |
+| Nationwide historical measurement coverage | Not established |
+| Prefectural meteorological representativeness | Not established |
+| Historical availability of meteorological predictive information | Not established |
+
+The pilot investigation establishes that historical daily
+temperature and humidity measurements can be interpreted and
+associated with the required geographical and temporal
+references within the examined observation domain.
+
+It does not establish that the same coverage exists for all
+47 prefectures throughout the intended study period.
+
+Nor does the geographical assignment of a station establish
+that its measurements describe the exposure of the population
+living in the corresponding prefecture.
+
+A prefecture code attached to a thermometer does not increase
+the territory that the thermometer observes.
+
+FQ-004 therefore remains open.
+
+### 12.5. Implementation consequences
+
+The research tools demonstrate the feasibility of preserving
+original measurement values, source quality information,
+historical station identity and geographical correspondence.
+
+The pilot normalisation reports remain research artifacts.
+Their successful generation does not establish acceptance of
+a production meteorological dataset.
+
+The production pipeline must preserve these distinctions
+and enforce the applicable canonical contracts.
+
+At this checkpoint, the repository test suite contains
+204 passing tests.
+
+These tests provide evidence concerning the behaviour of
+the implemented validation and investigation tools.
+
+They do not establish the geographical representativeness
+of the observation network or the predictive value of the
+meteorological variables.
+
+### 12.6. Next scientific investigation
+
+The outcome investigated by Japan HeatShield is defined at
+prefecture level. The meteorological observations examined
+so far are defined at station level.
+
+These quantities cannot be combined meaningfully without
+establishing what the resulting meteorological indicators
+are intended to represent.
+
+The next investigation will therefore examine the geographical
+distribution of candidate surface observatories, the construction
+of prefectural meteorological indicators and the conditions
+under which their historical coverage can be considered
+sufficient.
+
+The large-scale acquisition strategy will be determined
+by this assessment.
+
+See the [JMA source investigation](data-sources/jma.md),
+the [JMA source anomaly register](data-sources/jma-source-anomalies.md)
+and the [JMA data quality policy](data-sources/jma-data-quality-policy.md).

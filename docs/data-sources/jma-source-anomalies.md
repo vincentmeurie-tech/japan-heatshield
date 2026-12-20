@@ -3,7 +3,7 @@
 
 ## 1. Purpose
 
-This register documents irregularities, historical changes and unresolved interpretation questions identified during the examination of JMA reference resources.
+This register documents irregularities, historical changes and unresolved interpretation questions identified during the examination of JMA reference resources and meteorological observations.
 
 Not every finding represents an error in the original data.
 
@@ -20,8 +20,10 @@ The purpose of this register is to make such conditions explicit before they aff
 | JMA-003 | Historical evolution of documented measurement capabilities | Quantified |
 | JMA-004 | Repeated identifiers in the contemporary AMeDAS reference | Interpretation pending |
 | JMA-005 | Distinct surface observatory identifier representations | Candidate correspondence established |
-| JMA-006 | Meteorological regional designations and the prefectural domain | Geographical mapping pending |
-| JMA-007 | Element-specific meteorological discontinuities | Profiled; treatment pending |
+| JMA-006 | Meteorological regional designations and the prefectural domain | Pilot mapping validated; national mapping pending |
+| JMA-007 | Element-specific meteorological discontinuities | Pilot transition verified; adjustment policy unresolved |
+| JMA-008 | Unresolved altitude encoding scale | Characterized; numerical conversion deferred |
+| JMA-009 | Quasi-normal meteorological measurements | Quantified; analytical eligibility policy proposed |
 
 ## 3. Individual findings
 
@@ -111,11 +113,45 @@ Japan HeatShield uses a geographical outcome domain consisting of 47 prefectures
 
 The difference reflects the fact that the source regional designations and the analytical administrative domain do not share the same geographical definition.
 
+It would be rather surprising if a meteorological observation network had been organized specifically to facilitate our subsequent database joins.
+
 The surface reference also includes an Antarctic observatory, which lies outside the Japanese prefectural domain.
 
-**Treatment:** preserve the original regional designations and establish an independently documented station-to-prefecture mapping. Stations outside the analytical domain must remain distinguishable from unresolved geographical assignments.
+The pilot observation investigation establishes a documented correspondence between four surface observatories and four prefectures.
 
-**Status:** identified; canonical geographical mapping remains to be established.
+| Station | Source identifier | Historical regional designation | Prefecture code |
+|---|---|---|---|
+| Sapporo | 412 | 石狩支庁 / 石狩振興 | 01 |
+| Tokyo | 662 | 東京都 | 13 |
+| Osaka | 772 | 大阪府 | 27 |
+| Naha | 936 | 沖縄県 | 47 |
+
+The Sapporo observations provide a particularly useful example.
+
+The historical regional designation changes between the 2008 and 2024 configurations, reflecting the administrative reorganization of Hokkaido in 2010.
+
+Neither designation is identical to the prefecture name, 北海道.
+
+A direct comparison of regional names would therefore fail to establish a correspondence that is geographically correct.
+
+The documented mapping covers eight historical station configurations and 309 station-day observations.
+
+All corresponding prefectural identifiers were verified against the original FDMA geographical reference.
+
+| Indicator | Result |
+|---|---:|
+| Historical station configurations | 8 |
+| Station-day observations | 309 |
+| Distinct prefectures | 4 |
+| Observations without a geographical association | 0 |
+
+The geographical correspondence establishes where the observations were obtained.
+
+It does not establish that the measurements describe the meteorological exposure of everyone living within the corresponding prefecture.
+
+**Treatment:** preserve the original regional designations and associate historical station configurations with independently documented prefectural identifiers. Restrict the established correspondence to the investigated pilot stations. Stations outside the analytical domain must remain distinguishable from unresolved geographical assignments.
+
+**Status:** pilot geographical mapping validated; national mapping, historical boundary compatibility and meteorological representativeness remain to be established.
 
 ### JMA-007: Element-specific meteorological discontinuities
 
@@ -129,9 +165,132 @@ The presence of a documented discontinuity does not establish that every measure
 
 Its statistical consequences depend on the affected meteorological element and observation period.
 
-**Treatment:** retain source event codes and associate them with the relevant station, period and meteorological element. Establish the analytical consequences before applying corrections or exclusions.
+The meteorological observations obtained for Tokyo in November and December 2014 provide an opportunity to examine such a discontinuity directly.
 
-**Status:** profiled; measurement-level treatment remains to be established.
+On 2 December 2014, the meteorological observation site was moved from Otemachi to Kitanomaru Park.
+
+The station retained its institutional identifier, 662.
+
+The historical reference establishes two successive configurations.
+
+| Configuration | Latitude | Longitude | Applicable pilot period |
+|---|---:|---:|---|
+| Otemachi | 35.690000 | 139.760000 | 2014-11-01 to 2014-12-01 |
+| Kitanomaru | 35.691667 | 139.750000 | 2014-12-02 to 2014-12-31 |
+
+The coordinates are expressed in decimal degrees and rounded here for presentation.
+
+All four selected meteorological variables exhibit a transition in their source homogeneity number on the relocation date.
+
+| Meteorological element | Previous number | Subsequent number |
+|---|---:|---:|
+| Daily mean temperature | 1 | 2 |
+| Daily maximum temperature | 1 | 2 |
+| Daily minimum temperature | 1 | 2 |
+| Daily mean relative humidity | 1 | 2 |
+
+The transition was identified independently for each meteorological element.
+
+The observations before and after the relocation all carry normal quality codes.
+
+This is precisely why measurement quality and statistical continuity must remain separate concepts.
+
+According to the [JMA 2015 institutional report](https://www.jma.go.jp/jma/kishou/books/hakusho/2015/01-1.html), the change in observation environment was associated with a decrease of approximately 1.4°C in the annual average of daily minimum temperatures.
+
+The thermometer did not necessarily become less reliable. It was simply measuring a somewhat different environment.
+
+An apparent change in the statistical properties of the observation series may therefore result from changes in the conditions of measurement rather than changes in the underlying regional climate.
+
+A further difficulty concerns the representation of homogeneity itself.
+
+The JMA assigns homogeneity numbers independently for each CSV acquisition.
+
+Both July exports, covering 2008 and 2024, contain homogeneity number 1 for every selected measurement.
+
+This numerical equality does not establish statistical continuity between the two periods.
+
+The homogeneity numbers must consequently remain associated with their source resource, station and meteorological element.
+
+**Treatment:** retain the institutional discontinuity codes, historical station configurations and source homogeneity numbers. Do not infer statistical continuity from identical segment numbers appearing in separate exports. No automatic adjustment of historical meteorological values is authorized.
+
+**Status:** pilot relocation and corresponding homogeneity transitions verified; national discontinuity reconciliation and statistical adjustment policy remain unresolved.
+
+### JMA-008: Unresolved altitude encoding scale
+
+The historical surface observatory reference contains an altitude field alongside the geographical coordinates of each station configuration.
+
+The eight configurations associated with the pilot observations contain the following source representations.
+
+| Station | Configuration used in | Raw altitude value |
+|---|---|---:|
+| Sapporo | 2008 | 172 |
+| Sapporo | 2024 | 174 |
+| Tokyo | Before relocation | 61 |
+| Tokyo | After relocation | 252 |
+| Osaka | 2008 | 230 |
+| Osaka | 2024 | 230 |
+| Naha | 2008 | 281 |
+| Naha | 2024 | 281 |
+
+Unlike the coordinate representation, whose conversion is established by the institutional format specification, the numerical scale of the altitude field has not been established with sufficient certainty.
+
+Interpreting the values as tenths of a metre appears plausible.
+
+Under this interpretation, the altitude associated with the relocated Tokyo station would be 25.2 metres, which is consistent with the rounded altitude of 25 metres indicated in the contemporary JMA station directory.
+
+Plausibility is useful when formulating a hypothesis. It is rather less useful when deciding where to place a decimal point in several thousand historical records.
+
+An incorrect interpretation could introduce a systematic error by a factor of ten without violating any elementary numerical type constraint.
+
+Such an error would be particularly troublesome if station altitude were subsequently used to estimate spatial temperature variations.
+
+The original altitude representations have consequently been preserved without conversion.
+
+The normalized altitude field remains null.
+
+**Treatment:** preserve the raw altitude field and its source reference. Do not populate `elevation_m` until the numerical scale and applicable measurement definition have been established. Coordinates and historical validity intervals may be normalized independently.
+
+**Status:** characterized; altitude conversion remains deferred pending additional institutional evidence.
+
+### JMA-009: Quasi-normal meteorological measurements
+
+The three pilot resources contain 1,236 numerical meteorological measurements associated with 309 station-day observations.
+
+Of these measurements, 1,234 carry quality code 8 and two carry quality code 5.
+
+Both quasi-normal measurements describe Naha on 14 July 2008.
+
+| Meteorological element | Reported value | Quality code |
+|---|---:|---:|
+| Daily maximum temperature | 32.4°C | 5 |
+| Daily minimum temperature | 26.4°C | 5 |
+
+According to the JMA quality definitions, code 5 indicates that some of the source measurements required to calculate the statistic are absent, within the permitted limits.
+
+The reported values satisfy the physical constraints tested during the pilot inspection.
+
+The finding does not therefore establish a contradiction in the meteorological observations.
+
+Nor does it constitute an error in the original resource. On the contrary, the source provides precisely the information required to identify the limitation.
+
+The proposed initial quality policy distinguishes an analysis restricted to normal measurements from a sensitivity analysis admitting quasi-normal measurements.
+
+| Policy | Eligible measurements | Eligible complete station-days |
+|---|---:|---:|
+| Primary | 1,234 | 308 |
+| Sensitivity | 1,236 | 309 |
+
+The difference concerns one station-day, representing approximately 0.32% of the pilot observations.
+
+This result does not establish that quasi-normal observations occur with the same frequency throughout the Japanese meteorological archive.
+
+It also provides no evidence that their inclusion or exclusion has a negligible effect on predictive performance.
+
+**Treatment:** preserve the numerical values, quality codes and associated source metadata. Distinguish their institutional interpretation from their analytical eligibility under the proposed quality policies. No reconstruction or numerical correction is authorized solely on the basis of quality code 5.
+
+**Status:** quantified; primary and sensitivity eligibility policies proposed, with national coverage and scientific consequences remaining to be assessed.
+
+See the [JMA data quality policy](jma-data-quality-policy.md) for the applicable analytical conditions.
 
 ## 4. General treatment principles
 
@@ -147,11 +306,23 @@ Documented discontinuities must not be treated as automatic evidence of invalid 
 
 Geographical, temporal and statistical eligibility must be assessed separately.
 
+The numerical presence of a measurement does not establish the completeness of the information from which it was calculated.
+
+Institutional quality information must remain distinguishable from the analytical eligibility policy applied by Japan HeatShield.
+
+An unresolved physical unit or numerical scale must not be replaced by an apparently plausible interpretation.
+
+The ability of a value to satisfy a numerical validation rule does not establish the correctness of its physical meaning.
+
+Finally, administrative membership does not establish meteorological representativeness.
+
+A station may be correctly identified, geographically located and statistically admissible while remaining unsuitable for the estimation of population exposure across an entire prefecture.
+
 ## 5. Reproduction
 
-The findings are established through the reference inspection and reconciliation tools maintained under `scripts/research/`.
+The documented findings were established through the reference inspection, observation normalization and geographical reconciliation tools maintained under `scripts/research/`.
 
-The corresponding reports are:
+The institutional reference investigation produces the following reports:
 
 - `physical-inspection-report.json`
 - `amedas-history-profile.json`
@@ -159,6 +330,51 @@ The corresponding reports are:
 - `surface-discontinuity-profile.json`
 - `network-reconciliation-report.json`
 
-The reports are generated from the resource versions identified in the [JMA source investigation](jma.md).
+The pilot observation investigation can be reproduced by executing the following modules from the repository root:
+
+```bash
+python -m scripts.research.inspect_jma_observations
+python -m scripts.research.resolve_jma_pilot_stations
+python -m scripts.research.normalize_jma_pilot_reference
+python -m scripts.research.normalize_jma_pilot_observations
+python -m scripts.research.map_jma_pilot_prefectures
+python -m scripts.research.assess_jma_pilot_quality
+```
+
+The corresponding report paths within `data/raw/jma/observations/daily/pilot/` are:
+
+- `pilot-observation-inspection-report.json`
+- `pilot-station-resolution-report.json`
+- `pilot-reference-normalization-report.json`
+- `pilot-observation-normalization-report.json`
+- `pilot-prefecture-mapping-report.json`
+- `pilot-quality-assessment-report.json`
+
+The reference and observation normalization results establish the following pilot baseline.
+
+| Indicator | Result |
+|---|---:|
+| Original meteorological exports | 3 |
+| Distinct station identifiers | 4 |
+| Historical configurations used | 8 |
+| Station-day observations | 309 |
+| Meteorological measurement slots | 1,236 |
+| Normal measurements | 1,234 |
+| Quasi-normal measurements | 2 |
+| Missing measurements | 0 |
+| Detected physical constraint violations | 0 |
+| Unresolved pilot station assignments | 0 |
+| Ambiguous pilot station assignments | 0 |
+| Geographically mapped station-days | 309 |
+| Distinct mapped prefectures | 4 |
+| Element-specific homogeneity transitions | 4 |
+
+The reports are based on the institutional resource versions identified in the [JMA source investigation](jma.md).
+
+The proposed analytical treatment of the measurement quality findings is described in the [JMA data quality policy](jma-data-quality-policy.md).
+
+These results establish the feasibility of the investigated transformations within the pilot scope.
+
+They do not establish national meteorological coverage, the representativeness of territorial indicators or the admissibility of a production analytical dataset.
 
 The findings must be reassessed when the corresponding institutional resources change.

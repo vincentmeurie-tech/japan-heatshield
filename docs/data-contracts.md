@@ -164,7 +164,9 @@ The introduction of `RECONSTRUCTED` does not authorize reconstruction for every 
 | DC-011 | Prediction Result |
 | DC-012 | Evaluation Result |
 
-DC-003, DC-004, DC-005 and DC-009 have draft version 0.2.0.
+DC-004 and DC-005 have draft version 0.3.0.
+
+DC-003 and DC-009 have draft version 0.2.0.
 
 All other contracts retain draft version 0.1.0.
 
@@ -564,6 +566,30 @@ to identify a prefecture.
 Administrative membership does not establish
 meteorological representativeness.
 
+### Interpretation of geographical metadata
+
+Source coordinates and elevations may require conversion before
+they can be represented in canonical geographical units.
+
+The conversion must be supported by an established interpretation
+of the source representation.
+
+A numerical value does not establish its own unit of measurement.
+An elevation whose source scale cannot be established must therefore
+remain null in the canonical metre-based representation.
+
+The original value and the reason why its conversion could not
+be established must remain recoverable through source provenance
+and validation findings.
+
+A station-to-prefecture assignment must retain the evidence
+supporting the geographical correspondence and its historical
+applicability.
+
+An unresolved prefecture assignment must remain distinguishable
+from a station whose location is established to lie outside
+the supported geographical domain.
+
 ### Measurement capabilities
 
 Measurement capabilities are represented separately
@@ -748,6 +774,66 @@ the affected meteorological elements and retained
 through observation quality information or
 dataset lineage.
 
+### Element-specific measurement quality
+
+Measurement quality must be represented independently for each
+meteorological element.
+
+A daily observation may contain measurements with different
+source quality classifications.
+
+The quality information associated with a measurement must
+preserve its original source classification and the applicable
+interpretation rules.
+
+Where the source provides statistical homogeneity information,
+its original representation and applicable scope must also
+remain recoverable.
+
+Homogeneity identifiers must not be interpreted independently
+of the source resource, station and meteorological element
+to which they refer.
+
+### Measurement preservation and analytical eligibility
+
+The preservation of a reported measurement and its selection
+for scientific analysis are distinct operations.
+
+A numerical measurement may be retained in the normalised
+representation while remaining ineligible for a particular
+analytical purpose.
+
+Conversely, an unavailable measurement must not acquire a
+numerical value merely to satisfy the expected feature schema.
+
+Analytical eligibility must be established through an explicit
+and reproducible quality policy.
+
+Different analytical policies may produce different observation
+subsets from the same preserved source measurements.
+
+Where an analysis requires several meteorological elements
+simultaneously, eligibility must be assessed for the complete
+required feature vector.
+
+The exclusion of one measurement from such a vector does not
+establish the invalidity of the remaining measurements.
+
+Source quality classifications must not be replaced by the
+resulting analytical eligibility decisions.
+
+### Historical information availability
+
+The timestamp associated with the download of a historical
+observation resource does not establish the original
+publication time of the measurements it contains.
+
+Where historical observation availability cannot be established,
+the corresponding available_at value must remain null.
+
+Retrospective observation availability does not establish
+eligibility for an operational forecasting experiment.
+
 
 Related invariants:
 
@@ -755,10 +841,12 @@ Related invariants:
 - DI-015
 - DI-016
 - DI-020
+- DI-024
 - DI-026
 - DI-027
 - DI-028
 - DI-029
+- DI-030
 
 ## 12. DC-006: Demographic Profile
 
@@ -1665,6 +1753,55 @@ reconstruction semantics.
 
 These contracts remain preliminary and have not yet been
 implemented in the production data pipeline.
+
+All other contract versions remain unchanged.
+
+### JMA historical reference investigation revision
+
+The draft versions of DC-004 and DC-005 are advanced
+from 0.1.0 to 0.2.0 following the historical
+meteorological reference investigation.
+
+The revised contracts distinguish station identity,
+historical station metadata, documented measurement
+capability and actual meteorological observations.
+
+They also introduce explicit requirements concerning
+temporal association, geographical correspondence
+and the preservation of element-specific statistical
+discontinuities.
+
+The revision reflects the properties of the inspected
+JMA reference resources rather than assumptions about
+the final meteorological observation network.
+
+### JMA meteorological observation pilot revision
+
+The draft versions of DC-004 and DC-005 are advanced
+from 0.2.0 to 0.3.0 following the examination of
+three original daily meteorological observation exports.
+
+The physical field definitions remain unchanged.
+
+DC-004 introduces additional requirements concerning
+the interpretation of geographical metadata and the
+evidence supporting historical prefecture assignments.
+
+DC-005 refines the representation of element-specific
+measurement quality, statistical homogeneity and
+analytical eligibility.
+
+The preservation of a reported measurement and the
+decision to use it in a scientific analysis are
+explicitly distinguished.
+
+These revisions concern draft contracts that have
+not yet been implemented in the production data
+pipeline.
+
+Compatibility with future production consumers must
+be assessed independently of the absence of physical
+schema modifications.
 
 All other contract versions remain unchanged.
 
