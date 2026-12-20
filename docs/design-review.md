@@ -176,3 +176,83 @@ The data engineering implementation must preserve original resource versions, ap
 The proposed reconstruction mechanism must be tested independently before being used to construct an accepted analytical dataset.
 
 See the [FDMA investigation](data-sources/fdma.md), [anomaly register](data-sources/fdma-source-anomalies.md) and [data quality policy](data-sources/fdma-data-quality-policy.md).
+
+## 10. Empirical follow-up: FDMA historical information availability
+
+Checkpoint: 20 December 2026
+
+The historical outcome audit establishes the existence of daily
+prefecture-level transport observations.
+
+The subsequent publication investigation examines whether these
+observations can also be regarded as historically available
+predictive information.
+
+Four preliminary weekly publications from the 2026 collection
+season were compared with the corresponding archived observations.
+
+Of the 188 prefecture-week comparisons, 134 exhibit non-zero
+statistical revisions.
+
+The cumulative net revision is 461, whereas the cumulative
+absolute revision is 729.
+
+A separate comparison with the final monthly publication for
+July 2026 establishes exact agreement for all 31 national daily
+totals.
+
+This agreement does not establish the historical availability of
+individual daily prefectural observations.
+
+### 10.1. Design refinements
+
+| Identifier | Refinement |
+|---|---|
+| DR-012 | Preserve successive statistical representations of the same observation domain |
+| DR-013 | Associate availability evidence with the corresponding statistical version and observation resolution |
+| DR-014 | Restrict the initial operational model to historically admissible predictive information |
+| DR-015 | Distinguish the availability requirements of predictive inputs, historical training targets and subsequent evaluation targets |
+
+These refinements are reflected in the mathematical framework,
+data contracts and scientific evaluation protocol.
+
+### 10.2. Feasibility assessment
+
+Daily prefecture-level outcomes remain suitable candidates for
+retrospective statistical analysis and predictive evaluation,
+subject to the established quality and eligibility policies.
+
+However, their historical availability as recent predictive inputs
+has not been established.
+
+The initial operational model therefore excludes daily autoregressive
+transport variables and recent outcome moving averages.
+
+The introduction of historically available weekly or monthly
+surveillance statistics remains a possible extension.
+
+Its feasibility depends on the availability of sufficiently
+documented historical publications and statistical versions.
+
+The historical FDMA investigation is complete within the scope
+required for the initial modelling approach.
+
+### 10.3. Implementation consequences
+
+The findings reinforce the existing architectural decisions
+concerning immutable artifact versioning and point-in-time
+information integrity.
+
+No replacement of the initial software architecture is required.
+
+The production data pipeline must preserve statistical versions,
+source provenance and sufficient information availability metadata.
+
+Feature construction must propagate the availability constraints
+associated with contributing information items.
+
+The remaining feasibility investigations concern meteorological
+observations, demographic characteristics, heat stress indicators
+and archived meteorological forecasts.
+
+See the [FDMA historical information availability investigation](data-sources/fdma-information-availability.md).

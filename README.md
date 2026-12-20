@@ -262,6 +262,7 @@ scientific artifacts are excluded from Git by default.
 | [FDMA Source Investigation](docs/data-sources/fdma.md) | Emergency transport data, historical schemas and validation findings |
 | [FDMA Source Anomaly Register](docs/data-sources/fdma-source-anomalies.md) | Historical source irregularities and documented exceptions |
 | [FDMA Data Quality Policy](docs/data-sources/fdma-data-quality-policy.md) | Reconstruction rules, provenance and analytical eligibility |
+| [FDMA Historical Information Availability](docs/data-sources/fdma-information-availability.md) | Statistical revisions, publication granularity and historical information availability |
 
 ## Development status
 
@@ -280,7 +281,19 @@ The period 2015-2026 provides twelve consecutive collection seasons with complet
 
 Historical anomalies have been investigated, and explicit policies have been established to distinguish reported information from deterministic reconstruction and unresolved missingness.
 
-The next questions concern historical information availability and compatibility with meteorological and demographic observations.
+A comparison of four preliminary weekly publications with archived
+observations establishes that 134 of the 188 prefecture-week counts
+examined were subsequently revised.
+
+The cumulative absolute revision represents 2.09% of the
+preliminary transport volume.
+
+The historical availability of recent daily prefecture-level
+transport counts has not been established. These counts are
+therefore excluded from the initial operational predictive inputs.
+
+The next investigation concerns the availability, quality and
+integration of historical meteorological observations.
 
 Data integration, statistical estimation and predictive evaluation have not yet been completed.
 

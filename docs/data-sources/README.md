@@ -18,7 +18,7 @@ The purpose of this investigation is to establish that foundation before constru
 
 | Institution | Statistical contribution | Investigation |
 |---|---|---|
-| Fire and Disaster Management Agency (FDMA) | Heat-related emergency transport counts | Historical audit completed; availability investigation pending |
+| Fire and Disaster Management Agency (FDMA) | Heat-related emergency transport counts | Historical audit and information availability investigation completed |
 | Japan Meteorological Agency (JMA) | Meteorological observations | Pending |
 | Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | Pending |
 | Ministry of the Environment (MOE) | Wet Bulb Globe Temperature observations | Pending |
@@ -48,6 +48,12 @@ This establishes the existence of a daily prefecture-level outcome suitable for 
 
 Historical information availability, compatibility with meteorological and demographic observations, and predictive performance remain to be established.
 
+The investigation of historical information availability establishes that preliminary and archived FDMA counts are not generally interchangeable.
+
+The initial operational forecasting model will exclude recent daily transport counts as predictive inputs unless their historical availability can be demonstrated.
+
+The investigation now proceeds to the meteorological observations provided by the Japan Meteorological Agency.
+
 ## 4. Investigation documents
 
 | Document | Scope |
@@ -55,6 +61,7 @@ Historical information availability, compatibility with meteorological and demog
 | [FDMA source investigation](fdma.md) | Statistical definitions, historical structure, validation results and limitations |
 | [FDMA source anomaly register](fdma-source-anomalies.md) | Source irregularities, documented exceptions and unresolved findings |
 | [FDMA data quality policy](fdma-data-quality-policy.md) | Reconstruction conditions, data preservation and analytical eligibility |
+| [FDMA historical information availability](fdma-information-availability.md) | Publication granularity, statistical revisions and point-in-time eligibility |
 
 Further source investigations will be added as their empirical basis becomes available.
 
@@ -69,6 +76,7 @@ The research scripts are maintained separately from the production package.
 | `scripts/research/fdma_validation_rules.py` | Reusable observation and reconciliation rules |
 | `scripts/research/inspect_fdma.py` | Historical observation audit across the nineteen annual workbooks |
 | `scripts/research/investigate_fdma_anomalies.py` | Targeted examination of historical numerical anomalies |
+| `scripts/research/compare_fdma_publications.py` | Comparison of preliminary weekly publications, final monthly statistics and archived observations |
 
 These tools serve to establish the properties that the future production components will need to accommodate.
 

@@ -427,6 +427,37 @@ Related additional invariants:
 - DI-023
 - DI-024
 
+### Statistical versions and information availability
+
+The same geographical and temporal observation key may occur in
+successive statistical dataset versions.
+
+Uniqueness constraints apply within the relevant dataset version.
+
+The `available_at` field must refer to the specific statistical
+representation retained by that version.
+
+Availability must not be inherited automatically from an earlier
+statistical version or from the corresponding observation date.
+
+Similarly, the availability of an aggregated observation does not
+establish the availability of its constituent observations.
+
+In particular, the publication of a weekly prefectural count or a
+daily national count does not establish the availability of daily
+prefectural counts.
+
+Where historical availability cannot be established, `available_at`
+must remain null unless a documented conservative availability bound
+can be established.
+
+Such observations must not contribute to operational predictive
+inputs before their established availability time.
+
+Successive statistical representations must remain distinguishable
+through their source resource references and immutable dataset
+versions.
+
 ## 10. DC-004: Weather Station Reference
 
 ### Purpose
@@ -889,17 +920,40 @@ Related requirements:
 
 ### Feature and target isolation
 
-Model input schemas must explicitly exclude the target
-column and any inadmissible target-derived information.
+Model input schemas must explicitly exclude the target column and
+any inadmissible target-derived information.
 
-Inference interfaces must receive feature representations
-without access to future observed outcomes.
+Inference interfaces must receive feature representations without
+access to future observed outcomes.
 
-Evaluation targets must be associated with generated
-predictions only within the evaluation workflow.
+Evaluation targets must be associated with generated predictions
+only within the evaluation workflow.
 
-Admissible lagged outcome features require separate
-point-in-time availability verification.
+Admissible lagged outcome features require separate point-in-time
+availability verification.
+
+For a feature derived from multiple observations, sufficient lineage
+must be retained to identify every contributing statistical version.
+
+Let $E_f$ denote the set of information items required to compute
+feature $f$.
+
+The information availability of that feature must satisfy:
+
+$$
+a(f)\geq\max_{x\in E_f}a(x)
+$$
+
+Any additional processing or publication delay must also be
+considered where relevant.
+
+If the availability of a contributing information item cannot be
+established, the resulting feature must not be treated as
+historically available without further evidence.
+
+The initial operational analytical dataset excludes daily
+autoregressive FDMA variables and recent transport moving averages
+whose historical availability has not been demonstrated.
 
 ### Target provenance and eligibility
 
@@ -912,6 +966,22 @@ The scientific evaluation protocol must explicitly establish whether reconstruct
 For inference records without an available target, target provenance fields must remain absent or null according to the declared dataset schema.
 
 Outcome provenance and contemporaneous outcome classifications must not be used as predictors of the same future outcome.
+
+The statistical version associated with each reference target must
+remain recoverable through dataset lineage.
+
+When historical model training is simulated, training targets must
+satisfy the applicable training information cutoff.
+
+Reference targets used for subsequent predictive evaluation may
+originate from a statistical version published after forecast
+issuance.
+
+The use of an observation as an evaluation target does not establish
+its eligibility as a historical predictive input.
+
+The selected reference target version must remain fixed within a
+comparative evaluation.
 
 ## 16. DC-010: Dataset Version Manifest
 

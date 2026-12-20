@@ -765,8 +765,28 @@ The meteorological and demographic investigations must determine whether those q
 
 A separate question concerns the information available before each prediction would have been issued.
 
-Historical publication times, revisions and access to archived preliminary observations remain to be established.
+The historical information availability investigation has been completed within the scope required for the initial forecasting model.
 
-Until these conditions are examined, the archive supports the preparation of retrospective research but does not establish the feasibility of an operational forecasting system.
+The remaining uncertainties concern the completeness of preliminary publication archives and the historical availability of daily prefectural transport counts.
+
+The initial operational model will not depend on information whose availability cannot be established.
 
 Predictive performance and operational usefulness remain empirical questions.
+
+## 14. Historical information availability
+
+The availability of daily prefectural transport counts in the historical archive does not establish their availability at earlier forecast issuance times.
+
+Four preliminary weekly publications from the 2026 collection season were compared with their corresponding archived observations.
+
+Across the 188 prefecture-week comparisons, 134 counts differ between the preliminary and archived versions.
+
+The preliminary national total across the four weeks is 34,895, compared with an archived total of 35,356. The cumulative absolute revision across prefectures is 729.
+
+A separate comparison with the final monthly publication for July 2026 establishes exact agreement for all 31 national daily totals.
+
+These results confirm the importance of distinguishing statistical versions, geographical resolution, temporal resolution and information availability.
+
+Daily autoregressive variables derived from the historical archive are excluded from the initial operational forecasting scope unless their historical availability can be established.
+
+The complete investigation, empirical results and modelling implications are documented in the [FDMA historical information availability investigation](fdma-information-availability.md).

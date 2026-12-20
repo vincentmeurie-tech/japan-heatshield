@@ -180,11 +180,25 @@ relevant geographic boundaries and reference periods.
 
 ### 4.4 Lagged features
 
-Lagged outcomes and meteorological observations may be
-used if their availability at prediction time is established.
+Lagged outcomes and meteorological observations may be used if their
+availability at prediction time is established.
 
-A positive lag does not automatically guarantee that
-the underlying information has already been published.
+A positive lag does not automatically guarantee that the underlying
+information has already been published.
+
+The FDMA publication investigation establishes that preliminary weekly
+counts and subsequently archived counts are not generally identical.
+
+Furthermore, the historical availability of daily prefecture-level
+transport counts has not been established.
+
+Daily autoregressive outcome variables and recent outcome moving
+averages are therefore excluded from the initial operational modelling
+scope.
+
+Published surveillance statistics may be considered subsequently if
+their historical availability and statistical versions can be
+established.
 
 ## 5. Information availability and temporal causality
 
@@ -255,6 +269,60 @@ conditional model behaviour.
 
 Scenario outputs must remain distinguishable from
 operational forecasts and causal intervention estimates.
+
+### 5.6 Statistical versions and availability
+
+Institutional reporting processes may produce successive statistical
+representations of observations associated with the same geographical
+and temporal coordinates.
+
+Let $Y_{g,t}^{(v)}$ denote the target count associated with
+prefecture $g$, observation date $t$ and statistical version $v$.
+
+Let $a(g,t,v)$ denote its established information availability time.
+
+For a forecast issued at time $s$, define the set of admissible
+statistical versions:
+
+$$
+\mathcal{V}_{g,t}(s)
+=
+\{v : a(g,t,v)\text{ is established and }a(g,t,v)\leq s\}
+$$
+
+Only versions belonging to this set may contribute to operational
+predictive information.
+
+When this set is empty, the corresponding outcome-derived information
+must not be treated as available at issuance time.
+
+For two comparable statistical versions, define the revision:
+
+$$
+\Delta_{g,t}^{(v_1,v_2)}
+=
+Y_{g,t}^{(v_2)}-Y_{g,t}^{(v_1)}
+$$
+
+This quantity measures the difference between statistical
+representations rather than a prediction error.
+
+For a historical model training cutoff $c$, a training target
+associated with version $v$ must satisfy:
+
+$$
+a(g,t,v)\leq c
+$$
+
+Reference outcomes used for subsequent predictive evaluation may
+originate from a later statistical version.
+
+The construction of predictive inputs, the estimation of model
+parameters and the evaluation of predictions must therefore preserve
+their respective information contexts.
+
+The empirical basis of these restrictions is documented in the
+[FDMA historical information availability investigation](data-sources/fdma-information-availability.md).
 
 ## 6. Predictive model abstraction
 
@@ -654,7 +722,9 @@ data contracts, interface contracts and automated tests.
 
 ## 13. Open scientific questions
 
-- Is daily prefecture-level outcome data available?
+- Which historical periods provide sufficient eligible outcome coverage?
+- Can the historical availability of daily prefecture-level outcomes
+  be established?
 - Are FDMA reporting definitions historically consistent?
 - Are archived weather forecasts available?
 - How should weather stations represent entire prefectures?
