@@ -361,31 +361,76 @@ where relevant to point-in-time evaluation.
 
 Classification: Analytical observation concept.
 
-Represents a recorded count of people transported by
-emergency services for heat-related conditions.
+Represents the reported or explicitly reconstructed count of people transported by emergency services for heat-related conditions.
 
 Candidate attributes:
 
 - observation key
-- transport count
+- source transport count
+- canonical transport count
 - observation status
+- value origin
+- reconstruction rule reference
+- source record reference
+- quality flags
 - availability metadata
 - dataset version reference
 
-For a valid observed count:
+For an available and admissible canonical count:
 
 $$
-y \in \mathbb{N}_0
+y\in\mathbb N_0
 $$
 
-Missing or uncollected observations must not automatically
-be converted into zero-count observations.
+The observation status describes the availability and derivation of the canonical value.
 
-The target represents recorded emergency transports,
-not all heat-related illnesses.
+The value origin describes its relationship with the original source information.
 
-Source reporting categories and revisions may require
-additional dimensions before analytical aggregation.
+A directly reported observation preserves equality between its source and canonical counts.
+
+A reconstructed observation requires an authorized transformation and explicit provenance.
+
+Missing or uncollected observations must not automatically be converted into zero-count observations.
+
+The target represents emergency transports, not all heat-related illnesses.
+
+Supplementary age, severity and location classifications may require separate normalized relations.
+
+A contradiction in a supplementary classification must remain identifiable without necessarily invalidating the primary outcome.
+
+#### Mathematical representation of reconstruction
+
+Let $\mathcal C(r)$ denote the set of canonical values compatible with the documented reconstruction constraints for source record $r$.
+
+A deterministic reconstruction is admissible only when:
+
+$$
+|\mathcal C(r)|=1
+$$
+
+and the conditions of an authorized reconstruction policy are satisfied.
+
+The reconstructed value is the unique element of $\mathcal C(r)$.
+
+Existence and uniqueness under the constraints do not establish that the source measurements themselves are free from error.
+
+#### Analytical eligibility
+
+Observation validity and analytical eligibility are distinct.
+
+Let $V(r)$ denote the elementary validity predicate and $E(r,c)$ the eligibility predicate for scientific context $c$.
+
+Then:
+
+$$
+E(r,c)=1\Rightarrow V(r)=1
+$$
+
+The converse does not necessarily hold.
+
+Eligibility may depend on quality findings, value origin, evaluation scope and information availability.
+
+The canonical domain representation must preserve the information required to evaluate these conditions.
 
 ### 6.8 WeatherValues
 
@@ -490,9 +535,16 @@ documented source-specific tolerances.
 Candidate statuses include:
 
 - OBSERVED
+- RECONSTRUCTED
 - MISSING
 - NOT_COLLECTED
 - INVALID
+
+`RECONSTRUCTED` identifies a canonical value derived under an explicitly authorized deterministic reconstruction policy.
+
+`INVALID` identifies a source validation state. Invalid source records must not be admitted into canonical datasets as valid observations.
+
+The reconstruction status is applicable only to observation types for which a corresponding policy has been established.
 
 These statuses must be refined against actual source
 reporting conventions.
@@ -1005,7 +1057,7 @@ performance.
 
 | ID | Invariant | Related rule |
 | --- | --- | --- |
-| DI-001 | Observed transport counts are non-negative integers. | BR-001 |
+| DI-001 | Reported and deterministically reconstructed transport counts must be non-negative integers. | BR-001 |
 | DI-002 | Population denominators are positive when used for incidence. | BR-002 |
 | DI-003 | Geographic identifiers reference valid territories. | BR-003 |
 | DI-004 | Missing counts are distinct from observed zero counts. | BR-004 |
@@ -1026,6 +1078,9 @@ performance.
 | DI-019 | Versioned data lineage is acyclic. | FR-DPR-010 |
 | DI-020 | Observation periods have positive duration. | FR-DPR-003 |
 | DI-021 | Central intervals from one distribution are nested. | FR-PRD-003 |
+| DI-022 | Reported and reconstructed values retain distinguishable origins and source representations. | BR-004, FR-DPR-010 |
+| DI-023 | Deterministic reconstruction requires an authorized rule, supporting provenance and a uniquely determined admissible value. | BR-004, FR-DPR-004, FR-DPR-011 |
+| DI-024 | Analytical eligibility preserves applicable quality, reconstruction and information availability constraints. | BR-008, BR-009, FR-DPR-009 |
 
 Some invariants are enforced by domain objects.
 

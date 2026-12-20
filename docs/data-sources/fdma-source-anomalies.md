@@ -16,14 +16,16 @@ A documented exception does not constitute a general relaxation of validation re
 
 | Identifier | Finding | Status |
 |---|---|---|
-| FDMA-001 | Heterogeneous geographical identifier representations | Normalization tested |
-| FDMA-002 | Historical schema evolution | Schema profiling completed |
+| FDMA-001 | Heterogeneous geographical identifier representations | Validated |
+| FDMA-002 | Historical schema evolution | Validated |
 | FDMA-003 | Unnamed trailing spreadsheet columns | Characterized |
-| FDMA-004 | Inconsistent worksheet name separators | Identified |
-| FDMA-005 | Historical worksheet row deficits | Open |
-| FDMA-006 | Historical worksheet row excesses | Open |
-| FDMA-007 | Missing unknown-age counts in 2026 | Open |
-| FDMA-008 | Unnamed numerical cells in August 2008 | Profiling exception tested |
+| FDMA-004 | Inconsistent worksheet name separators | Handled |
+| FDMA-005 | Historical missing observation keys | Quantified, mechanism unresolved |
+| FDMA-006 | Additional non-statistical rows | Resolved |
+| FDMA-007 | Missing unknown-age counts in 2026 | Characterized |
+| FDMA-008 | Unnamed numerical cells in August 2008 | Exception validated |
+| FDMA-009 | Missing transport totals in June 2014 | Reconstruction policy specified |
+| FDMA-010 | Contradictory daily classifications in 2008-2009 | Characterized, temporal attribution unresolved |
 
 The register distinguishes established source characteristics from unresolved anomalies.
 
@@ -49,7 +51,9 @@ The proposed canonical representation uses two-character strings.
 
 Normalization must not silently introduce geographical identifiers outside the accepted domain, truncate fractional values or remove duplicate identifiers without reporting them.
 
-The reference normalization has been tested. Its application to the complete set of historical observation records remains part of the forthcoming validation.
+The historical audit successfully validated the geographical identities
+of all identified observation records. Historical boundary compatibility
+with other institutional sources remains to be established.
 
 ### FDMA-002: Historical schema evolution
 
@@ -71,7 +75,10 @@ A positional parser could interpret a category count as belonging to another cla
 
 Source columns must consequently be identified by normalized names and checked against explicit schema definitions.
 
-The historical profiling run classified all 85 monthly worksheets. Observation-level compatibility and semantic consistency across the full archive remain to be established.
+All 85 monthly worksheets were subsequently examined at observation level.
+The remaining numerical and coverage anomalies are documented separately.
+Semantic comparability across historical reporting definitions remains
+a distinct scientific question.
 
 ### FDMA-003: Unnamed trailing spreadsheet columns
 
@@ -117,68 +124,66 @@ The resulting year and month must still be checked against the observation dates
 
 The source names remain unchanged.
 
-### FDMA-005: Historical worksheet row deficits
+### FDMA-005: Historical missing observation keys
 
-The physical dimensions of several worksheets between 2010 and 2013 are smaller than those expected from complete coverage of the 47 prefectures.
+The historical inspection establishes that the physical row deficits observed between 2010 and 2013 correspond to absent geographical and temporal observation keys.
 
-| Year | Expected observations | Physical rows excluding header | Difference |
-|---|---:|---:|---:|
-| 2010 | 5,734 | 4,880 | -854 |
-| 2011 | 5,734 | 5,580 | -154 |
-| 2012 | 5,734 | 5,472 | -262 |
-| 2013 | 5,734 | 5,501 | -233 |
-| Total | 22,936 | 21,433 | -1,503 |
+| Year | June | July | August | September | Total |
+|---|---:|---:|---:|---:|---:|
+| 2010 | 74 | 227 | 20 | 533 | 854 |
+| 2011 | 90 | 4 | 10 | 50 | 154 |
+| 2012 | 117 | 40 | 9 | 96 | 262 |
+| 2013 | 96 | 26 | 14 | 97 | 233 |
+| Total | 377 | 297 | 53 | 776 | 1,503 |
 
-The largest discrepancy occurs in 2010. The number of physical rows is approximately 15% lower than the theoretical observation count.
+Missingness is unevenly distributed across geographical territories and collection periods.
 
-These differences are calculated from worksheet dimensions. They must not be interpreted directly as verified missing observation keys.
+September 2010 alone accounts for 533 absent keys, representing approximately 37.8% of its expected observations.
 
-The consequences for statistical modelling depend on the nature of the discrepancy.
+The inspection establishes the absence of the corresponding records. It does not establish their transport counts or explain why they were omitted.
 
-If observations were omitted because no transport occurred, the archive may contain an implicit representation of zero counts. If observations were omitted for another reason, reconstructing them as zeros would bias the outcome distribution.
+The possibility of preferential omission of zero-count observations remains a hypothesis.
 
-Neither explanation has been established.
+**Treatment:** preserve missingness. No target imputation is authorized.
 
-The next investigation must compare the observed geographical and temporal keys with the expected collection domain, examine the distribution of absent keys and seek documentary evidence concerning historical reporting practices.
+**Status:** quantified; missingness mechanism unresolved.
 
-No outcome imputation is authorized on the basis of this finding.
+### FDMA-006: Additional non-statistical rows
 
-### FDMA-006: Historical worksheet row excesses
+The historical inspection resolves the excess physical row counts observed in 2015 and 2023.
 
-Three worksheets contain more physical rows than expected.
+| Worksheet | Additional physical rows | Rows without named statistical values |
+|---|---:|---:|
+| 2015_08 | 2 | 2 |
+| 2015_09 | 2 | 2 |
+| 2023_09 | 46 | 46 |
+| Total | 50 | 50 |
 
-| Worksheet | Expected observations | Physical rows excluding header | Difference |
-|---|---:|---:|---:|
-| `2015_08` | 1,457 | 1,459 | +2 |
-| `2015_09` | 1,410 | 1,412 | +2 |
-| `2023_09` | 1,410 | 1,456 | +46 |
-| Total | 4,277 | 4,327 | +50 |
+No duplicate or unexpected observation keys were identified in these worksheets.
 
-An excess physical row count does not establish the presence of duplicate observations.
+The additional rows do not contain identified statistical observations.
 
-The additional rows may be empty, formatted, annotated or populated with statistical records. They may also contain observations outside the expected collection period.
+Their exclusion restores the expected observation count without deleting any observation.
 
-Their actual contents must be examined.
+**Treatment:** exclude verified non-statistical rows.
 
-If repeated observation keys are identified, the corresponding records must be compared before any decision concerning deduplication can be made.
-
-Automatic removal of duplicate keys is not authorized by this finding.
+**Status:** resolved for the inspected resource versions.
 
 ### FDMA-007: Missing unknown-age counts in 2026
 
-Preliminary inspection of the first observation in each of the five 2026 worksheets revealed a missing value in the unknown-age column.
+The unknown-age column is physically present in the five monthly worksheets of the 2026 workbook.
 
-The physical schema contains the field `年齢区分：不明`, but the inspected cells return `None` when read with OpenPyXL using cached values.
+However, all 7,191 corresponding values are missing.
 
-This differs from the 2024 workbook, in which the field is absent, and the 2025 workbook, in which the field is present and the validated counts are zero.
+The severity and place-of-occurrence classifications reconcile with the reported totals. All primary transport counts remain admissible under the elementary target validation rules.
 
-The distinction has a direct consequence for the statistical representation.
+The complete age reconciliation cannot be performed.
 
-A missing category count cannot be assumed to be zero merely because the corresponding column exists.
+A missing category value must not be interpreted as a directly reported zero.
 
-The frequency and distribution of these missing values must be established through exhaustive inspection. Their cause, including the possibility of differences in spreadsheet representation, remains unknown.
+**Treatment:** preserve the missing category values and identify the age classification as incomplete. Assess eligibility independently for each statistical dimension.
 
-The age breakdown must be assessed separately from the primary transport count. A record with incomplete age information may still contain a valid outcome observation.
+**Status:** characterized; no modification of the reported transport totals required.
 
 ### FDMA-008: Unnamed numerical cells in the August 2008 worksheet
 
@@ -227,7 +232,78 @@ This result establishes that the exception is recognized by the current investig
 
 It does not establish the validity of the remaining fourteen columns.
 
-The original workbook remains unchanged. Observation coverage, data types and numerical consistency must still be verified independently.
+The historical observation validator reproduced the exception and confirmed
+complete observation coverage and numerical reconciliation for the affected
+worksheet. The original workbook remains unchanged.
+
+### FDMA-009: Missing transport totals in June 2014
+
+The worksheet `2014_06` contains all 1,410 expected observation keys.
+
+For 388 of these observations, the total transport count is absent.
+
+Inspection in formula-reading mode returned objects of type `EmptyCell` for every affected target cell. No formula was detected in those cells.
+
+All six age categories and all five severity categories contain valid integer zeros for every affected observation.
+
+| Indicator | Result |
+|---|---:|
+| Expected observation keys | 1,410 |
+| Present observation keys | 1,410 |
+| Admissible reported totals | 1,022 |
+| Absent totals | 388 |
+| Complete and concordant supplementary classifications | 388 |
+| Concordant classification sums equal to zero | 388 |
+
+The affected workbook is `heatstroke003_data_h26.xlsx`.
+
+Resource SHA-256:
+
+`43f1f4bdcbfa1a4e7053be579ae8dc9f76d8cec4613fc94fa2d2f09f90077f6e`
+
+The corresponding age and severity classifications support deterministic reconstruction under the assumption that both classifications are exhaustive and correctly reported.
+
+The reconstructed value is distinguishable from a directly reported total.
+
+**Treatment:** reconstruction restricted to the documented resource version and the 388 identified observations, subject to the conditions specified in the data quality policy.
+
+**Status:** reconstruction policy specified; production implementation pending.
+
+### FDMA-010: Contradictory daily classifications in 2008 and 2009
+
+Seventeen observations exhibit discrepancies between their reported totals and supplementary classifications.
+
+Six observations occur in July 2008, eight in August 2009 and three in September 2009.
+
+For fifteen observations, the age and severity classifications agree with each other but contradict the reported total.
+
+For the other two observations, the severity classification agrees with the total while the age classification does not.
+
+The discrepancies compensate over consecutive days within the same prefecture.
+
+| Prefecture code | Period | Source rows | Aggregate transports |
+|---|---|---|---:|
+| 08 | 2008-07-11 to 2008-07-12 | 229, 230 | 28 |
+| 40 | 2008-07-13 to 2008-07-14 | 1223, 1224 | 42 |
+| 47 | 2008-07-11 to 2008-07-12 | 1438, 1439 | 5 |
+| 21 | 2009-08-11 to 2009-08-12 | 492, 539 | 20 |
+| 37 | 2009-08-13 to 2009-08-14 | 602, 649 | 5 |
+| 28 | 2009-08-17 to 2009-08-18 | 781, 828 | 44 |
+| 45 | 2009-08-19 to 2009-08-20 | 892, 939 | 11 |
+| 19 | 2009-09-26 to 2009-09-28 | 1195, 1242, 1289 | 3 |
+| Total | | | 158 |
+
+Within each interval, the aggregated reported total agrees with both aggregated classification sums.
+
+The observed pattern suggests an inconsistency in the temporal assignment of some counts. Its cause cannot be established from the supplied workbooks.
+
+Agreement between two classifications does not constitute independent evidence that the reported daily total is incorrect.
+
+**Treatment:** preserve the original daily totals, record the reconciliation failures and support sensitivity analyses excluding the affected observations. No automatic temporal redistribution is authorized.
+
+**Status:** characterized; correct daily attribution unresolved.
+
+See the [FDMA data quality policy](fdma-data-quality-policy.md) for the applicable treatment conditions.
 
 ## 4. General treatment principles
 
@@ -243,26 +319,34 @@ Any information excluded from the normalized representation must remain recovera
 
 ## 5. Reproduction
 
-The findings were established through the acquisition and profiling tools maintained under `scripts/research/`, together with targeted inspection of the affected workbooks.
-
-The primary historical profiling command is:
+The documented findings were established through the following investigation tools:
 
 ```bash
 python scripts/research/profile_fdma_schemas.py
+python scripts/research/inspect_fdma.py
+python scripts/research/investigate_fdma_anomalies.py
 ```
 
-The current schema profiling reference is:
+The completed historical audit establishes the following reference results.
 
 | Indicator | Result |
 |---|---:|
 | Annual workbooks | 19 |
 | Monthly worksheets | 85 |
-| Classified worksheets | 85 |
-| Rejected worksheets | 0 |
 | Schema families | 3 |
-| Recognized documented exceptions | 1 |
-| Exit code | 0 |
+| Documented structural exceptions | 1 |
+| Expected observations | 122,153 |
+| Admissible reported counts | 120,262 |
+| Missing observation keys | 1,503 |
+| Missing primary totals | 388 |
+| Unexpected observation keys | 0 |
+| Duplicate observation keys | 0 |
+| Failed classification checks | 32 |
+| Historical baseline failures | 0 |
+| Audit exit code | 0 |
 
-Observation-level validation of the complete historical archive remains pending.
+The structured historical validation report preserves the source fingerprints and detailed findings.
 
-See [FDMA source investigation](fdma.md) for the statistical interpretation of these findings.
+Its successful generation establishes completion of the audit, not acceptance of an analytical dataset.
+
+The [FDMA source investigation](fdma.md) provides the statistical interpretation of the results. The [FDMA data quality policy](fdma-data-quality-policy.md) defines the permitted treatments.

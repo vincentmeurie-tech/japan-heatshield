@@ -120,6 +120,47 @@ comparison.
 Excluded observations and exclusion reasons must
 be documented.
 
+### 5.1 Target provenance and sensitivity analysis
+
+The historical FDMA investigation establishes that structural admissibility does not necessarily imply suitability for statistical estimation.
+
+An admissible reported count may be contradicted by supplementary classifications. Conversely, an absent total may be uniquely determined by the statistical information supplied alongside it.
+
+These situations require distinct scientific eligibility decisions.
+
+Let $\Omega$ denote the expected observation domain and let $E_c(g,t)$ denote the eligibility predicate associated with scientific context $c$.
+
+The analytical sample is defined as:
+
+$$
+\Omega_c =
+\{(g,t)\in\Omega : E_c(g,t)=1\}
+$$
+
+The eligibility predicate must account for the observation status, value origin, relevant quality findings and applicable temporal restrictions.
+
+The primary evaluation sample should preferentially contain directly reported target counts without unresolved target-related contradictions.
+
+Deterministically reconstructed targets may be included in explicitly documented alternative samples when their reconstruction policies have been satisfied.
+
+The sensitivity analysis must distinguish two effects.
+
+First, the effect of including reconstructed values during model estimation can be assessed by comparing models trained under different eligibility policies and evaluated on the same reference sample.
+
+Second, the effect of including reconstructed values in the evaluation sample can be assessed using a fixed model configuration and explicitly identified alternative evaluation domains.
+
+Where evaluation domains differ, their composition, sample sizes and outcome distributions must be reported. Differences in aggregate scores must not be attributed solely to differences in predictive performance.
+
+Observations affected by unresolved daily reconciliation failures must remain identifiable. Their inclusion or exclusion must be determined before final model evaluation.
+
+Missing observation keys must not contribute fabricated outcomes to model estimation or predictive scoring.
+
+All eligibility policies must be established before examination of the final held-out test results.
+
+For operational forecast simulation, reconstructed values used as historical inputs must additionally satisfy the relevant information availability constraints.
+
+The empirical findings and authorized reconstruction conditions are documented in the [FDMA data quality policy](data-sources/fdma-data-quality-policy.md).
+
 ## 6. Reference models
 
 ### 6.1 Baseline registry

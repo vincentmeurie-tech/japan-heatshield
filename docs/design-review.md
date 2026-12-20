@@ -127,3 +127,52 @@ No architectural replacement is justified by the evidence obtained so far.
 The next investigation will extend observation-level validation to the remaining seasons before determining the usable historical sample.
 
 See the [institutional data source investigation](data-sources/README.md), the [FDMA source assessment](data-sources/fdma.md) and the [FDMA anomaly register](data-sources/fdma-source-anomalies.md).
+
+## 9. Empirical follow-up: Historical FDMA observation audit
+
+The historical audit extends the initial assessment of the primary outcome to all nineteen acquired collection seasons.
+
+Of the 122,153 expected observations, 120,262 contain admissible reported transport counts.
+
+The remaining difference consists of 1,503 absent observation keys and 388 identifiable observations without a reported total.
+
+The latter records contain complete and concordant supplementary classifications, establishing a candidate deterministic reconstruction under explicit assumptions.
+
+The historical investigation also identified seventeen observations with contradictory daily classifications.
+
+These findings do not require a replacement of the initial software architecture. They require a more precise representation of source information and normalized values.
+
+### 9.1. Design refinements
+
+| Identifier | Refinement |
+|---|---|
+| DR-008 | Distinguish reported and reconstructed observation values |
+| DR-009 | Preserve supplementary classification findings independently of primary outcome validity |
+| DR-010 | Distinguish structural admissibility from scientific sample eligibility |
+| DR-011 | Require explicitly scoped reconstruction policies and supporting lineage |
+
+These refinements are reflected in the domain model and canonical data contracts.
+
+### 9.2. Feasibility assessment
+
+Daily prefecture-level outcome representation is established across the historical archive.
+
+Twelve consecutive collection seasons, from 2015 to 2026, provide complete reported target coverage.
+
+The proposed initial modelling resolution can therefore be retained.
+
+However, neither the final analytical period nor the operational forecasting scope can yet be established.
+
+The remaining investigations concern meteorological and demographic compatibility, historical publication delays, revisions and information availability.
+
+No statistical model has been fitted or evaluated.
+
+### 9.3. Implementation consequences
+
+The source-specific investigation tools establish the empirical basis of the forthcoming production components.
+
+The data engineering implementation must preserve original resource versions, apply only authorized transformations and retain quality information throughout dataset construction.
+
+The proposed reconstruction mechanism must be tested independently before being used to construct an accepted analytical dataset.
+
+See the [FDMA investigation](data-sources/fdma.md), [anomaly register](data-sources/fdma-source-anomalies.md) and [data quality policy](data-sources/fdma-data-quality-policy.md).

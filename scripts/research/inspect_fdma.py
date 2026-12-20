@@ -1,346 +1,533 @@
-"""Inspect FDMA annual workbooks without modifying source data."""
+"""Audit historical FDMA observations without modifying source resources."""
 
-from calendar import monthrange
-from collections import Counter
-from datetime import datetime
+import argparse
+import json
+import re
+import sys
+from collections import Counter, defaultdict
+from collections.abc import Iterator
+from dataclasses import dataclass
+from datetime import date, datetime
 from hashlib import file_digest
+from importlib import import_module
 from pathlib import Path
-from unicodedata import normalize
+from typing import Protocol, TypedDict, cast
 
-from openpyxl import load_workbook
+# Support both the existing direct invocation and package imports in tests.
+if __package__ in (None, ""):
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from scripts.research.fdma_validation_rules import (  # noqa: E402
+    ObservationKey,
+    assess_coverage,
+    evaluate_classification,
+    expected_monthly_keys,
+    is_valid_count,
+    normalize_observation_date,
+    normalize_prefecture_code,
+)
 
 ROOT = Path("data/raw/fdma")
-REFERENCE_PATH = ROOT / "reference/heatstroke003_code.xlsx"
-
-REQUIRED_COLUMNS = {
-    "日付",
-    "都道府県コード",
-    "搬送人員（計）",
+REFERENCE = "reference/heatstroke003_code.xlsx"
+DATE = "日付"
+CODE = "都道府県コード"
+TOTAL = "搬送人員（計）"
+AGE = tuple(f"年齢区分：{name}" for name in ("新生児", "乳幼児", "少年", "成人", "高齢者"))
+UNKNOWN = "年齢区分：不明"
+SEVERITY = tuple(f"傷病程度：{name}" for name in ("死亡", "重症", "中等症", "軽症", "その他"))
+LOCATION = tuple(
+    f"発生場所：{name}"
+    for name in (
+        "住居",
+        "仕事場①",
+        "仕事場②",
+        "教育機関",
+        "公衆(屋内)",
+        "公衆(屋外)",
+        "道路",
+        "その他",
+    )
+)
+COMMON = frozenset((DATE, CODE, TOTAL, *AGE, *SEVERITY))
+SCHEMAS = {
+    COMMON | {UNKNOWN}: "A",
+    COMMON | {UNKNOWN, *LOCATION}: "B",
+    COMMON | set(LOCATION): "C",
 }
-
-AGE_COLUMNS = {
-    "年齢区分：新生児",
-    "年齢区分：乳幼児",
-    "年齢区分：少年",
-    "年齢区分：成人",
-    "年齢区分：高齢者",
+BASELINES = {2024: (7191, 97578, 1130), 2025: (7191, 100510, 1156)}
+BASELINE_HASHES = {
+    2024: "d61357c11ae0c1824b5b85431d8acf131d69d341794766ba5416abc49e1b3d60",
+    2025: "d7e0c764f0b1f83fbfdb62afcdd105701811bb9b5f96f0ba8ab673edddf49316",
 }
+REFERENCE_HASH = "ce39927260fc760f331f4da74dc08d599db31dfa921faaabc696eec5b4e25bb1"
+EXCEPTION_HASH = "713af5a019e6a3b4bc32a65692331da7ed0936a8d91202fbe5614d94b0403644"
+SHEET_PATTERN = re.compile(r"(\d{4})[_.](0[1-9]|1[0-2])")
 
-SEVERITY_COLUMNS = {
-    "傷病程度：死亡",
-    "傷病程度：重症",
-    "傷病程度：中等症",
-    "傷病程度：軽症",
-    "傷病程度：その他",
-}
 
-LOCATION_COLUMNS = {
-    "発生場所：住居",
-    "発生場所：仕事場①",
-    "発生場所：仕事場②",
-    "発生場所：教育機関",
-    "発生場所：公衆(屋内)",
-    "発生場所：公衆(屋外)",
-    "発生場所：道路",
-    "発生場所：その他",
-}
+type UnnamedCell = tuple[int, int, object, object, object]
 
-OPTIONAL_COLUMNS = {
-    "年齢区分：不明",
-}
 
-EXPECTED_COLUMNS = REQUIRED_COLUMNS | AGE_COLUMNS | SEVERITY_COLUMNS | LOCATION_COLUMNS
+class SheetReader(Protocol):
+    """Minimal interface required by the spreadsheet audit."""
 
-EXPECTED_TOTALS = {
-    2024: 97578,
-    2025: 100510,
-}
+    @property
+    def title(self) -> str: ...
+
+    def iter_rows(self, *, values_only: bool) -> Iterator[tuple[object, ...]]: ...
+
+
+class WorkbookReader(Protocol):
+    """Read-only workbook operations used by this investigation."""
+
+    @property
+    def worksheets(self) -> list[SheetReader]: ...
+
+    def __getitem__(self, title: str) -> SheetReader: ...
+
+    def close(self) -> None: ...
+
+
+def open_workbook(path: Path, *, data_only: bool) -> WorkbookReader:
+    """Load the optional research dependency only when reading a workbook."""
+    module = import_module("openpyxl")
+    return cast(WorkbookReader, module.load_workbook(path, read_only=True, data_only=data_only))
+
+
+class KeyReport(TypedDict):
+    prefecture_code: int
+    date: str
+
+
+class RowIssue(TypedDict):
+    row: int
+    issues: list[str]
+
+
+class SheetReport(TypedDict):
+    sheet: str
+    year: int
+    month: int
+    schema_family: str
+    source_exception: str | None
+    expected_count: int
+    observed_identity_rows: int
+    coverage: float
+    missing_keys: list[KeyReport]
+    unexpected_keys: list[KeyReport]
+    duplicate_keys: list[KeyReport]
+    duplicate_excess_rows: int
+    counts: dict[str, int]
+    classifications: dict[str, dict[str, int]]
+    row_issues: list[RowIssue]
+    admissible_target_count: int
+    admissible_transport_sum: int
+    admissible_zero_count: int
+    global_ambiguous_rows: list[int]
+
+
+class DuplicateLocation(TypedDict):
+    year: int
+    sheet: str
+    row: int
+    total_repr: str
+
+
+class DuplicateReport(KeyReport):
+    locations: list[DuplicateLocation]
+
+
+class ArchiveReport(TypedDict):
+    report_kind: str
+    reference_sha256: str
+    annual_sha256: dict[int, str]
+    annual: dict[int, dict[str, int]]
+    worksheets: list[SheetReport]
+    global_duplicate_keys: list[DuplicateReport]
+    baseline_failures: list[int]
+    reference_matches_baseline: bool
+
+
+@dataclass(frozen=True, slots=True)
+class Record:
+    """An identified physical observation, not necessarily an accepted target."""
+
+    key: ObservationKey
+    total: object
+    row: int
+    sheet: str
+    year: int
+    in_domain: bool
+
+
+@dataclass(slots=True)
+class SheetAudit:
+    """Intermediate result; archive-wide uniqueness is assessed afterwards."""
+
+    report: SheetReport
+    records: list[Record]
 
 
 def sha256(path: Path) -> str:
-    """Return the SHA-256 digest of a source resource."""
+    """Return the canonical lowercase resource digest."""
     with path.open("rb") as stream:
         return file_digest(stream, "sha256").hexdigest()
 
 
-def is_valid_count(value: object) -> bool:
-    """Reject missing, negative and non-integer counts."""
-    return type(value) is int and value >= 0
+def annual_filename(year: int) -> str:
+    """Identify a workbook in the already discovered 2008-2026 inventory."""
+    if not 2008 <= year <= 2026:
+        raise ValueError(f"Year outside audited archive: {year}")
+    suffix = f"h{year - 1988}" if year <= 2018 else f"r{year - 2018}"
+    if year == 2015:
+        suffix += "_2"
+    return f"heatstroke003_data_{suffix}.xlsx"
 
 
-def normalize_prefecture_code(value: object) -> int:
-    """Normalize and validate a source prefecture identifier."""
+def collection_months(year: int) -> range:
+    """Return the observed worksheet calendar, not a proof of collection completeness."""
+    if not 2008 <= year <= 2026:
+        raise ValueError(f"Year outside audited archive: {year}")
+    first = 7 if year <= 2009 else 6 if year <= 2014 or year == 2020 else 5
+    return range(first, 10)
 
-    if type(value) is int:
-        code = value
 
-    elif isinstance(value, str):
-        normalized = normalize("NFKC", value).strip()
+def load_reference(path: Path) -> frozenset[int]:
+    """Validate the geographical reference independently of the observations."""
+    workbook = open_workbook(path, data_only=True)
+    try:
+        rows = workbook["都道府県コード"].iter_rows(values_only=True)
+        next(rows)
+        codes = [
+            normalize_prefecture_code(row[0])
+            for row in rows
+            if any(value is not None for value in row)
+        ]
+    finally:
+        workbook.close()
+    if len(codes) != 47 or set(codes) != set(range(1, 48)):
+        raise ValueError("Invalid prefecture reference coverage or duplicate identifiers.")
+    return frozenset(codes)
 
-        if not normalized.isascii() or not normalized.isdecimal():
-            raise ValueError(f"Invalid prefecture code: {value!r}")
 
-        code = int(normalized)
+def key_json(key: ObservationKey) -> KeyReport:
+    """Convert a key to its JSON representation."""
+    return {"prefecture_code": key[0], "date": key[1].isoformat()}
 
-    else:
-        raise ValueError(
-            f"Unsupported prefecture code type: {type(value).__name__}, value={value!r}"
+
+def keys_json(keys: frozenset[ObservationKey]) -> list[KeyReport]:
+    """Return deterministically ordered observation keys."""
+    return [key_json(key) for key in sorted(keys)]
+
+
+def known_exception(
+    filename: str,
+    fingerprint: str,
+    sheet_name: str,
+    cells: list[UnnamedCell],
+) -> bool:
+    """Recognize FDMA-008 only for the documented resource and observations."""
+    return (
+        filename == "heatstroke003_data_h20.xlsx"
+        and fingerprint == EXCEPTION_HASH
+        and sheet_name == "2008_08"
+        and len(cells) == 16
+        and {cell[0] for cell in cells} == set(range(482, 498))
+        and all(
+            col == 15
+            and type(value) is int
+            and value == 0
+            and type(code) is int
+            and code == 16
+            and observed_date == datetime(2008, 8, row - 466)
+            for row, col, value, observed_date, code in cells
         )
-
-    if not 1 <= code <= 47:
-        raise ValueError(f"Prefecture code outside valid range: {code}")
-
-    return code
-
-
-def load_prefecture_codes() -> set[int]:
-    """Read and validate prefecture identifiers from the FDMA reference."""
-
-    workbook = load_workbook(
-        REFERENCE_PATH,
-        read_only=True,
-        data_only=True,
     )
 
-    try:
-        sheet = workbook["都道府県コード"]
-        codes: list[int] = []
 
-        for row_number, row in enumerate(
-            sheet.iter_rows(
-                min_row=2,
-                max_col=2,
-                values_only=True,
-            ),
-            start=2,
-        ):
-            raw_code, name = row
-
-            try:
-                code = normalize_prefecture_code(raw_code)
-            except ValueError as exc:
-                raise ValueError(
-                    f"Invalid reference at row {row_number}: code={raw_code!r}, name={name!r}"
-                ) from exc
-
-            codes.append(code)
-
-        if len(codes) != 47:
-            raise ValueError(f"Expected 47 reference records, found {len(codes)}.")
-
-        if len(set(codes)) != len(codes):
-            raise ValueError("Duplicate normalized prefecture codes.")
-
-        if set(codes) != set(range(1, 48)):
-            raise ValueError("Unexpected prefecture reference coverage.")
-
-        return set(codes)
-
-    finally:
-        workbook.close()
-
-
-def inspect_workbook(
-    path: Path,
+def inspect_sheet(
+    sheet: SheetReader,
+    raw_sheet: SheetReader,
+    *,
+    filename: str,
+    fingerprint: str,
     year: int,
-    prefecture_codes: set[int],
-) -> None:
-    """Inspect annual coverage, schema and count consistency."""
+    month: int,
+    codes: frozenset[int],
+) -> SheetAudit:
+    """Inspect every physical row and preserve distinct validation dimensions."""
+    expected = expected_monthly_keys(year, month, codes)
+    rows = sheet.iter_rows(values_only=True)
+    raw_rows = raw_sheet.iter_rows(values_only=True)
+    raw_header = next(raw_rows, ())
+    cached_header = next(rows, ())
+    if raw_header != cached_header:
+        raise ValueError(f"{sheet.title}: header differs between formula and cached views")
+    header = list(raw_header)
+    while header and header[-1] is None:
+        header.pop()
+    if not header or any(not isinstance(value, str) or not value.strip() for value in header):
+        raise ValueError(f"{sheet.title}: invalid header")
+    names = [str(value).strip() for value in header]
+    if len(names) != len(set(names)) or frozenset(names) not in SCHEMAS:
+        raise ValueError(f"{sheet.title}: unrecognized or duplicate schema: {names!r}")
+    family = SCHEMAS[frozenset(names)]
+    index = {name: i for i, name in enumerate(names)}
+    groups: dict[str, tuple[str, ...] | None] = {
+        "age": (*AGE, UNKNOWN) if UNKNOWN in index else AGE,
+        "severity": SEVERITY,
+        "location": LOCATION if set(LOCATION) <= index.keys() else None,
+    }
+    counts: Counter[str] = Counter()
+    category_counts: dict[str, Counter[str]] = {name: Counter() for name in groups}
+    records: list[Record] = []
+    issues: list[RowIssue] = []
+    unnamed: list[UnnamedCell] = []
+    for number, (row, raw_row) in enumerate(zip(rows, raw_rows, strict=True), start=2):
+        counts["physical_rows"] += 1
+        for column, value in enumerate(raw_row[len(names) :], start=len(names) + 1):
+            if value is not None:
+                unnamed.append((number, column, value, row[index[DATE]], row[index[CODE]]))
+        if all(value is None for value in raw_row[: len(names)]):
+            counts["blank_named_rows"] += 1
+            continue
+        counts["nonblank_named_rows"] += 1
+        for field, column in index.items():
+            raw_value = raw_row[column]
+            if isinstance(raw_value, str) and raw_value.startswith("="):
+                counts[f"formula_field:{field}"] += 1
+        total = row[index[TOTAL]]
+        row_issues: list[str] = []
+        if not is_valid_count(total):
+            counts["invalid_total"] += 1
+            row_issues.append(f"invalid_total: {total!r}")
+        observed_date: date | None
+        try:
+            observed_date = normalize_observation_date(row[index[DATE]])
+        except ValueError:
+            counts["invalid_date"] += 1
+            row_issues.append(f"invalid_date: {row[index[DATE]]!r}")
+            observed_date = None
+        code: int | None
+        try:
+            code = normalize_prefecture_code(row[index[CODE]])
+            if code not in codes:
+                raise ValueError("Code outside reference")
+        except ValueError:
+            counts["invalid_code"] += 1
+            row_issues.append(f"invalid_code: {row[index[CODE]]!r}")
+            code = None
+        if code is not None and observed_date is not None:
+            key = (code, observed_date)
+            records.append(Record(key, total, number, sheet.title, year, key in expected))
+            if key not in expected:
+                row_issues.append("unexpected_key")
+        for group, fields in groups.items():
+            values = [row[index[field]] for field in fields] if fields is not None else None
+            result = evaluate_classification(total, values)
+            category_counts[group][f"{result.status.value}:{result.reason.value}"] += 1
+            if result.status.value == "FAIL" or result.reason.value == "MISSING_CATEGORY_COUNT":
+                row_issues.append(f"{group}:{result.reason.value}")
+            if fields is not None:
+                for field in fields:
+                    if row[index[field]] is None:
+                        counts[f"missing_field:{field}"] += 1
+        if row_issues:
+            issues.append({"row": number, "issues": row_issues})
+    exception = None
+    if unnamed:
+        if not known_exception(filename, fingerprint, sheet.title, unnamed):
+            raise ValueError(f"{sheet.title}: unexplained unnamed cells: {unnamed[:5]!r}")
+        exception = "FDMA-008"
+    coverage = assess_coverage(expected, (record.key for record in records))
+    report: SheetReport = {
+        "sheet": sheet.title,
+        "year": year,
+        "month": month,
+        "schema_family": family,
+        "source_exception": exception,
+        "expected_count": coverage.expected_count,
+        "observed_identity_rows": coverage.observed_row_count,
+        "coverage": coverage.coverage,
+        "missing_keys": keys_json(coverage.missing_keys),
+        "unexpected_keys": keys_json(coverage.unexpected_keys),
+        "duplicate_keys": keys_json(coverage.duplicate_keys),
+        "duplicate_excess_rows": coverage.duplicate_excess_rows,
+        "counts": dict(counts),
+        "classifications": {k: dict(v) for k, v in category_counts.items()},
+        "row_issues": issues,
+        "admissible_target_count": 0,
+        "admissible_transport_sum": 0,
+        "admissible_zero_count": 0,
+        "global_ambiguous_rows": [],
+    }
+    return SheetAudit(report, records)
 
-    print("\n" + "=" * 70)
-    print(f"FILE: {path.name}")
-    print(f"YEAR: {year}")
-    print(f"SHA256: {sha256(path)}")
-    print("=" * 70)
 
-    workbook = load_workbook(
-        path,
-        read_only=True,
-        data_only=True,
-    )
+def inspect_archive(root: Path) -> ArchiveReport:
+    """Inspect the known archive and reject unexplained structural changes."""
+    codes = load_reference(root / REFERENCE)
+    paths = {year: root / annual_filename(year) for year in range(2008, 2027)}
+    if set(root.glob("*.xlsx")) != set(paths.values()):
+        raise ValueError("Annual workbook inventory differs from the documented 19 resources.")
+    audits: list[SheetAudit] = []
+    fingerprints: dict[int, str] = {}
+    for year, path in paths.items():
+        fingerprint = sha256(path)
+        fingerprints[year] = fingerprint
+        cached = open_workbook(path, data_only=True)
+        try:
+            raw = open_workbook(path, data_only=False)
+            try:
+                seen: set[int] = set()
+                for sheet in cached.worksheets:
+                    match = SHEET_PATTERN.fullmatch(sheet.title)
+                    if match is None or int(match[1]) != year:
+                        raise ValueError(
+                            f"Unexpected worksheet identity: {path.name}:{sheet.title}"
+                        )
+                    month = int(match[2])
+                    if month not in collection_months(year) or month in seen:
+                        raise ValueError(f"Unexpected or repeated month: {path.name}:{sheet.title}")
+                    seen.add(month)
+                    audits.append(
+                        inspect_sheet(
+                            sheet,
+                            raw[sheet.title],
+                            filename=path.name,
+                            fingerprint=fingerprint,
+                            year=year,
+                            month=month,
+                            codes=codes,
+                        )
+                    )
+                if seen != set(collection_months(year)):
+                    raise ValueError(f"Missing worksheets for {year}")
+            finally:
+                raw.close()
+        finally:
+            cached.close()
+        print(f"Inspected {year}: {len(seen)} worksheets", flush=True)
+    return summarize(audits, fingerprints, sha256(root / REFERENCE))
 
-    annual_total = 0
-    annual_rows = 0
-    annual_zeros = 0
-    annual_unknown_age = 0
-    annual_errors: Counter[str] = Counter()
 
-    age_unknown_available = True
-
-    try:
-        expected_sheets = {f"{year}_{month:02d}" for month in range(5, 10)}
-
-        if set(workbook.sheetnames) != expected_sheets:
-            raise ValueError("Unexpected monthly sheet coverage.")
-
-        for sheet in workbook.worksheets:
-            month = int(sheet.title.split("_")[1])
-            days = monthrange(year, month)[1]
-
-            rows = sheet.iter_rows(values_only=True)
-            raw_header = next(rows)
-
-            if any(not isinstance(value, str) for value in raw_header):
-                raise ValueError(f"{sheet.title}: invalid header.")
-
-            header = [value.strip() for value in raw_header]
-
-            if len(header) != len(set(header)):
-                raise ValueError(f"{sheet.title}: duplicate column names.")
-
-            missing_columns = EXPECTED_COLUMNS - set(header)
-            unexpected_columns = set(header) - EXPECTED_COLUMNS - OPTIONAL_COLUMNS
-
-            if missing_columns or unexpected_columns:
-                raise ValueError(
-                    f"{sheet.title}: schema mismatch. "
-                    f"Missing={missing_columns}, "
-                    f"Unexpected={unexpected_columns}"
-                )
-
-            age_columns = AGE_COLUMNS.copy()
-
-            if "年齢区分：不明" in header:
-                age_columns.add("年齢区分：不明")
-            else:
-                age_unknown_available = False
-
-            expected_keys = {
-                (datetime(year, month, day).date(), code)
-                for day in range(1, days + 1)
-                for code in prefecture_codes
+def summarize(
+    audits: list[SheetAudit], fingerprints: dict[int, str], reference_hash: str
+) -> ArchiveReport:
+    """Assess uniqueness across the whole archive and compare known baselines."""
+    locations: dict[ObservationKey, list[Record]] = defaultdict(list)
+    for audit in audits:
+        for record in audit.records:
+            locations[record.key].append(record)
+    duplicates = {key: records for key, records in locations.items() if len(records) > 1}
+    annual: dict[int, Counter[str]] = defaultdict(Counter)
+    baseline_failures: list[int] = []
+    for audit in audits:
+        report = audit.report
+        year = report["year"]
+        valid_totals: list[int] = []
+        for record in audit.records:
+            if record.in_domain and record.key not in duplicates and is_valid_count(record.total):
+                valid_totals.append(record.total)
+        report["admissible_target_count"] = len(valid_totals)
+        report["admissible_transport_sum"] = sum(valid_totals)
+        report["admissible_zero_count"] = valid_totals.count(0)
+        report["global_ambiguous_rows"] = [r.row for r in audit.records if r.key in duplicates]
+        annual[year].update(
+            {
+                "expected": report["expected_count"],
+                "admissible": len(valid_totals),
+                "transports": sum(valid_totals),
+                "zeros": valid_totals.count(0),
             }
-
-            observed_keys: Counter[tuple] = Counter()
-            errors: Counter[str] = Counter()
-
-            monthly_total = 0
-            monthly_rows = 0
-            monthly_zeros = 0
-
-            for row in rows:
-                monthly_rows += 1
-                record = dict(zip(header, row, strict=True))
-
-                date_value = record["日付"]
-                prefecture_code = record["都道府県コード"]
-                transport_count = record["搬送人員（計）"]
-
-                if not isinstance(date_value, datetime):
-                    errors["invalid_date"] += 1
-                elif date_value.time() != datetime.min.time():
-                    errors["unexpected_time_component"] += 1
-                elif type(prefecture_code) is not int or prefecture_code not in prefecture_codes:
-                    errors["invalid_prefecture_code"] += 1
-                else:
-                    key = (date_value.date(), prefecture_code)
-                    observed_keys[key] += 1
-
-                if not is_valid_count(transport_count):
-                    errors["invalid_transport_count"] += 1
-                else:
-                    monthly_total += transport_count
-
-                    if transport_count == 0:
-                        monthly_zeros += 1
-
-                for name, columns in (
-                    ("age", age_columns),
-                    ("severity", SEVERITY_COLUMNS),
-                    ("location", LOCATION_COLUMNS),
-                ):
-                    values = [record[column] for column in columns]
-
-                    if not all(is_valid_count(value) for value in values):
-                        errors[f"{name}_invalid_count"] += 1
-                    elif is_valid_count(transport_count) and sum(values) != transport_count:
-                        errors[f"{name}_reconciliation"] += 1
-
-                if "年齢区分：不明" in record:
-                    unknown_count = record["年齢区分：不明"]
-
-                    if is_valid_count(unknown_count):
-                        annual_unknown_age += unknown_count
-
-            missing_keys = expected_keys - observed_keys.keys()
-            unexpected_keys = observed_keys.keys() - expected_keys
-
-            duplicate_rows = sum(count - 1 for count in observed_keys.values() if count > 1)
-
-            errors["missing_keys"] += len(missing_keys)
-            errors["unexpected_keys"] += len(unexpected_keys)
-            errors["duplicate_rows"] += duplicate_rows
-
-            annual_rows += monthly_rows
-            annual_total += monthly_total
-            annual_zeros += monthly_zeros
-            annual_errors.update(errors)
-
-            print(f"\nSHEET: {sheet.title}")
-            print(f"Columns: {len(header)}")
-            print(f"Expected rows: {len(expected_keys):,}")
-            print(f"Actual rows: {monthly_rows:,}")
-            print(f"Unique keys: {len(observed_keys):,}")
-            print(f"Transport count: {monthly_total:,}")
-            print(f"Zero-count observations: {monthly_zeros:,}")
-
-            violations = {key: value for key, value in errors.items() if value > 0}
-
-            print(f"Validation violations: {violations or 'None'}")
-
-        print("\nANNUAL SUMMARY")
-        print(f"Rows: {annual_rows:,}")
-        print(f"Total transports: {annual_total:,}")
-        print(f"Zero-count observations: {annual_zeros:,}")
-
-        if annual_rows:
-            print(f"Zero proportion: {annual_zeros / annual_rows:.2%}")
-
-        if age_unknown_available:
-            print(f"Unknown age count: {annual_unknown_age:,}")
-        else:
-            print("Unknown age count: Not fully available")
-
-        expected_total = EXPECTED_TOTALS.get(year)
-
-        if expected_total is not None:
-            print(f"Reference total: {expected_total:,}")
-            print(f"Difference: {annual_total - expected_total:,}")
-
-        violations = {key: value for key, value in annual_errors.items() if value > 0}
-
-        print(f"Annual validation violations: {violations or 'None'}")
-        if violations:
-            raise ValueError(f"FDMA validation failed for {year}: {violations}")
-
-        if expected_total is not None and annual_total != expected_total:
-            raise ValueError(
-                f"Annual total reconciliation failed for {year}: "
-                f"expected {expected_total}, observed {annual_total}"
+        )
+        for results in report["classifications"].values():
+            annual[year]["classification_failures"] += sum(
+                n for k, n in results.items() if k.startswith("FAIL:")
             )
-
-    finally:
-        workbook.close()
+            annual[year]["classification_non_evaluated"] += sum(
+                n
+                for k, n in results.items()
+                if k.startswith("NOT_EVALUATED:") and not k.endswith(":NOT_APPLICABLE")
+            )
+        annual[year].update(report["counts"])
+        annual[year]["missing_keys"] += len(report["missing_keys"])
+        annual[year]["unexpected_keys"] += len(report["unexpected_keys"])
+        annual[year]["duplicate_keys"] += len(report["duplicate_keys"])
+        annual[year]["global_ambiguous_rows"] += len(report["global_ambiguous_rows"])
+    for year, baseline in BASELINES.items():
+        if year not in annual:
+            continue
+        result = annual[year]
+        actual = (result["admissible"], result["transports"], result["zeros"])
+        if (
+            actual != baseline
+            or fingerprints.get(year) != BASELINE_HASHES[year]
+            or any(
+                result[k]
+                for k in (
+                    "missing_keys",
+                    "unexpected_keys",
+                    "duplicate_keys",
+                    "global_ambiguous_rows",
+                    "invalid_total",
+                    "invalid_date",
+                    "invalid_code",
+                    "classification_failures",
+                    "classification_non_evaluated",
+                    "blank_named_rows",
+                )
+            )
+        ):
+            baseline_failures.append(year)
+    global_duplicates: list[DuplicateReport] = [
+        {
+            "prefecture_code": key[0],
+            "date": key[1].isoformat(),
+            "locations": [
+                {"year": r.year, "sheet": r.sheet, "row": r.row, "total_repr": repr(r.total)}
+                for r in records
+            ],
+        }
+        for key, records in sorted(duplicates.items())
+    ]
+    return {
+        "report_kind": "historical_audit_not_dataset_acceptance",
+        "reference_sha256": reference_hash,
+        "annual_sha256": fingerprints,
+        "annual": {year: dict(counts) for year, counts in sorted(annual.items())},
+        "worksheets": [audit.report for audit in audits],
+        "global_duplicate_keys": global_duplicates,
+        "baseline_failures": baseline_failures,
+        "reference_matches_baseline": reference_hash == REFERENCE_HASH,
+    }
 
 
 def main() -> None:
-    """Run the initial FDMA source investigation."""
-
-    print(f"REFERENCE SHA256: {sha256(REFERENCE_PATH)}")
-
-    prefecture_codes = load_prefecture_codes()
-    print(f"Reference prefectures: {len(prefecture_codes)}")
-    print(f"Reference codes: {sorted(prefecture_codes)}")
-
-    for year, filename in (
-        (2024, "heatstroke003_data_r6.xlsx"),
-        (2025, "heatstroke003_data_r7.xlsx"),
-    ):
-        inspect_workbook(
-            ROOT / filename,
-            year,
-            prefecture_codes,
+    """Write a local report; fail on structural errors or baseline regressions."""
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    args = parser.parse_args()
+    report = inspect_archive(args.root)
+    destination = args.root / "historical-validation-report.json"
+    temporary = destination.with_suffix(".json.part")
+    try:
+        temporary.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+        temporary.replace(destination)
+    finally:
+        temporary.unlink(missing_ok=True)
+    print("YEAR | EXPECTED | ADMISSIBLE | TRANSPORTS | MISSING | UNEXPECTED | AMBIGUOUS ROWS")
+    for year, counts in report["annual"].items():
+        print(
+            f"{year} | {counts['expected']} | {counts['admissible']} | {counts['transports']} | "
+            f"{counts.get('missing_keys', 0)} | {counts.get('unexpected_keys', 0)} | "
+            f"{counts.get('global_ambiguous_rows', 0)}"
         )
+    print(f"Report: {destination}")
+    print(f"Baseline failures: {report['baseline_failures']}")
+    print(f"Reference matches baseline: {report['reference_matches_baseline']}")
+    if report["baseline_failures"] or not report["reference_matches_baseline"]:
+        raise SystemExit(1)
+    print("Audit completed; historical findings require assessment before dataset acceptance.")
 
 
 if __name__ == "__main__":

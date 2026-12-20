@@ -49,7 +49,11 @@ The changing collection period also has a direct consequence for data interpreta
 
 Filling unobserved winter days with zeros would introduce information that the source does not contain.
 
-All nineteen annual workbooks have now been acquired and their physical schemas inspected. Exhaustive observation-level validation has been completed for 2024 and 2025 only.
+All nineteen annual workbooks have now been acquired and their 85 monthly worksheets examined at both schema and observation levels.
+
+Of the 122,153 theoretically expected observations, 120,262 contain admissible reported transport counts. The remaining difference consists of 1,503 absent observation keys and 388 identifiable observations without a reported total.
+
+The historical depth of the archive is therefore established, although the admissibility of individual observations still depends on the applicable data quality policy.
 
 ## 3. From an institutional publication to a statistical observation
 
@@ -252,60 +256,113 @@ For the initial modelling scope, the total daily transport count remains the pri
 
 ## 6. Do the data describe all expected observations?
 
-An inspection script was developed to examine every record in the 2024 and 2025 workbooks.
+The historical inspection covers all nineteen annual workbooks and their 85 monthly worksheets.
 
 The expected set of observations for a collection period is defined as:
 
 $$
-\Omega_{\mathrm{expected}}
-=
-\mathcal G \times \mathcal T
+\Omega_{\mathrm{expected}}=\mathcal G\times\mathcal T
 $$
 
 where $\mathcal G$ contains the 47 prefectures and $\mathcal T$ contains the dates within the corresponding collection period.
 
-The observed keys are compared with this set. Missing keys, unexpected keys and repeated keys are reported separately.
+Coverage is established by examining the observed geographical and temporal keys, rather than counting spreadsheet rows.
 
-### 6.1. Validated coverage for 2024 and 2025
+The inspection also distinguishes observations with valid identities from observations containing admissible target counts.
 
-| Month | Expected observations | 2024 | 2025 |
-|---|---:|---:|---:|
-| May | 1,457 | 1,457 | 1,457 |
-| June | 1,410 | 1,410 | 1,410 |
-| July | 1,457 | 1,457 | 1,457 |
-| August | 1,457 | 1,457 | 1,457 |
-| September | 1,410 | 1,410 | 1,410 |
-| Total | 7,191 | 7,191 | 7,191 |
+### 6.1. Historical observation coverage
 
-No missing, unexpected or duplicate observation keys were detected.
+| Year | Expected | Admissible reported counts | Missing keys | Missing totals | Transport sum |
+|---|---:|---:|---:|---:|---:|
+| 2008 | 4,324 | 4,324 | 0 | 0 | 23,071 |
+| 2009 | 4,324 | 4,324 | 0 | 0 | 12,971 |
+| 2010 | 5,734 | 4,880 | 854 | 0 | 56,119 |
+| 2011 | 5,734 | 5,580 | 154 | 0 | 46,469 |
+| 2012 | 5,734 | 5,472 | 262 | 0 | 45,701 |
+| 2013 | 5,734 | 5,501 | 233 | 0 | 58,729 |
+| 2014 | 5,734 | 5,346 | 0 | 388 | 40,048 |
+| 2015 | 7,191 | 7,191 | 0 | 0 | 55,852 |
+| 2016 | 7,191 | 7,191 | 0 | 0 | 50,412 |
+| 2017 | 7,191 | 7,191 | 0 | 0 | 52,984 |
+| 2018 | 7,191 | 7,191 | 0 | 0 | 95,137 |
+| 2019 | 7,191 | 7,191 | 0 | 0 | 71,317 |
+| 2020 | 5,734 | 5,734 | 0 | 0 | 64,869 |
+| 2021 | 7,191 | 7,191 | 0 | 0 | 47,877 |
+| 2022 | 7,191 | 7,191 | 0 | 0 | 71,029 |
+| 2023 | 7,191 | 7,191 | 0 | 0 | 91,467 |
+| 2024 | 7,191 | 7,191 | 0 | 0 | 97,578 |
+| 2025 | 7,191 | 7,191 | 0 | 0 | 100,510 |
+| 2026 | 7,191 | 7,191 | 0 | 0 | 77,638 |
+| Total | 122,153 | 120,262 | 1,503 | 388 | 1,159,778 |
 
-For the two inspected seasons, it is therefore possible to establish that:
+The transport sums describe the observations retained by the elementary target validation rules. They must not be interpreted as independently verified national annual totals for every season.
+
+No unexpected or duplicate observation keys were detected.
+
+The difference between expected and admissible reported counts can therefore be expressed as:
 
 $$
-\Omega_{\mathrm{observed}}
-=
-\Omega_{\mathrm{expected}}
+122153-1503-388=120262
 $$
 
-Both datasets constitute complete, balanced daily prefecture-level panels over their respective collection periods.
+Approximately 98.45% of the expected observations contain a structurally admissible reported target.
 
-### 6.2. Historical discrepancies
+### 6.2. Missing observation keys
 
-The earlier workbooks do not all exhibit the same physical dimensions.
+The 1,503 absent observation keys are concentrated between 2010 and 2013.
 
-Between 2010 and 2013, several worksheets contain fewer rows than would be expected from complete daily coverage of all 47 prefectures.
+| Year | Missing keys | Proportion of expected observations |
+|---|---:|---:|
+| 2010 | 854 | 14.89% |
+| 2011 | 154 | 2.69% |
+| 2012 | 262 | 4.57% |
+| 2013 | 233 | 4.06% |
 
-Conversely, worksheets in 2015 and 2023 contain more physical rows than expected.
+More than half of the missing observations occur in September across the four affected seasons.
 
-These discrepancies cannot yet be interpreted as counts of missing or duplicate observations. Worksheet dimensions may include empty but formatted rows, annotations or records falling outside the expected geographical or temporal domain.
+The distribution of missingness varies across both prefectures and dates. The absence of an observation cannot therefore be assumed to result from a uniform sampling mechanism.
 
-The actual contents must be examined before a statistical interpretation can be assigned.
+If days with no transport were preferentially omitted, training a model on the available observations alone could distort the estimated distribution of emergency demand.
 
-In particular, if an absent observation corresponds to a day with no transport, its statistical treatment would differ from that of an unreported observation.
+The cause of the omissions has not been established. No missing key will be assigned a zero count without further evidence.
 
-The archive does not yet provide sufficient evidence to distinguish these possibilities for the affected periods.
+### 6.3. Identifiable observations without reported totals
 
-No missing outcome will therefore be replaced with zero on the basis of worksheet dimensions alone.
+The 2014 workbook contains every expected geographical and temporal key.
+
+However, 388 observations from June lack the total transport count.
+
+Inspection of their supplementary classifications established that all six age counts and all five severity counts are equal to zero.
+
+Under the assumption that these classifications are exhaustive and correctly reported, zero is the only total compatible with the supplied information.
+
+A deterministic reconstruction policy has therefore been specified for these observations.
+
+The original values remain absent from the source. Reconstruction must not be represented as direct observation of the published total.
+
+### 6.4. Physical rows without statistical observations
+
+The archive contains 120,700 physical rows outside the headers.
+
+Fifty of these rows, located in the 2015 and 2023 workbooks, contain no statistical values in the named fields.
+
+Their exclusion does not remove any identified observation.
+
+The previously observed excess worksheet dimensions are therefore explained without deduplication.
+
+### 6.5. Candidate historical sample
+
+The period 2015-2026 contains 84,835 admissible reported transport counts.
+
+Every expected observation within the corresponding collection calendars is represented by a valid reported target.
+
+This twelve-season period provides a candidate primary sample for the subsequent research.
+
+The earlier seasons may extend the analysis or provide material for sensitivity studies, subject to the applicable data quality policy.
+
+The final sample cannot be established until the meteorological and demographic sources have also been investigated.
+
+See the [FDMA data quality policy](fdma-data-quality-policy.md) for the conditions governing reconstruction and analytical eligibility.
 
 ## 7. Physical representation and source anomalies
 
@@ -352,6 +409,16 @@ Neither characteristic changes the statistical meaning of an observation, but bo
 The distinction between physical representation and statistical content allows these variations to be accommodated without weakening the validation of the data themselves.
 
 The detailed findings and documented exceptions are maintained in the [FDMA source anomaly register](fdma-source-anomalies.md).
+
+### 7.3. Results of historical observation inspection
+
+The historical validator reproduced the documented August 2008 exception and identified no duplicate or unexpected observation keys across the archive.
+
+The additional physical rows observed in 2015 and 2023 contain no statistical observations in the named fields.
+
+These findings establish the distinction between spreadsheet dimensions and the actual observation domain.
+
+They also demonstrate why source normalization must precede the construction of analytical datasets.
 
 ## 8. Are the transport counts internally consistent?
 
@@ -407,21 +474,64 @@ Reference publications:
 
 ### 8.1. Missing values in secondary classifications
 
-The 2026 workbook contains an unknown-age column, but preliminary inspection revealed missing values in that column.
+The exhaustive inspection of the 2026 workbook established that all 7,191 values in the unknown-age column are missing.
 
-The presence of the field therefore does not guarantee the availability of its values.
+The distinction between three successive workbooks is particularly informative.
 
-Three situations must remain distinguishable:
+| Year | Unknown-age field | Values |
+|---|---|---|
+| 2024 | Absent | Not supplied |
+| 2025 | Present | Reported zeros |
+| 2026 | Present | Missing values |
 
-- A category absent from the source schema.
-- A category present with a reported count of zero.
-- A category present with a missing value.
+These are three different representations. They must not be reduced to the same numerical value during normalization.
 
-The last situation may prevent full reconciliation of a statistical breakdown without invalidating the primary transport count.
+In 2026, the total transport counts remain admissible, and both severity and place-of-occurrence classifications reconcile with the reported totals.
 
-Outcome validation and supplementary classification validation must therefore produce separate results.
+The complete age classification, however, cannot be validated.
 
-The prevalence of missing age counts in 2026 has not yet been established.
+This finding establishes the need to distinguish primary outcome validation from supplementary classification validation.
+
+### 8.2. Contradictions between totals and classifications
+
+Seventeen observations from 2008 and 2009 exhibit discrepancies between their reported totals and the sums of their supplementary categories.
+
+| Worksheet | Affected observations | Failed reconciliation checks |
+|---|---:|---:|
+| 2008_07 | 6 | 12 |
+| 2009_08 | 8 | 14 |
+| 2009_09 | 3 | 6 |
+| Total | 17 | 32 |
+
+The discrepancies compensate over eight groups of consecutive days within the same prefecture.
+
+Across the affected intervals, the reported totals, age counts and severity counts each sum to 158 transports.
+
+This suggests a possible difference in the temporal assignment of the reported values.
+
+However, the evidence does not establish which representation is correct at daily resolution.
+
+No automatic redistribution or replacement of the reported totals is justified.
+
+The affected observations must retain their reported values and appropriate quality flags.
+
+### 8.3. Missing totals and deterministic reconstruction
+
+The June 2014 observations illustrate a different situation.
+
+Here, no contradictory total is present. The total is absent, while two complete classifications provide a concordant arithmetic result.
+
+The possibility of reconstructing these 388 counts must therefore be distinguished from the unresolved contradictions observed in 2008 and 2009.
+
+After application of the proposed reconstruction policy, the 2014 sample would contain 5,734 observations instead of 5,346.
+
+The total number of transports would remain unchanged at 40,048.
+
+The proportion of zero counts would increase from 20.63% to approximately 26.00%.
+
+Removing the incomplete records would therefore alter the statistical distribution even though it would not alter the aggregate transport count.
+
+The reconstruction remains subject to the conditions defined in the [FDMA data quality policy](fdma-data-quality-policy.md).
 
 ## 9. What can already be learned from two summers?
 
@@ -534,6 +644,10 @@ The following SHA-256 digests identify resources associated with completed valid
 
 `713af5a019e6a3b4bc32a65692331da7ed0936a8d91202fbe5614d94b0403644`
 
+**2014 workbook associated with FDMA-009**
+
+`43f1f4bdcbfa1a4e7053be579ae8dc9f76d8cec4613fc94fa2d2f09f90077f6e`
+
 If the institution replaces a workbook at its original URL, its fingerprint may change even though the filename remains identical.
 
 The resource URL alone is consequently insufficient to identify a specific dataset version.
@@ -568,11 +682,25 @@ Profile the historical schemas:
 python scripts/research/profile_fdma_schemas.py
 ```
 
-Reproduce the exhaustive validation of the two recent seasons:
+Inspect the complete historical archive:
 
 ```bash
 python scripts/research/inspect_fdma.py
 ```
+
+Investigate the unresolved numerical anomalies:
+
+```bash
+python scripts/research/investigate_fdma_anomalies.py
+```
+
+The historical validator generates a structured report at:
+
+`data/raw/fdma/historical-validation-report.json`
+
+The report contains annual and monthly validation results, source fingerprints, missing observation keys, reconciliation findings and non-regression controls.
+
+Successful execution of the validator does not constitute dataset acceptance.
 
 The scripts operate on the original workbooks without modifying their contents.
 
@@ -617,22 +745,28 @@ Official terms: [FDMA copyright and usage conditions](https://www.fdma.go.jp/abo
 
 ## 13. What remains to be established?
 
-The initial objective of this investigation was to determine whether Japanese institutional data could provide a daily prefecture-level measure of heat-related emergency medical demand.
+The initial objective of the FDMA investigation was to determine whether Japanese institutional data could provide a daily prefecture-level measure of heat-related emergency medical demand.
 
-For the 2024 and 2025 seasons, the answer is affirmative.
+The historical archive establishes that this representation is feasible.
 
-Both workbooks provide complete daily observations across the 47 prefectures. The reported counts satisfy the tested structural and numerical constraints, and their aggregates reconcile with the annual reference publications.
+Nineteen collection seasons contain 120,262 admissible reported target counts, representing approximately 1.16 million recorded transports.
 
-The historical schema investigation also establishes that the fields required to construct the outcome are present across all nineteen acquired annual workbooks.
+Twelve consecutive seasons, from 2015 to 2026, provide complete target coverage within their respective collection calendars.
 
-There is therefore no empirical reason, within the inspected scope, to abandon the spatial and temporal resolution proposed in the mathematical framework.
+The earlier seasons contain a limited number of structural and numerical anomalies. Their consequences have been characterized, and explicit policies have been established for their treatment.
 
-The remaining difficulty is no longer the identification of the physical schemas. It is the determination of which historical observations can be used without introducing distortions arising from incomplete coverage, changes in classification or unresolved source anomalies.
+These policies preserve the distinction between reported, reconstructed, missing and contradictory information.
 
-Observation-level validation must now be extended to the remaining seventeen seasons.
+The proposed geographical and temporal resolution can therefore be retained.
 
-The availability of suitable meteorological and demographic observations must then be established. A well-structured outcome dataset is necessary for the proposed research, but it does not establish that the corresponding explanatory information exists at a compatible resolution.
+However, the existence of an adequate historical outcome dataset does not establish the availability of corresponding explanatory variables.
 
-Finally, the ability to describe historical emergency demand must remain distinct from the ability to anticipate future demand.
+The meteorological and demographic investigations must determine whether those quantities can be represented over compatible observation domains.
 
-Predictive performance, causal interpretation, historical information availability and operational usefulness remain to be investigated.
+A separate question concerns the information available before each prediction would have been issued.
+
+Historical publication times, revisions and access to archived preliminary observations remain to be established.
+
+Until these conditions are examined, the archive supports the preparation of retrospective research but does not establish the feasibility of an operational forecasting system.
+
+Predictive performance and operational usefulness remain empirical questions.

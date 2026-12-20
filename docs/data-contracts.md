@@ -121,28 +121,31 @@ and traceable to supporting evidence.
 
 ## 5. Common observation status
 
-Candidate canonical observation statuses:
-
 | Status | Meaning |
-| --- | --- |
-| OBSERVED | Valid observed value |
-| MISSING | Expected observation unavailable |
-| NOT_COLLECTED | Outside established collection coverage |
+|---|---|
+| `OBSERVED` | Valid directly reported value |
+| `RECONSTRUCTED` | Valid value derived under an authorized deterministic reconstruction policy |
+| `MISSING` | Expected observation unavailable |
+| `NOT_COLLECTED` | Outside established collection coverage |
 
-Invalid source records are handled through validation
-failure or quarantine rather than admitted as valid
-analytical observations.
+Invalid source records are handled through validation failure or quarantine rather than admitted as valid analytical observations.
 
 For a count observation:
 
-- OBSERVED requires a non-negative integer.
-- MISSING requires a null count.
-- NOT_COLLECTED requires a null count.
+- `OBSERVED` requires a non-negative integer.
+- `RECONSTRUCTED` requires a non-negative integer and documented reconstruction provenance.
+- `MISSING` requires a null canonical count.
+- `NOT_COLLECTED` requires a null canonical count.
 
-Source-specific quality flags must be retained where
-scientifically relevant.
+Reconstruction must not erase the absence of the original source value.
 
-The final status mapping depends on source inspection.
+A quality flag describing a supplementary classification failure does not necessarily invalidate the primary outcome.
+
+Observation status, value origin, validation findings and analytical eligibility represent distinct concepts.
+
+Consumers must explicitly identify which observation statuses are eligible for their intended use.
+
+The introduction of `RECONSTRUCTED` does not authorize reconstruction for every observation contract. Each applicable reconstruction policy must be separately established.
 
 ## 6. Contract registry
 
@@ -161,7 +164,9 @@ The final status mapping depends on source inspection.
 | DC-011 | Prediction Result |
 | DC-012 | Evaluation Result |
 
-All contracts initially have draft version 0.1.0.
+DC-003 and DC-009 have draft version 0.2.0.
+
+All other contracts retain draft version 0.1.0.
 
 Unless otherwise specified, observation keys are
 defined within an immutable dataset version.
@@ -297,8 +302,13 @@ within an immutable dataset version.
 | prefecture_code | Identifier | Required |
 | period_start | Date | Required |
 | period_end_exclusive | Date | Required |
+| source_transport_count | Integer | Nullable |
 | transport_count | Integer | Conditional |
 | observation_status | Enum | Required |
+| value_origin | Enum | Required |
+| reconstruction_rule_id | Identifier | Conditional |
+| quality_flags | List[Identifier] | Required |
+| source_record_reference | String | Conditional |
 | available_at | Timestamp | Nullable |
 | source_resource_id | Identifier | Required |
 | dataset_version_id | Identifier | Required |
@@ -316,7 +326,7 @@ within an immutable dataset version.
 ### Constraints
 
 - Observation periods must have positive duration.
-- Observed counts must be non-negative integers.
+- Reported and deterministically reconstructed counts must be non-negative integers.
 - Missing and uncollected counts must be null.
 - Duplicate canonical observation keys are invalid.
 - Reporting definitions must remain traceable.
@@ -373,6 +383,49 @@ A reconciliation check that cannot be performed must be reported as unevaluated 
 Source-specific exceptions must be explicitly identified in the validation report and must not weaken the canonical constraints applied to unrelated observations.
 
 See the [FDMA source investigation](data-sources/fdma.md) and its [source anomaly register](data-sources/fdma-source-anomalies.md) for the empirical basis of these requirements.
+
+### Value origin and deterministic reconstruction
+
+The source transport count and canonical transport count must remain distinguishable.
+
+The value origin enumeration contains:
+
+- `REPORTED`
+- `DETERMINISTICALLY_RECONSTRUCTED`
+- `UNAVAILABLE`
+
+For a directly reported observation:
+
+$$
+Y_{\mathrm{canonical}}=Y_{\mathrm{source}}
+$$
+
+For a deterministically reconstructed observation, the canonical value must satisfy the constraints established by an authorized reconstruction policy.
+
+| Observation status | Source count | Canonical count | Value origin |
+|---|---|---|---|
+| `OBSERVED` | Valid count | Same count | `REPORTED` |
+| `RECONSTRUCTED` | Null | Valid count | `DETERMINISTICALLY_RECONSTRUCTED` |
+| `MISSING` | Null | Null | `UNAVAILABLE` |
+| `NOT_COLLECTED` | Null | Null | `UNAVAILABLE` |
+
+A reconstructed observation requires a reconstruction rule identifier and a source record reference.
+
+A directly reported or unavailable observation must not carry a reconstruction rule identifier.
+
+The source resource and its original contents must remain accessible through the recorded lineage.
+
+Quality flags must preserve relevant source anomalies, including contradictory supplementary classifications.
+
+The earliest established availability time of a reconstructed value cannot precede the availability of any information required to derive that value.
+
+The initial authorized reconstruction scope is defined by FDMA-009 in the [FDMA data quality policy](data-sources/fdma-data-quality-policy.md).
+
+Related additional invariants:
+
+- DI-022
+- DI-023
+- DI-024
 
 ## 10. DC-004: Weather Station Reference
 
@@ -744,6 +797,8 @@ dataset version and information context.
 | population_total | Integer | Required |
 | transport_count | Integer | Conditional |
 | target_status | Enum | Conditional |
+| target_value_origin | Enum | Conditional |
+| target_quality_flags | List[Identifier] | Conditional |
 | information_cutoff | Timestamp | Conditional |
 | dataset_version_id | Identifier | Required |
 
@@ -798,13 +853,16 @@ Candidate roles:
 - TEST
 - INFERENCE
 
-Training and evaluation datasets require admissible
-observed targets.
+Training and evaluation datasets require eligible
+canonical target counts.
 
-Inference datasets must not require future observed
+Eligibility must account for observation status,
+value origin and applicable quality findings.
+
+Inference datasets must not require future
 target values.
 
-Observed outcomes used for evaluation must remain
+Outcome labels used for evaluation must remain
 separate from prediction input construction.
 
 Retrospective and operational feature contexts must
@@ -842,6 +900,18 @@ predictions only within the evaluation workflow.
 
 Admissible lagged outcome features require separate
 point-in-time availability verification.
+
+### Target provenance and eligibility
+
+Analytical datasets containing outcome labels must preserve the observation status, value origin and relevant quality flags established by DC-003.
+
+The source observation and any applicable reconstruction rule must remain recoverable through dataset lineage.
+
+The scientific evaluation protocol must explicitly establish whether reconstructed observations and observations carrying reconciliation warnings are eligible for training or evaluation.
+
+For inference records without an available target, target provenance fields must remain absent or null according to the declared dataset schema.
+
+Outcome provenance and contemporaneous outcome classifications must not be used as predictors of the same future outcome.
 
 ## 16. DC-010: Dataset Version Manifest
 
@@ -1306,7 +1376,15 @@ Missing values must remain distinguishable from:
 - Uncollected periods.
 - Unavailable forecast inputs.
 
-Target counts must not be imputed by default.
+Statistical imputation of target counts is not authorized by default.
+
+Deterministic reconstruction is a distinct operation. It is permitted only when an explicit, source-specific policy establishes the constraints, supporting information, resource scope and resulting provenance.
+
+A reconstructed target must not be presented as a directly reported observation.
+
+Missing observation keys must not be assigned zero counts solely because the corresponding source records are absent.
+
+The inclusion of reconstructed outcomes in analytical datasets must follow an explicit scientific eligibility policy.
 
 Feature imputation requires:
 
@@ -1339,6 +1417,17 @@ even when physical field types remain unchanged.
 
 Dataset version and schema version represent
 different concepts and must remain distinguishable.
+
+### FDMA historical investigation revision
+
+The draft versions of DC-003 and DC-009 are advanced to 0.2.0
+to introduce explicit target provenance and deterministic
+reconstruction semantics.
+
+These contracts remain preliminary and have not yet been
+implemented in the production data pipeline.
+
+All other contract versions remain unchanged.
 
 ## 25. Verification strategy
 

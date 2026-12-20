@@ -63,6 +63,7 @@ Delivery milestones:
 | FR-DPR-008 | Persist processed datasets in a locally queryable format. | M | MVP 1 |
 | FR-DPR-009 | Prevent the use of information unavailable at prediction time. | M | MVP 1 |
 | FR-DPR-010 | Record transformation provenance and dataset versions. | M | MVP 1 |
+| FR-DPR-011 | Support explicitly authorized deterministic target reconstruction while preserving original values, reconstruction provenance and quality findings. | M | MVP 1 |
 
 ### 3.3 Exploratory data analysis
 
@@ -218,7 +219,7 @@ after the data investigation phase and initial benchmarks.
 
 | ID | Rule |
 | --- | --- |
-| BR-001 | Observed emergency transport counts must be non-negative integers. |
+| BR-001 | Reported and deterministically reconstructed emergency transport counts must be non-negative integers. |
 | BR-002 | Population denominators must be strictly positive when computing incidence. |
 | BR-003 | Geographical identifiers must reference valid territories for the relevant period. |
 | BR-004 | Original missing values must not be interpreted as zero counts without explicit justification. |

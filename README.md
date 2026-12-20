@@ -261,6 +261,7 @@ scientific artifacts are excluded from Git by default.
 | [Institutional Data Source Investigation](docs/data-sources/README.md) | Empirical assessment of institutional datasets |
 | [FDMA Source Investigation](docs/data-sources/fdma.md) | Emergency transport data, historical schemas and validation findings |
 | [FDMA Source Anomaly Register](docs/data-sources/fdma-source-anomalies.md) | Historical source irregularities and documented exceptions |
+| [FDMA Data Quality Policy](docs/data-sources/fdma-data-quality-policy.md) | Reconstruction rules, provenance and analytical eligibility |
 
 ## Development status
 
@@ -271,15 +272,17 @@ protocol have been defined.
 The Python development environment and cross-platform
 continuous integration pipeline are established.
 
-The investigation of the primary outcome dataset is underway.
+The historical FDMA outcome audit has been completed.
 
-Nineteen annual FDMA workbooks, covering the collection seasons from 2008 to 2026, have been acquired. Their 85 monthly worksheets have been classified into three source schema families.
+The nineteen annual workbooks contain 120,262 admissible reported daily prefecture-level observations, representing approximately 1.16 million recorded emergency transports.
 
-For 2024 and 2025, exhaustive validation establishes complete daily coverage of the 47 Japanese prefectures during the collection periods. These two seasons contain 14,382 observations representing 198,088 reported transports.
+The period 2015-2026 provides twelve consecutive collection seasons with complete reported target coverage.
 
-The remaining historical observations are being assessed for coverage, numerical consistency and compatibility across source versions.
+Historical anomalies have been investigated, and explicit policies have been established to distinguish reported information from deterministic reconstruction and unresolved missingness.
 
-Meteorological and demographic integration, statistical estimation and predictive evaluation have not yet been completed.
+The next questions concern historical information availability and compatibility with meteorological and demographic observations.
+
+Data integration, statistical estimation and predictive evaluation have not yet been completed.
 
 | Phase | Scope | Status |
 | --- | --- | --- |

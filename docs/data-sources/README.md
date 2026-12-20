@@ -18,7 +18,7 @@ The purpose of this investigation is to establish that foundation before constru
 
 | Institution | Statistical contribution | Investigation |
 |---|---|---|
-| Fire and Disaster Management Agency (FDMA) | Heat-related emergency transport counts | In progress |
+| Fire and Disaster Management Agency (FDMA) | Heat-related emergency transport counts | Historical audit completed; availability investigation pending |
 | Japan Meteorological Agency (JMA) | Meteorological observations | Pending |
 | Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | Pending |
 | Ministry of the Environment (MOE) | Wet Bulb Globe Temperature observations | Pending |
@@ -32,19 +32,21 @@ The other sources will be investigated once the outcome's usable observation dom
 
 ## 3. What has been established?
 
-Nineteen annual FDMA workbooks, covering the collection seasons from 2008 to 2026, have been acquired.
+Nineteen annual FDMA workbooks have been acquired and examined.
 
-Their 85 monthly worksheets have been classified into three physical schema families. One source-specific exception was required to account for unnamed numerical cells in the August 2008 worksheet.
+Their 85 monthly worksheets contain three physical schema families and 120,262 admissible reported transport counts.
 
-The fields identifying the geographical territory, observation date and total transport count are common to the identified schema families.
+These observations represent approximately 1.16 million recorded emergency transports.
 
-Exhaustive observation-level validation has been completed for 2024 and 2025. These two seasons contain 14,382 distinct daily prefecture-level observations, representing 198,088 reported transports.
+The historical audit identified 1,503 absent observation keys, 388 missing totals and seventeen observations exhibiting contradictory daily classifications.
 
-The observed coverage is complete within the corresponding collection periods, and the calculated transport totals agree with the annual reference publications.
+The nature and consequences of these findings have been documented. Explicit policies distinguish deterministic reconstruction from unsupported target imputation.
 
-These results establish the existence of the proposed outcome variable for the two validated seasons.
+The period 2015-2026 provides twelve consecutive collection seasons with complete reported target coverage, representing 84,835 observations.
 
-They do not yet establish complete historical coverage, compatibility with other institutional sources or the ability to reproduce the information available at a historical forecast issuance time.
+This establishes the existence of a daily prefecture-level outcome suitable for further research.
+
+Historical information availability, compatibility with meteorological and demographic observations, and predictive performance remain to be established.
 
 ## 4. Investigation documents
 
@@ -52,6 +54,7 @@ They do not yet establish complete historical coverage, compatibility with other
 |---|---|
 | [FDMA source investigation](fdma.md) | Statistical definitions, historical structure, validation results and limitations |
 | [FDMA source anomaly register](fdma-source-anomalies.md) | Source irregularities, documented exceptions and unresolved findings |
+| [FDMA data quality policy](fdma-data-quality-policy.md) | Reconstruction conditions, data preservation and analytical eligibility |
 
 Further source investigations will be added as their empirical basis becomes available.
 
@@ -63,7 +66,9 @@ The research scripts are maintained separately from the production package.
 |---|---|
 | `scripts/research/acquire_fdma.py` | Discovery and acquisition of historical FDMA resources |
 | `scripts/research/profile_fdma_schemas.py` | Identification of physical schema families |
-| `scripts/research/inspect_fdma.py` | Exhaustive inspection of the 2024 and 2025 workbooks |
+| `scripts/research/fdma_validation_rules.py` | Reusable observation and reconciliation rules |
+| `scripts/research/inspect_fdma.py` | Historical observation audit across the nineteen annual workbooks |
+| `scripts/research/investigate_fdma_anomalies.py` | Targeted examination of historical numerical anomalies |
 
 These tools serve to establish the properties that the future production components will need to accommodate.
 
