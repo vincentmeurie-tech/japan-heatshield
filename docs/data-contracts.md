@@ -164,7 +164,7 @@ The introduction of `RECONSTRUCTED` does not authorize reconstruction for every 
 | DC-011 | Prediction Result |
 | DC-012 | Evaluation Result |
 
-DC-003 and DC-009 have draft version 0.2.0.
+DC-003, DC-004, DC-005 and DC-009 have draft version 0.2.0.
 
 All other contracts retain draft version 0.1.0.
 
@@ -458,12 +458,14 @@ Successive statistical representations must remain distinguishable
 through their source resource references and immutable dataset
 versions.
 
+
 ## 10. DC-004: Weather Station Reference
 
 ### Purpose
 
-Identify meteorological measurement locations and
-their geographical metadata.
+Identify meteorological measurement locations,
+their historical metadata and their documented
+measurement capabilities.
 
 ### Granularity
 
@@ -475,19 +477,28 @@ One record per station metadata version.
 | --- | --- | --- |
 | station_id | Identifier | Required |
 | station_version_id | Identifier | Required |
+| station_network | Identifier | Required |
+| source_station_id | Identifier | Required |
 | station_name | String | Required |
 | latitude | Float | Required |
 | longitude | Float | Required |
 | elevation_m | Float | Nullable |
+| source_region_label | String | Nullable |
 | prefecture_code | Identifier | Nullable |
+| measurement_capabilities | Object | Required |
 | valid_from | Date | Nullable |
 | valid_to_exclusive | Date | Nullable |
+| available_at | Timestamp | Nullable |
 | source_resource_id | Identifier | Required |
 
 ### Primary key
 
     station_id
     station_version_id
+
+### Foreign key
+
+    prefecture_code -> DC-002.prefecture_code
 
 ### Constraints
 
@@ -499,8 +510,44 @@ $$
 -180 \leq longitude \leq 180
 $$
 
+When both temporal bounds are established:
+
+$$
+valid\_from < valid\_to\_exclusive
+$$
+
 Station identity must remain distinguishable from
 historical station metadata.
+
+Station identity is defined within an explicitly
+identified measurement network.
+
+The original station identifier must be preserved,
+including significant leading zeros.
+
+Identifiers belonging to different networks must
+not be considered equivalent without documented
+evidence of correspondence.
+
+A correspondence established between two source
+identifier systems is restricted to the reference
+versions for which it has been validated.
+
+Station metadata changes must not overwrite
+previously established historical versions.
+
+Historical gaps and overlapping validity intervals
+must remain identifiable.
+
+Missing temporal bounds must not be interpreted
+as evidence of unrestricted historical validity.
+
+An observation may be associated with a station
+version only when the available evidence establishes
+that the version applies to its observation period.
+
+Ambiguous temporal assignments must not be resolved
+by arbitrary record selection.
 
 Station relocation, metadata changes and measurement
 coverage must be considered where relevant.
@@ -508,8 +555,82 @@ coverage must be considered where relevant.
 Station-to-prefecture mapping must be documented
 and valid for the observation period.
 
+The original geographical designation must remain
+recoverable independently of the assigned prefecture.
+
+A meteorological region label must not be assumed
+to identify a prefecture.
+
 Administrative membership does not establish
 meteorological representativeness.
+
+### Measurement capabilities
+
+Measurement capabilities are represented separately
+for each meteorological element.
+
+The following states are distinguished:
+
+| State | Meaning |
+| --- | --- |
+| `SUPPORTED` | Measurement capability established by source evidence |
+| `NOT_SUPPORTED` | Absence of capability established by source evidence |
+| `UNKNOWN` | Measurement capability not established |
+
+An element absent from the capability description
+must be treated as unknown.
+
+A documented measurement capability establishes
+that a station can measure a meteorological element.
+It does not establish that a valid measurement
+exists for every observation period.
+
+Conversely, an incomplete capability description
+does not establish the absence of historical
+meteorological observations.
+
+Changes in measurement capability must remain
+associated with the applicable station metadata
+version.
+
+### Information availability
+
+The validity of station metadata and the
+availability of that information are distinct.
+
+A historical reference acquired after an observation
+period may document conditions that applied during
+that period without establishing when those
+conditions became known to an external user.
+
+The acquisition date of a reference resource must
+not be substituted for an unknown historical
+availability date.
+
+Station metadata used in operational forecast
+experiments must satisfy the applicable
+point-in-time integrity requirements.
+
+### Source provenance
+
+The original station identifier, reference resource
+and applicable metadata version must remain
+recoverable.
+
+Where identifier reconciliation, geographical
+assignment or capability interpretation requires
+additional reference resources, those resources
+and transformation rules must remain recoverable
+through dataset lineage.
+
+Related invariants:
+
+- DI-008
+- DI-013
+- DI-025
+- DI-026
+- DI-027
+
 
 ## 11. DC-005: Weather Observation
 
@@ -584,12 +705,60 @@ Station-level measurements must not be treated as
 prefecture-level observations without an explicit
 aggregation procedure.
 
+The referenced station metadata version must be
+applicable to the observation period.
+
+A station identifier alone is insufficient to
+establish the historical location, instrumentation
+or measurement conditions of an observation.
+
+Where an observation period intersects multiple
+station metadata versions, a canonical observation
+must not be assigned to an arbitrary version.
+
+The observation requires a documented resolution,
+a compatible subdivision of the observation period
+or exclusion from the applicable canonical dataset.
+
+Derived aggregates combining multiple station
+versions require an explicit aggregation policy
+and supporting lineage.
+
+A documented measurement capability must not be
+used as a substitute for an actual measurement.
+
+An unknown measurement capability must remain
+distinguishable from an established absence of
+capability.
+
+Contradictions between reported measurements and
+documented station capabilities must remain
+identifiable through validation findings.
+
+A change in station metadata does not necessarily
+imply a statistical discontinuity in every
+meteorological element.
+
+Conversely, an unchanged station identifier does
+not establish the statistical continuity of its
+measurement series.
+
+Documented discontinuities must be assessed for
+the affected meteorological elements and retained
+through observation quality information or
+dataset lineage.
+
+
 Related invariants:
 
 - DI-005
 - DI-015
 - DI-016
 - DI-020
+- DI-026
+- DI-027
+- DI-028
+- DI-029
 
 ## 12. DC-006: Demographic Profile
 

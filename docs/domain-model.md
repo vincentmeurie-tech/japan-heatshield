@@ -464,22 +464,192 @@ Missing values must follow explicit data contracts.
 Additional physical and source-specific constraints
 will be defined after data investigation.
 
+
 ### 6.9 WeatherObservation
 
 Classification: Analytical observation concept.
 
-Represents observed meteorological conditions.
+Represents meteorological conditions observed at an
+identified measurement location during a defined period.
 
 Candidate attributes:
 
-- geographical or station identifier
+- station identifier
+- station metadata version reference
 - observation period
 - weather values
+- measurement quality information
 - availability metadata
+- source resource reference
 - dataset version reference
+
+The interpretation of a meteorological observation
+depends on the location, instrumentation and measurement
+conditions under which it was obtained.
+
+These properties may change without a corresponding
+change in station identity.
 
 Raw station observations must remain distinguishable
 from derived prefectural weather indicators.
+
+#### WeatherStation
+
+Classification: Reference identity concept.
+
+Represents the identity of a meteorological station
+within an identified measurement network.
+
+Candidate attributes:
+
+- station identifier
+- measurement network identifier
+- source station identifier
+
+A station identifier establishes identity within a
+network. It does not establish a permanent location,
+unchanged instrumentation or statistical continuity.
+
+Correspondences between identifiers belonging to
+different source systems require documented evidence.
+
+Physical proximity or similarity of station names
+does not establish identity equivalence.
+
+#### WeatherStationVersion
+
+Classification: Versioned reference concept.
+
+Represents the properties of a meteorological station
+during an established validity period.
+
+Candidate attributes:
+
+- station identifier
+- station version identifier
+- station name
+- geographical coordinates
+- elevation
+- original regional designation
+- prefecture reference
+- measurement capabilities
+- validity period
+- availability metadata
+- source resource reference
+
+A station may be associated with successive metadata
+versions reflecting changes in location, elevation,
+instrumentation or measurement capability.
+
+Successive versions must remain distinguishable.
+
+Historical gaps and ambiguous validity intervals
+must not be concealed through arbitrary extension
+or selection of reference records.
+
+#### Temporal association
+
+Let $V(s)$ denote the metadata versions associated
+with station $s$.
+
+For a version $v$ whose validity bounds are established,
+let its validity interval be:
+
+$$
+I_v = [a_v,b_v)
+$$
+
+For an observation period $P$, the compatible versions
+are:
+
+$$
+\mathcal{V}(s,P) =
+\{v \in V(s) : P \subseteq I_v\}
+$$
+
+A direct temporal association is unambiguous when:
+
+$$
+|\mathcal{V}(s,P)| = 1
+$$
+
+An empty set indicates that no compatible version
+has been established.
+
+A set containing several versions indicates an
+ambiguous association.
+
+Missing validity bounds require supporting temporal
+evidence rather than an assumption of unlimited
+validity.
+
+#### Measurement capability
+
+For a station metadata version $v$ and a meteorological
+element $e$, measurement capability is represented by:
+
+$$
+C(v,e) \in \{1,0,\bot\}
+$$
+
+A value of $1$ denotes an established measurement
+capability.
+
+A value of $0$ denotes an established absence of
+measurement capability.
+
+The symbol $\bot$ denotes an unknown capability.
+
+Measurement capability and observation availability
+are distinct properties.
+
+The former describes what the station can measure.
+The latter concerns the existence, validity and
+availability of an actual measurement.
+
+#### Statistical continuity
+
+Continuity of station identity does not establish
+continuity of the corresponding measurement series.
+
+Changes in location, instrumentation and observation
+methods may affect meteorological elements differently.
+
+Documented discontinuities must remain associated
+with the affected station, period and meteorological
+element.
+
+Their consequences for statistical analysis must be
+assessed before affected observations are excluded,
+combined or corrected.
+
+#### Geographical representation
+
+A station's geographical location and its administrative
+membership are distinct from its capacity to represent
+meteorological conditions across a prefecture.
+
+A prefecture-level weather indicator is a derived
+quantity requiring an explicit geographical mapping
+and aggregation procedure.
+
+The properties of that procedure belong to the
+analytical dataset construction process.
+
+#### Information availability
+
+A historical metadata version describes the properties
+of a station during its validity period.
+
+It does not necessarily establish when those properties
+became available to an external information user.
+
+Operational forecasting experiments must preserve
+this distinction.
+
+The canonical representations of these concepts
+are defined by DC-004 and DC-005.
+
 
 ### 6.10 WeatherForecast
 
@@ -1081,6 +1251,12 @@ performance.
 | DI-022 | Reported and reconstructed values retain distinguishable origins and source representations. | BR-004, FR-DPR-010 |
 | DI-023 | Deterministic reconstruction requires an authorized rule, supporting provenance and a uniquely determined admissible value. | BR-004, FR-DPR-004, FR-DPR-011 |
 | DI-024 | Analytical eligibility preserves applicable quality, reconstruction and information availability constraints. | BR-008, BR-009, FR-DPR-009 |
+| DI-025 | Station identity remains distinguishable from historical station metadata and source identifier representations. | FR-DPR-004, FR-DPR-010 |
+| DI-026 | Station observations reference a metadata version whose applicability to the observation period is established. | FR-DPR-003, FR-DPR-004 |
+| DI-027 | Established measurement capability, established absence of capability and unknown capability remain distinguishable. | FR-DPR-004 |
+| DI-028 | Station-level observations and derived territorial weather indicators retain distinguishable geographical meanings. | BR-011, FR-DPR-010 |
+| DI-029 | Documented meteorological discontinuities remain recoverable for the affected stations, periods and measurement elements. | FR-DPR-004, FR-DPR-010 |
+
 
 Some invariants are enforced by domain objects.
 

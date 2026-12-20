@@ -256,3 +256,108 @@ observations, demographic characteristics, heat stress indicators
 and archived meteorological forecasts.
 
 See the [FDMA historical information availability investigation](data-sources/fdma-information-availability.md).
+
+## 11. Empirical follow-up: JMA meteorological reference investigation
+
+Checkpoint: 20 December 2026
+
+The FDMA investigation establishes the existence of a
+daily prefecture-level statistical outcome.
+
+The meteorological investigation must establish whether
+weather measurements can support the construction of
+explanatory quantities at the same geographical and
+temporal resolution.
+
+The reference investigation identifies a first difficulty:
+the properties of meteorological stations are not constant
+over time.
+
+The historical AMeDAS reference contains 8,755 metadata
+versions associated with 1,868 station identifiers.
+
+The historical surface observatory reference contains
+3,054 metadata versions associated with 168 identifiers.
+
+Changes in location, instrumentation and documented
+measurement capability occur without necessarily changing
+station identity.
+
+The historical AMeDAS reference also establishes a substantial
+increase in documented humidity measurement capability
+during the recent portion of the study period.
+
+The surface discontinuity reference demonstrates that
+changes affecting the statistical interpretation of
+meteorological measurements must be considered separately
+for each meteorological element.
+
+The initial domain representation must therefore distinguish
+properties that were previously grouped under station metadata.
+
+### 11.1. Design refinements
+
+| Identifier | Refinement |
+|---|---|
+| DR-016 | Distinguish station identity, source identifiers and historical station metadata versions |
+| DR-017 | Require an established temporal association between station observations and applicable metadata versions |
+| DR-018 | Represent measurement capability independently of actual observation availability |
+| DR-019 | Preserve original meteorological geographical designations independently of canonical prefecture assignments |
+| DR-020 | Preserve element-specific meteorological discontinuity information |
+| DR-021 | Restrict source identifier correspondences to their established reference scope |
+
+These refinements are reflected in the domain model and
+the revised DC-004 and DC-005 data contracts.
+
+They do not require a replacement of the initial software
+architecture.
+
+### 11.2. Feasibility assessment
+
+| Design question | Empirical status |
+|---|---|
+| Availability of historical station references | Established |
+| Historical station metadata representation | Established for the inspected resources |
+| Historical and contemporary AMeDAS identifier consistency | Established for the examined reference date |
+| Surface reference identifier correspondence | Structural bijection established; semantic confirmation pending |
+| Historical measurement capabilities | Partially established |
+| Actual historical meteorological observation coverage | Not established |
+| Station-to-prefecture geographical mapping | Not established |
+| Prefectural meteorological representativeness | Not established |
+| Historical availability of meteorological predictive information | Not established |
+
+The surface observatory network constitutes a candidate
+for the initial acquisition of historical temperature
+and humidity measurements.
+
+Its suitability remains conditional on actual measurement
+coverage, quality and geographical distribution.
+
+The reference investigation does not establish a final
+meteorological observation network or aggregation procedure.
+
+Consequently, FQ-004 remains open.
+
+### 11.3. Implementation consequences
+
+The canonical meteorological reference must preserve
+station identities independently of their historical
+metadata versions.
+
+Temporal association must be validated rather than inferred
+solely from station identifiers.
+
+Source identifier reconciliation, capability interpretation
+and geographical mapping must retain their supporting
+reference resources and transformation rules.
+
+Documented measurement discontinuities must remain recoverable
+during the construction and evaluation of analytical datasets.
+
+The next investigation concerns actual meteorological
+observations, their physical representation, quality
+information and historical coverage.
+
+See the [JMA source investigation](data-sources/jma.md)
+and the [JMA source anomaly register](data-sources/jma-source-anomalies.md).
+

@@ -19,7 +19,7 @@ The purpose of this investigation is to establish that foundation before constru
 | Institution | Statistical contribution | Investigation |
 |---|---|---|
 | Fire and Disaster Management Agency (FDMA) | Heat-related emergency transport counts | Historical audit and information availability investigation completed |
-| Japan Meteorological Agency (JMA) | Meteorological observations | Pending |
+| Japan Meteorological Agency (JMA) | Meteorological observations | Reference investigation completed; measurement investigation pending |
 | Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | Pending |
 | Ministry of the Environment (MOE) | Wet Bulb Globe Temperature observations | Pending |
 | Meteorological forecast archives | Historically available forecast information | Pending |
@@ -52,7 +52,20 @@ The investigation of historical information availability establishes that prelim
 
 The initial operational forecasting model will exclude recent daily transport counts as predictive inputs unless their historical availability can be demonstrated.
 
-The investigation now proceeds to the meteorological observations provided by the Japan Meteorological Agency.
+The investigation of JMA reference resources establishes that the properties of meteorological stations have changed substantially over the historical study period.
+
+The AMeDAS historical reference contains 8,755 metadata versions associated with 1,868 distinct station identifiers. The surface observatory reference contains 3,054 metadata versions associated with 168 identifiers.
+
+A station's current properties cannot consequently be assumed to describe the conditions under which its historical measurements were obtained.
+
+The reference investigation also establishes substantial geographical and temporal differences in documented measurement capabilities, particularly for humidity.
+
+The resulting refinements distinguish station identity, historical metadata versions, measurement capability and statistical continuity.
+
+These findings establish the conditions required for the meteorological observation investigation. They do not yet establish that actual meteorological measurements are available across the intended geographical and temporal domain.
+
+The next step concerns the acquisition and examination of those measurements.
+
 
 ## 4. Investigation documents
 
@@ -62,6 +75,9 @@ The investigation now proceeds to the meteorological observations provided by th
 | [FDMA source anomaly register](fdma-source-anomalies.md) | Source irregularities, documented exceptions and unresolved findings |
 | [FDMA data quality policy](fdma-data-quality-policy.md) | Reconstruction conditions, data preservation and analytical eligibility |
 | [FDMA historical information availability](fdma-information-availability.md) | Publication granularity, statistical revisions and point-in-time eligibility |
+| [JMA source investigation](jma.md) | Historical station references, measurement capabilities, identifier reconciliation and integration constraints |
+| [JMA source anomaly register](jma-source-anomalies.md) | Historical metadata irregularities, source representation differences and unresolved findings |
+
 
 Further source investigations will be added as their empirical basis becomes available.
 
@@ -77,6 +93,12 @@ The research scripts are maintained separately from the production package.
 | `scripts/research/inspect_fdma.py` | Historical observation audit across the nineteen annual workbooks |
 | `scripts/research/investigate_fdma_anomalies.py` | Targeted examination of historical numerical anomalies |
 | `scripts/research/compare_fdma_publications.py` | Comparison of preliminary weekly publications, final monthly statistics and archived observations |
+| `scripts/research/inspect_jma_reference.py` | Physical inspection and integrity verification of JMA reference resources |
+| `scripts/research/profile_jma_amedas_history.py` | Historical AMeDAS station metadata and measurement capability profiling |
+| `scripts/research/profile_jma_surface_history.py` | Historical surface observatory metadata profiling |
+| `scripts/research/profile_jma_surface_discontinuities.py` | Examination of documented meteorological discontinuities |
+| `scripts/research/reconcile_jma_references.py` | Reconciliation of historical and contemporary station identifier systems |
+
 
 These tools serve to establish the properties that the future production components will need to accommodate.
 
@@ -89,6 +111,10 @@ Original institutional resources remain outside the Git repository.
 A source will be considered suitable for integration when its statistical meaning, geographical identity, temporal resolution, observation coverage and conditions of use have been established to the extent required by the intended research.
 
 Remaining uncertainties must be documented rather than replaced by assumptions of completeness.
+
+For meteorological sources, this assessment must distinguish reference coverage, documented measurement capability, actual observation availability and the representativeness of derived territorial indicators.
+
+Establishing any one of these properties does not establish the others.
 
 For retrospective analysis, the relevant question is whether observations can be aligned over a common geographical and temporal domain.
 
