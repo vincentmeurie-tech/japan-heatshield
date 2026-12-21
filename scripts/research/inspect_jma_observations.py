@@ -10,7 +10,7 @@ from math import isfinite
 from pathlib import Path
 
 from scripts.research.jma_acquisition_rules import (
-    ELEMENT_NAMES as ELEMENTS,
+    ELEMENT_NAMES,
 )
 from scripts.research.jma_observation_rules import DailyMeasurement as DailyMeasurement
 from scripts.research.jma_observation_rules import (
@@ -18,6 +18,8 @@ from scripts.research.jma_observation_rules import (
 )
 
 ROOT = Path("data/raw/jma/observations/daily/pilot")
+
+ELEMENTS = ELEMENT_NAMES
 
 STATIONS = (
     ("大阪", "大阪"),

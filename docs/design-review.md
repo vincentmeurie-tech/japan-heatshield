@@ -801,3 +801,76 @@ their respective identifiers can be joined in a database.
 See the [JMA source investigation](data-sources/jma.md),
 the [JMA source anomaly register](data-sources/jma-source-anomalies.md)
 and the [JMA data quality policy](data-sources/jma-data-quality-policy.md).
+
+## 15. Empirical follow-up: National historical station association
+
+### 15.1. Association feasibility
+
+The national JMA dataset has been associated with 699 historical
+station configurations covering 155 surface observatories and all
+47 prefectures.
+
+All 538,935 expected station-day observations were retained.
+The measurement quality baseline established by the normalization
+investigation was preserved without modification.
+
+Historical station identity, configuration identity and geographical
+correspondence can consequently be represented as distinct components
+of the observation domain.
+
+### 15.2. Statistical continuity
+
+Among 544 observed changes of historical configuration, nine coincide
+with changes in the homogeneity numbers of the four selected
+meteorological elements. All nine windows are reconciled with
+documented institutional events.
+
+The remaining 535 configuration changes do not coincide with an
+observed change of these homogeneity numbers. A further documented
+event presents nonzero selected element codes without a corresponding
+observed homogeneity change.
+
+These results demonstrate the practical importance of retaining
+configuration validity, measurement quality, homogeneity identifiers
+and institutional events independently.
+
+They do not establish the absence of undocumented statistical
+discontinuities.
+
+### 15.3. Engineering assessment
+
+The association has been implemented without additional external
+dependencies. Historical configuration resolution, geographical
+association and continuity comparison are separated from resource
+loading and persistence.
+
+The engineering validation comprises:
+
+- Successful execution of the complete 337-test suite.
+- Successful static type checking of eight related source modules.
+- Successful dependency, linting and formatting checks.
+- Independent verification of observation and reference cardinalities.
+- Independent verification of compressed and uncompressed dataset
+  fingerprints and of the configuration reference fingerprint.
+
+The association outputs remain local research artifacts. Their
+generation does not constitute implementation of the production
+data pipeline.
+
+### 15.4. Outstanding scientific question
+
+The presence of meteorological stations within every prefecture
+does not determine the relationship between station measurements
+and population exposure.
+
+A prefecture containing a single observatory and another containing
+twenty-two observatories cannot be assumed to provide equally
+representative meteorological information merely because both
+satisfy an administrative coverage requirement.
+
+The next investigation must therefore examine the effective
+availability of eligible observations and the sensitivity of
+prefectural indicators to station selection and aggregation.
+
+No production aggregation policy is accepted on the sole basis
+of geographical association.

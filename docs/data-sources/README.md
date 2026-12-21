@@ -19,7 +19,7 @@ The purpose of this investigation is to establish that foundation before constru
 | Institution | Statistical contribution | Investigation |
 |---|---|---|
 | Fire and Disaster Management Agency (FDMA) | Heat-related emergency transport counts | Historical audit and information availability investigation completed |
-| Japan Meteorological Agency (JMA) | Meteorological observations | Historical reference, observation acquisition and national observation normalisation completed; temporal association and territorial representativeness under investigation |
+| Japan Meteorological Agency (JMA) | Meteorological observations | National historical acquisition, normalization and station association completed; territorial representativeness under investigation |
 | Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | Pending |
 | Ministry of the Environment (MOE) | Wet Bulb Globe Temperature observations | Pending |
 | Meteorological forecast archives | Historically available forecast information | Pending |
@@ -88,7 +88,9 @@ The national normalisation has subsequently reproduced the numerical results of 
 
 The resulting intermediate resource contains 538,935 unique station-day records, preserving the original meteorological values, element-specific quality information, homogeneity numbers and source cell references.
 
-The next investigation concerns temporal association with historical station metadata, element-specific statistical continuity and the construction of scientifically defensible territorial meteorological indicators.
+The historical meteorological dataset now contains 538,935 station-day observations associated with 699 historical station configurations across the 47 prefectures. Nine observed homogeneity transition windows have been reconciled with documented institutional events. This establishes the documentary coherence of the selected network, not its representativeness of population exposure.
+
+The next investigation concerns the construction and comparative evaluation of prefectural meteorological indicators.
 
 ## 4. Investigation documents
 
@@ -135,6 +137,8 @@ The research scripts are maintained separately from the production package.
 | `scripts/research/acquire_jma_observations.py` | Sequential historical HTTP acquisition, resource integrity verification, provenance preservation and offline recovery |
 | `scripts/research/jma_observation_rules.py` | Pure station-day interpretation, measurement validation, quality assessment and provenance-preserving normalisation rules |
 | `scripts/research/normalize_jma_historical_observations.py` | National offline observation normalisation, reproducible numerical validation and integrity-controlled publication |
+| `scripts/research/jma_station_association_rules.py` | Deterministic historical configuration resolution, geographical association and element-specific continuity comparison |
+| `scripts/research/associate_jma_historical_observations.py` | National station-day association, reference integrity verification and institutional discontinuity reconciliation |
 
 These tools serve to establish the properties that the future production components will need to accommodate.
 

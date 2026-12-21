@@ -1225,3 +1225,141 @@ previously acquired and verified historical CSV resources.
     python -m scripts.research.normalize_jma_historical_observations
 
 No network access is required.
+
+## 15. What does the historical association establish?
+
+The national observation dataset contains 538,935 station-day records.
+Each record has been associated with one of 699 historical configurations
+belonging to 155 surface observatories distributed across the 47
+prefectures.
+
+The distinction between an observatory and its successive configurations
+is not merely administrative. A thermometer may remain associated with
+the same institutional identifier while its location, instrumentation
+or measurement conditions change. Treating the identifier as an
+invariant description of the measurement process would therefore
+discard information that the source has made available to us.
+
+### 15.1. Association integrity
+
+All expected observations were associated without loss or duplication.
+The observation cardinality, measurement quality distributions and
+eligibility counts established during normalization were preserved.
+
+| Indicator | Result |
+|---|---:|
+| Station-day observations | 538,935 |
+| Distinct station identities | 155 |
+| Distinct historical configurations | 699 |
+| Distinct prefectures | 47 |
+| Measurement slots | 2,155,740 |
+| Primary-policy eligible station-days | 534,181 |
+| Sensitivity-policy eligible station-days | 537,204 |
+
+The association preserves the candidate inclusive interpretation of
+historical source validity periods. Source elevation representations
+remain available, but their conversion into canonical elevation
+measurements is unresolved.
+
+The availability dates of historical observations and reference
+records have not been independently established.
+
+### 15.2. Configuration changes and statistical continuity
+
+The acquisition calendar provides 538,780 comparisons between
+successive acquired observations of the same station. Of these,
+535,990 concern consecutive calendar days and 2,790 cross seasonal
+acquisition gaps.
+
+| Comparison domain | Comparisons | Configuration changes | Homogeneity changes across the four elements |
+|---|---:|---:|---:|
+| Consecutive calendar days | 535,990 | 216 | 4 |
+| Seasonal acquisition gaps | 2,790 | 328 | 32 |
+| Total | 538,780 | 544 | 36 |
+
+The 36 element-specific changes occur within nine distinct observation
+windows, each concerning a different station and affecting all four
+investigated meteorological elements.
+
+Every such window also contains a change of historical configuration.
+The remaining 535 observed configuration transitions do not coincide
+with a change in the homogeneity numbers of the selected elements.
+
+Configuration history and statistical continuity consequently provide
+different information. Replacing either with the other would make
+the representation simpler, but not more faithful to its source.
+
+### 15.3. Reconciliation with institutional events
+
+The institutional discontinuity reference contains 413 event records
+within the selected station network and the interval bounded by the
+first and last acquired dates. Among these records, ten contain
+nonzero codes for at least one of the four selected elements.
+
+Nine records correspond to the nine observed homogeneity transition
+windows.
+
+| Surface identifier | Institutional event date | First acquired observation at or after the event | Source line |
+|---|---|---|---:|
+| 778 | 2011-11-17 | 2012-04-01 | 1938 |
+| 604 | 2012-06-28 | 2012-06-28 | 756 |
+| 784 | 2012-10-04 | 2013-04-01 | 1955 |
+| 654 | 2012-11-15 | 2013-04-01 | 1281 |
+| 662 | 2014-12-02 | 2015-04-01 | 1344 |
+| 768 | 2015-03-05 | 2015-04-01 | 1818 |
+| 780 | 2017-03-09 | 2017-04-01 | 1946 |
+| 776 | 2017-11-30 | 2018-04-01 | 1900 |
+| 897 | 2025-11-20 | 2026-04-01 | 2480 |
+
+A tenth event, recorded for station 909 on 2024-11-27 at source
+line 2531, has code 2 for all four selected elements but does not
+correspond to an observed change of their homogeneity numbers.
+
+This finding is retained without reinterpretation. The absence of
+an observed change does not establish that the documented event is
+erroneous, nor does the presence of a nonzero event code establish
+that an observation must be rejected.
+
+For eight of the nine reconciled windows, the observations bracket
+a seasonal acquisition gap. The institutional event date must
+therefore remain distinct from the first subsequently acquired
+observation date.
+
+### 15.4. Analytical consequences
+
+No homogenization, interpolation or numerical correction has been
+performed as part of this association.
+
+The resulting dataset preserves the information required to identify
+whether an analytical operation crosses an observed homogeneity
+boundary. Decisions concerning the statistical treatment of these
+boundaries remain specific to the intended transformation.
+
+The association establishes that observations can be located in the
+prefectural and historical station domains. It does not establish
+that an aggregation of those observations describes the thermal
+exposure of the corresponding population.
+
+This distinction is particularly important where an administrative
+territory contains observatories distributed across islands,
+mountainous terrain and densely populated urban areas.
+
+### 15.5. Reproduction
+
+The investigation can be reproduced locally using:
+
+```shell
+python -m scripts.research.associate_jma_historical_observations
+```
+
+The generated research resources are located under:
+
+`data/raw/jma/observations/daily/historical/association/`
+
+They comprise the associated station-day dataset, the historical
+station configuration reference and the association report.
+
+The compressed dataset, its uncompressed representation and the
+configuration reference have been independently verified against
+their recorded SHA-256 fingerprints. No further HTTP acquisition
+is required for this investigation.

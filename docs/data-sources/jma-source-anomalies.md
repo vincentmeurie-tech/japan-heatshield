@@ -261,6 +261,25 @@ The homogeneity numbers must consequently remain associated with their source re
 
 **Status:** pilot relocation and corresponding homogeneity transitions verified; national discontinuity reconciliation and statistical adjustment policy remain unresolved.
 
+**National observation follow-up**
+
+National association identified nine distinct homogeneity transition
+windows across nine stations. All four selected meteorological
+elements change homogeneity number within each window, and each
+window corresponds to one documented institutional event.
+
+A further event at station 909 on 2024-11-27, with code 2 for all
+four selected elements, does not correspond to an observed change
+of homogeneity number.
+
+These findings establish the need to retain institutional event
+records independently of observation homogeneity identifiers.
+They do not justify automatic rejection or numerical correction
+of the affected measurements.
+
+The documentary association is complete for the selected acquisition
+domain. Statistical treatment remains an analytical design question.
+
 ### JMA-008: Unresolved altitude encoding scale
 
 The historical surface observatory reference contains an altitude field alongside the geographical coordinates of each station configuration.
