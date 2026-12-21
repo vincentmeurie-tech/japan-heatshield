@@ -3,12 +3,19 @@
 import csv
 import json
 from collections import Counter
-from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from hashlib import sha256
 from io import StringIO
 from math import isfinite
 from pathlib import Path
+
+from scripts.research.jma_acquisition_rules import (
+    ELEMENT_NAMES as ELEMENTS,
+)
+from scripts.research.jma_observation_rules import DailyMeasurement as DailyMeasurement
+from scripts.research.jma_observation_rules import (
+    DailyStationObservation as DailyStationObservation,
+)
 
 ROOT = Path("data/raw/jma/observations/daily/pilot")
 
@@ -17,13 +24,6 @@ STATIONS = (
     ("東京", "東京"),
     ("沖縄", "那覇"),
     ("石狩", "札幌"),
-)
-
-ELEMENTS = (
-    "平均気温(℃)",
-    "最高気温(℃)",
-    "最低気温(℃)",
-    "平均湿度(％)",
 )
 
 PILOTS = (
@@ -49,29 +49,6 @@ PILOTS = (
         "96e364fb30bc84185f414d92bf43d348ffbf1a4b9e5ceb15db89bca0afcca5fa",
     ),
 )
-
-
-@dataclass(frozen=True, slots=True)
-class DailyMeasurement:
-    """Represent one inspected meteorological measurement."""
-
-    element: str
-    raw_value: str
-    value: float | None
-    quality: str
-    homogeneity: str
-    source_column: int
-
-
-@dataclass(frozen=True, slots=True)
-class DailyStationObservation:
-    """Represent one inspected daily station record."""
-
-    observation_date: date
-    region: str
-    station_name: str
-    source_row: int
-    measurements: tuple[DailyMeasurement, ...]
 
 
 def require(condition: bool, message: str) -> None:

@@ -692,10 +692,15 @@ meteorological element at a particular location.
 The analytical consequences of this concentration must be
 examined before adopting a territorial aggregation procedure.
 
-The numerical examination was conducted as an exploratory
-research operation. Its reproducibility must subsequently
-be established through the version-controlled historical
-normalisation and validation tools.
+The initial numerical examination was conducted as an exploratory
+research operation.
+
+The subsequent national normalisation has reproduced its
+numerical availability, measurement quality and station-day
+eligibility results through a version-controlled implementation.
+
+The corresponding normalised resource and validation report
+preserve the observations and their supporting provenance.
 
 ### 14.3. Engineering findings
 
@@ -744,6 +749,9 @@ No replacement of the initial software architecture is required.
 | National historical reference coverage | Established |
 | Historical observation acquisition | Established for the selected network |
 | Acquisition domain completeness | Established |
+| National observation normalisation | Established |
+| Reproduction of exploratory numerical findings | Established through the national normalisation run |
+| Normalised station-day uniqueness | Established |
 | Numerical measurement availability | 99.9549% |
 | Normal-quality measurement proportion | 99.5615% |
 | Complete normal-quality station-day proportion | 99.1179% |
@@ -768,9 +776,11 @@ Consequently, FQ-004 remains open.
 
 ### 14.5. Next scientific investigation
 
-The next stage concerns the normalisation of the acquired
-historical observations and their temporal association with
-the applicable station metadata versions.
+The national observation normalisation is complete.
+
+The next stage concerns the temporal association of the
+538,935 normalised station-day records with the applicable
+historical station metadata versions.
 
 Element-specific measurement quality and statistical
 homogeneity must remain recoverable throughout this process.

@@ -16,7 +16,9 @@ from scripts.research.jma_acquisition_rules import (
     LAST_YEAR,
     MAX_STATIONS_PER_BATCH,
     Batch,
+    BatchInspection,
     expected_dates,
+    inspect_batch_csv,
     normalize_station_name,
     plan_batches,
     request_body,
@@ -159,6 +161,53 @@ def finalize_batch(
     return manifest
 
 
+def verify_existing_batch(
+    root: Path,
+    batch: Batch,
+    station_name_index: Mapping[str, frozenset[str]],
+) -> tuple[str, BatchInspection]:
+    """Verify a completed acquisition without performing an HTTP request."""
+    directory = root / batch.identifier
+
+    request_path = directory / "request.form"
+    source_path = directory / "data.csv"
+    manifest_path = directory / "manifest.json"
+
+    if not all(path.is_file() for path in (request_path, source_path, manifest_path)):
+        raise ValueError(f"Incomplete acquisition: {directory}. Manual assessment required.")
+
+    body = request_body(batch)
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    raw = source_path.read_bytes()
+    fingerprint = sha256(raw).hexdigest()
+
+    if request_path.read_bytes() != body:
+        raise ValueError(f"Existing request mismatch: {directory}")
+
+    if (
+        manifest["batch_id"] != batch.identifier
+        or manifest["endpoint"] != ENDPOINT
+        or manifest["request_sha256"] != sha256(body).hexdigest()
+        or manifest["resource_sha256"] != fingerprint
+        or manifest["size_bytes"] != len(raw)
+        or manifest["status"] != 200
+        or manifest["content_type"] != "application/octet-stream"
+        or manifest["content_disposition"].split(";", 1)[0].strip().lower() != "attachment"
+    ):
+        raise ValueError(f"Existing acquisition provenance mismatch: {directory}")
+
+    inspection = inspect_batch_csv(
+        raw,
+        batch,
+        station_name_index,
+    )
+
+    if manifest["validation"] != inspection.report:
+        raise ValueError(f"Existing acquisition validation mismatch: {directory}")
+
+    return fingerprint, inspection
+
+
 def acquire_batch(
     root: Path,
     batch: Batch,
@@ -168,44 +217,17 @@ def acquire_batch(
     """Acquire one batch or verify an existing completed acquisition."""
     directory = root / batch.identifier
 
-    request_path = directory / "request.form"
-    source_path = directory / "data.csv"
-    manifest_path = directory / "manifest.json"
-
-    body = request_body(batch)
-
     if directory.exists():
-        if not all(path.is_file() for path in (request_path, source_path, manifest_path)):
-            raise ValueError(f"Incomplete acquisition: {directory}. Manual assessment required.")
-
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        raw = source_path.read_bytes()
-
-        if request_path.read_bytes() != body:
-            raise ValueError(f"Existing request mismatch: {directory}")
-
-        if (
-            manifest["batch_id"] != batch.identifier
-            or manifest["endpoint"] != ENDPOINT
-            or manifest["request_sha256"] != sha256(body).hexdigest()
-            or manifest["resource_sha256"] != sha256(raw).hexdigest()
-            or manifest["size_bytes"] != len(raw)
-            or manifest["status"] != 200
-            or manifest["content_type"] != "application/octet-stream"
-            or manifest["content_disposition"].split(";", 1)[0].strip().lower() != "attachment"
-        ):
-            raise ValueError(f"Existing acquisition provenance mismatch: {directory}")
-
-        validation = validate_batch_csv(
-            raw,
+        verify_existing_batch(
+            root,
             batch,
             station_name_index,
         )
-
-        if manifest["validation"] != validation:
-            raise ValueError(f"Existing acquisition validation mismatch: {directory}")
-
         return False
+
+    body = request_body(batch)
+    request_path = directory / "request.form"
+    source_path = directory / "data.csv"
 
     directory.mkdir()
     write_new(request_path, body)
@@ -254,43 +276,10 @@ def load_station_name_index() -> dict[str, frozenset[str]]:
     return {name: frozenset(identifiers) for name, identifiers in candidates.items()}
 
 
-def main() -> None:
-    """Construct and optionally execute the historical acquisition plan."""
-    parser = argparse.ArgumentParser(description=__doc__)
-
-    parser.add_argument(
-        "--batch-size",
-        type=int,
-        default=MAX_STATIONS_PER_BATCH,
-    )
-
-    parser.add_argument(
-        "--acquire",
-        action="store_true",
-        help="Perform HTTP acquisition instead of planning only.",
-    )
-
-    parser.add_argument(
-        "--max-new-batches",
-        type=int,
-        default=1,
-        help="Maximum number of new HTTP requests during this execution.",
-    )
-
-    parser.add_argument(
-        "--recover-batch",
-        type=int,
-        help="Finalize a preserved batch without performing an HTTP request.",
-    )
-
-    args = parser.parse_args()
-
-    if args.acquire and args.recover_batch is not None:
-        parser.error("--acquire and --recover-batch are mutually exclusive.")
-
-    if args.max_new_batches < 1:
-        parser.error("--max-new-batches must be positive.")
-
+def build_acquisition_plan(
+    batch_size: int,
+) -> tuple[tuple[Batch, ...], dict[str, object]]:
+    """Construct the acquisition plan from the verified reference reports."""
     coverage_raw = COVERAGE_REPORT.read_bytes()
     reconciliation_raw = RECONCILIATION_REPORT.read_bytes()
 
@@ -331,7 +320,7 @@ def main() -> None:
     if len(stations) != EXPECTED_STATIONS:
         raise ValueError("Unexpected historical stable network size.")
 
-    batches = plan_batches(stations, args.batch_size)
+    batches = plan_batches(stations, batch_size)
     dates = expected_dates(FIRST_YEAR, LAST_YEAR)
 
     station_days = len(stations) * len(dates)
@@ -348,7 +337,7 @@ def main() -> None:
         "last_year": LAST_YEAR,
         "annual_period_start": "04-01",
         "annual_period_end_inclusive": "09-30",
-        "batch_size": args.batch_size,
+        "batch_size": batch_size,
         "stations": len(stations),
         "dates": len(dates),
         "station_days": station_days,
@@ -356,12 +345,55 @@ def main() -> None:
         "batches": [asdict(batch) for batch in batches],
     }
 
+    return batches, plan
+
+
+def main() -> None:
+    """Construct and optionally execute the historical acquisition plan."""
+    parser = argparse.ArgumentParser(description=__doc__)
+
+    parser.add_argument(
+        "--batch-size",
+        type=int,
+        default=MAX_STATIONS_PER_BATCH,
+    )
+
+    parser.add_argument(
+        "--acquire",
+        action="store_true",
+        help="Perform HTTP acquisition instead of planning only.",
+    )
+
+    parser.add_argument(
+        "--max-new-batches",
+        type=int,
+        default=1,
+        help="Maximum number of new HTTP requests during this execution.",
+    )
+
+    parser.add_argument(
+        "--recover-batch",
+        type=int,
+        help="Finalize a preserved batch without performing an HTTP request.",
+    )
+
+    args = parser.parse_args()
+
+    if args.acquire and args.recover_batch is not None:
+        parser.error("--acquire and --recover-batch are mutually exclusive.")
+
+    if args.max_new_batches < 1:
+        parser.error("--max-new-batches must be positive.")
+
+    batches, plan = build_acquisition_plan(args.batch_size)
+    dates = expected_dates(FIRST_YEAR, LAST_YEAR)
+
     print("=== JMA HISTORICAL ACQUISITION PLAN ===")
-    print(f"Prefectures: {len(stable_by_prefecture)}")
-    print(f"Stations: {len(stations)}")
-    print(f"Observation dates: {len(dates)}")
-    print(f"Station-days: {station_days}")
-    print(f"Measurement slots: {measurement_slots}")
+    print(f"Prefectures: {EXPECTED_PREFECTURES}")
+    print(f"Stations: {plan['stations']}")
+    print(f"Observation dates: {plan['dates']}")
+    print(f"Station-days: {plan['station_days']}")
+    print(f"Measurement slots: {plan['measurement_slots']}")
     print(f"Batches: {len(batches)}")
 
     print("\nBATCH | STATIONS | MEASUREMENTS | HTTP IDENTIFIERS")

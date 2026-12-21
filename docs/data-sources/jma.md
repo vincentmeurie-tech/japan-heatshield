@@ -1068,3 +1068,160 @@ network request:
 
 ```bash
 python -m scripts.research.acquire_jma_observations
+
+## 14. From acquired resources to normalised observations
+
+The national acquisition provides 26 original CSV resources
+containing approximately 19.2 MB of meteorological information.
+
+These resources establish the availability of the requested
+observation domain. They do not yet provide a representation
+in which individual observations can be associated with other
+statistical sources without an explicit interpretation of
+their physical structure.
+
+The normalisation process converts the acquired resources
+into individual station-day records while preserving the
+original numerical representations, measurement quality codes,
+homogeneity numbers and source cell coordinates.
+
+Station identity is resolved from the validated CSV headers
+rather than inferred from the order of the requested stations.
+
+A permutation of station columns would preserve both the
+dimensions of a spreadsheet and the distribution of its
+temperatures. It would also be quite sufficient to attribute
+the climate of one part of Japan to another.
+
+### 14.1. National normalisation results
+
+The completed normalisation reproduces the empirical results
+of the initial national observation investigation.
+
+| Indicator | Result |
+|---|---:|
+| Verified source resources | 26 |
+| Distinct station identifiers | 155 |
+| Distinct observation dates | 3,477 |
+| Unique normalised station-days | 538,935 |
+| Measurement slots | 2,155,740 |
+| Numerically absent measurements | 973 |
+| Missing homogeneity fields | 0 |
+| Elementary numerical validation violations | 0 |
+| Primary quality-eligible station-days | 534,181 |
+| Sensitivity quality-eligible station-days | 537,204 |
+
+The normalisation process verifies the uniqueness of the
+national station-day keys and reproduces the independently
+established measurement quality distributions.
+
+No new HTTP requests are required.
+
+The original institutional resources remain unchanged.
+
+### 14.2. How is missingness distributed?
+
+The distribution of numerically absent measurements differs
+substantially across meteorological elements.
+
+| Meteorological element | Missing measurements |
+|---|---:|
+| Daily mean temperature | 157 |
+| Daily maximum temperature | 160 |
+| Daily minimum temperature | 161 |
+| Daily mean relative humidity | 495 |
+| Total | 973 |
+
+Mean relative humidity alone accounts for slightly more than
+half of the missing numerical values.
+
+Missingness is also concentrated geographically and temporally.
+The Mount Fuji observatory accounts for 394 missing measurement
+slots, while the year 2019 accounts for 314 across the complete
+network.
+
+These marginal distributions do not establish whether the same
+observations account for both concentrations.
+
+Their joint distribution must be examined before conclusions
+are drawn about the underlying measurement availability
+mechanisms.
+
+### 14.3. Physical representation and reproducibility
+
+The normalised observations are represented as compressed
+JSON Lines, with one record per station and observation date.
+
+The research implementation processes the original resources
+sequentially and does not retain the complete collection of
+normalised records in memory.
+
+The output resources are:
+
+- `normalization/station-days.jsonl.gz`
+- `normalization/normalization-report.json`
+
+These paths are relative to the historical daily observation
+acquisition directory.
+
+The completed compressed observation resource contains
+19,167,031 bytes.
+
+The initial national execution completed in approximately
+68.4 seconds on the development machine.
+
+The compressed normalised resource is slightly smaller than
+the combined original CSV resources, despite preserving
+substantially more explicit provenance information.
+
+Resource SHA-256:
+
+`5707121c1245321e471c1cacf821db60ce80e5ba8cbe1cd438538b644f8392e7`
+
+Uncompressed content SHA-256:
+
+`749e2dc5bafe3251a23183b8ddae79ce00129e6233f4e4f28fe2ac4351c3ef81`
+
+The normalisation report retains the acquisition plan fingerprint,
+the original resource fingerprints and the complete numerical
+availability and measurement quality profiles.
+
+The publication procedure prevents an existing normalised
+resource from being overwritten by a different reproduced result.
+
+This intermediate physical representation serves the historical
+investigation. It does not establish a definitive production
+storage format.
+
+### 14.4. What remains unresolved?
+
+The normalised records identify the source station associated
+with each measurement.
+
+They do not yet identify the applicable historical station
+metadata version.
+
+Similarly, the geographical assignment retained from the
+acquisition plan remains distinguishable from a geographical
+assignment validated for the applicable historical version.
+
+The records preserve element-specific homogeneity numbers
+without presuming statistical continuity between successive
+measurement periods.
+
+Historical information availability also remains unresolved.
+
+The next investigation must establish the temporal association
+between measurements and station metadata, examine the
+statistical consequences of documented discontinuities and
+determine the conditions under which station observations
+may contribute to territorial meteorological indicators.
+
+### 14.5. Reproduction
+
+The national normalisation can be reproduced locally from the
+previously acquired and verified historical CSV resources.
+
+    python -m scripts.research.normalize_jma_historical_observations
+
+No network access is required.

@@ -11,6 +11,9 @@ from scripts.research.inspect_jma_observations import (
     DailyStationObservation,
     inspect_with_observations,
 )
+from scripts.research.jma_observation_rules import (
+    FIELD_NAMES as FIELD_NAMES,
+)
 from scripts.research.normalize_jma_pilot_reference import (
     EXPECTED_STATION_DAYS,
     EXPECTED_STATIONS,
@@ -32,13 +35,6 @@ from scripts.research.resolve_jma_pilot_stations import (
 )
 
 REPORT = ROOT / "pilot-observation-normalization-report.json"
-
-FIELD_NAMES = (
-    "temperature_mean_c",
-    "temperature_max_c",
-    "temperature_min_c",
-    "relative_humidity_pct",
-)
 
 
 def normalize_observation(

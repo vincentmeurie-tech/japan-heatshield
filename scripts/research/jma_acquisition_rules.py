@@ -85,6 +85,16 @@ class Batch:
         return f"batch-{self.number:04d}"
 
 
+@dataclass(frozen=True, slots=True)
+class BatchInspection:
+    """Retain the validated physical representation of a CSV resource."""
+
+    report: dict[str, object]
+    dates: tuple[date, ...]
+    rows: tuple[tuple[str, ...], ...]
+    station_headers: tuple[dict[str, str], ...]
+
+
 def select_stations(
     stable_by_prefecture: Mapping[str, Sequence[str]],
     international_ids: Mapping[str, str],
@@ -270,12 +280,12 @@ def resolve_csv_station_name(
     return next(iter(candidates))
 
 
-def validate_batch_csv(
+def inspect_batch_csv(
     raw: bytes,
     batch: Batch,
     station_name_index: Mapping[str, frozenset[str]],
-) -> dict[str, object]:
-    """Validate acquisition identity, structure and expected daily coverage."""
+) -> BatchInspection:
+    """Inspect acquisition identity, structure and expected daily coverage."""
     rows = list(
         csv.reader(
             StringIO(raw.decode("cp932"), newline=""),
@@ -374,12 +384,28 @@ def validate_batch_csv(
             elif not segment.isascii() or not segment.isdigit():
                 raise ValueError(f"Invalid homogeneity representation: {segment!r}")
 
-    return {
-        "source_download_timestamp": source_timestamp.isoformat(),
-        "observation_dates": len(dates),
-        "station_days": len(dates) * len(batch.stations),
-        "measurement_slots": len(dates) * len(batch.stations) * len(ELEMENT_CODES),
-        "columns": width,
-        "station_headers": station_headers,
-        "missing_homogeneity_fields": missing_homogeneity,
-    }
+        report: dict[str, object] = {
+            "source_download_timestamp": source_timestamp.isoformat(),
+            "observation_dates": len(dates),
+            "station_days": len(dates) * len(batch.stations),
+            "measurement_slots": (len(dates) * len(batch.stations) * len(ELEMENT_CODES)),
+            "columns": width,
+            "station_headers": station_headers,
+            "missing_homogeneity_fields": missing_homogeneity,
+        }
+
+    return BatchInspection(
+        report=report,
+        dates=dates,
+        rows=tuple(tuple(row) for row in rows[7:]),
+        station_headers=tuple(station_headers),
+    )
+
+
+def validate_batch_csv(
+    raw: bytes,
+    batch: Batch,
+    station_name_index: Mapping[str, frozenset[str]],
+) -> dict[str, object]:
+    """Return the structural validation report for an acquisition."""
+    return inspect_batch_csv(raw, batch, station_name_index).report
