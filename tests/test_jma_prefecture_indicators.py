@@ -11,8 +11,15 @@ from types import SimpleNamespace
 import pytest
 from scripts.research import profile_jma_prefecture_indicators as investigation
 from scripts.research.acquire_jma_observations import json_bytes
+from scripts.research.associate_jma_historical_observations import REFERENCE_FILENAME
+from scripts.research.associate_jma_historical_observations import (
+    REPORT_FILENAME as ASSOCIATION_REPORT,
+)
 from scripts.research.jma_observation_rules import FIELD_NAMES
 from scripts.research.jma_prefecture_indicator_rules import summarize_field
+from scripts.research.normalize_jma_historical_observations import (
+    DATA_FILENAME as ASSOCIATED_DATA,
+)
 
 
 def test_summary_accumulators() -> None:
@@ -74,7 +81,7 @@ def test_local_investigation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
         ],
     }
     reference_raw = json_bytes(reference)
-    (association / investigation.REFERENCE_FILENAME).write_bytes(reference_raw)
+    (association / REFERENCE_FILENAME).write_bytes(reference_raw)
     record = {
         "source_station_id": "001",
         "station_id": "s1",
@@ -89,7 +96,7 @@ def test_local_investigation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
     }
     data_raw = (json.dumps(record) + "\n").encode("utf-8")
     compressed = gzip.compress(data_raw, mtime=0)
-    input_path = association / investigation.ASSOCIATED_DATA
+    input_path = association / ASSOCIATED_DATA
     input_path.write_bytes(compressed)
     report = {
         "scope": "HISTORICAL_STATION_DAY_ASSOCIATION",
@@ -97,15 +104,15 @@ def test_local_investigation(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) ->
         "acquisition_plan_sha256": sha256(plan_raw).hexdigest(),
         "jma_reference_sha256": "jma",
         "fdma_reference_sha256": "fdma",
-        "data_file": investigation.ASSOCIATED_DATA,
-        "reference_file": investigation.REFERENCE_FILENAME,
+        "data_file": ASSOCIATED_DATA,
+        "reference_file": REFERENCE_FILENAME,
         "data_sha256": sha256(compressed).hexdigest(),
         "reference_file_sha256": sha256(reference_raw).hexdigest(),
         "uncompressed_sha256": sha256(data_raw).hexdigest(),
         "station_version_counts": {"v1": 1},
         "counts": {"station_days": 1, "primary_station_days": 1, "sensitivity_station_days": 1},
     }
-    (association / investigation.ASSOCIATION_REPORT).write_bytes(json_bytes(report))
+    (association / ASSOCIATION_REPORT).write_bytes(json_bytes(report))
 
     investigation.main()
     profile_path = output / investigation.REPORT_FILENAME

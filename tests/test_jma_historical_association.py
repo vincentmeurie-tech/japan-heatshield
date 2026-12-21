@@ -10,8 +10,13 @@ from pathlib import Path
 
 import pytest
 from scripts.research import associate_jma_historical_observations as association
+from scripts.research.acquire_jma_observations import json_bytes
 from scripts.research.jma_acquisition_rules import Batch, Station
 from scripts.research.jma_observation_rules import FIELD_NAMES
+from scripts.research.normalize_jma_historical_observations import DATA_FILENAME
+from scripts.research.normalize_jma_historical_observations import (
+    REPORT_FILENAME as NORMALIZATION_REPORT_FILENAME,
+)
 from scripts.research.profile_jma_surface_discontinuities import ELEMENTS, SurfaceDiscontinuity
 from scripts.research.profile_jma_surface_history import SurfaceStationVersion
 
@@ -28,7 +33,7 @@ def test_offline_association_and_reproduction(
     batch = Batch(1, (station,))
     dates = (date(2008, 9, 29), date(2008, 9, 30), date(2009, 4, 1))
     plan = {"scope": "SYNTHETIC_ACQUISITION"}
-    plan_raw = association.json_bytes(plan)
+    plan_raw = json_bytes(plan)
     (tmp_path / "acquisition-plan.json").write_bytes(plan_raw)
 
     version = SurfaceStationVersion(
@@ -88,7 +93,7 @@ def test_offline_association_and_reproduction(
         (json.dumps(record, ensure_ascii=False) + "\n").encode("utf-8") for record in records
     )
     compressed = gzip.compress(content, mtime=0)
-    (normalized / association.DATA_FILENAME).write_bytes(compressed)
+    (normalized / DATA_FILENAME).write_bytes(compressed)
 
     expected_counts = {
         "batches": 1,
@@ -101,12 +106,12 @@ def test_offline_association_and_reproduction(
         "station_days": 3,
         "stations": 1,
     }
-    (normalized / association.NORMALIZATION_REPORT_FILENAME).write_bytes(
-        association.json_bytes(
+    (normalized / NORMALIZATION_REPORT_FILENAME).write_bytes(
+        json_bytes(
             {
                 "scope": "HISTORICAL_OBSERVATION_NORMALIZATION",
                 "station_version_resolution": "PENDING",
-                "data_file": association.DATA_FILENAME,
+                "data_file": DATA_FILENAME,
                 "acquisition_plan_sha256": sha256(plan_raw).hexdigest(),
                 "data_sha256": sha256(compressed).hexdigest(),
                 "uncompressed_sha256": sha256(content).hexdigest(),
@@ -157,7 +162,7 @@ def test_offline_association_and_reproduction(
     assert finding["relation"] == "ACQUISITION_GAP"
     assert finding["nonzero_event_lines_by_changed_field"] == {"temperature_max_c": [9]}
 
-    with gzip.open(output / association.DATA_FILENAME, "rt", encoding="utf-8") as stream:
+    with gzip.open(output / DATA_FILENAME, "rt", encoding="utf-8") as stream:
         associated = [json.loads(line) for line in stream]
 
     for original, enriched in zip(records, associated, strict=True):
@@ -167,13 +172,13 @@ def test_offline_association_and_reproduction(
 
     assert associated[0]["station_version_id"] != associated[-1]["station_version_id"]
 
-    original_output = (output / association.DATA_FILENAME).read_bytes()
+    original_output = (output / DATA_FILENAME).read_bytes()
     association.main()
-    assert (output / association.DATA_FILENAME).read_bytes() == original_output
+    assert (output / DATA_FILENAME).read_bytes() == original_output
 
-    (normalized / association.DATA_FILENAME).write_bytes(b"altered input")
+    (normalized / DATA_FILENAME).write_bytes(b"altered input")
 
     with pytest.raises(ValueError, match="Normalisation resource or provenance mismatch"):
         association.main()
 
-    assert (output / association.DATA_FILENAME).read_bytes() == original_output
+    assert (output / DATA_FILENAME).read_bytes() == original_output

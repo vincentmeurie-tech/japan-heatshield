@@ -10,6 +10,7 @@ import pytest
 from scripts.research import (
     normalize_jma_historical_observations as normalization,
 )
+from scripts.research.acquire_jma_observations import json_bytes
 from scripts.research.jma_acquisition_rules import (
     Batch,
     BatchInspection,
@@ -119,7 +120,7 @@ def test_offline_publication_and_reproduction(
         ),
     )
 
-    (tmp_path / "acquisition-plan.json").write_bytes(normalization.json_bytes(plan))
+    (tmp_path / "acquisition-plan.json").write_bytes(json_bytes(plan))
 
     monkeypatch.setattr(normalization, "ROOT", tmp_path)
     monkeypatch.setattr(normalization, "OUTPUT", output)
