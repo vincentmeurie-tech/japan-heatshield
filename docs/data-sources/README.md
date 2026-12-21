@@ -19,7 +19,7 @@ The purpose of this investigation is to establish that foundation before constru
 | Institution | Statistical contribution | Investigation |
 |---|---|---|
 | Fire and Disaster Management Agency (FDMA) | Heat-related emergency transport counts | Historical audit and information availability investigation completed |
-| Japan Meteorological Agency (JMA) | Meteorological observations | Historical reference, pilot observation and national reference coverage investigations completed; measurement completeness and representativeness pending |
+| Japan Meteorological Agency (JMA) | Meteorological observations | Reference and historical observation acquisition completed; analytical normalisation and territorial representativeness under investigation |
 | Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | Pending |
 | Ministry of the Environment (MOE) | Wet Bulb Globe Temperature observations | Pending |
 | Meteorological forecast archives | Historically available forecast information | Pending |
@@ -56,43 +56,35 @@ The investigation of JMA reference resources establishes that the properties of 
 
 The AMeDAS historical reference contains 8,755 metadata versions associated with 1,868 distinct station identifiers. The surface observatory reference contains 3,054 metadata versions associated with 168 identifiers.
 
-A station's current properties cannot consequently be assumed to describe the conditions under which its historical measurements were obtained.
+A station's contemporary properties cannot consequently be assumed to describe the conditions under which its historical measurements were obtained. The thermometer may have moved even if its administrative identifier has remained comfortably in place.
 
 The reference investigation also establishes substantial geographical and temporal differences in documented measurement capabilities, particularly for humidity.
 
-The resulting refinements distinguish station identity, historical metadata versions, measurement capability and statistical continuity.
+These findings led to a distinction between station identity, historical metadata versions, measurement capability, actual observation availability and statistical continuity.
 
-The subsequent investigation examined three original meteorological exports containing 309 station-day observations and 1,236 measurements across four stations.
+The initial observation investigation examined 309 station-days across four surface observatories, representing 1,236 meteorological measurement slots. It established the physical structure of the original daily exports, the interpretation of their quality information and the conditions required for temporal association with historical station metadata.
 
-All observations were associated with a unique historical station configuration. The resulting eight configurations were then reconciled with the prefectural identifier system established during the FDMA investigation.
+The subsequent geographical investigation established complete historical reference coverage across the 47 Japanese prefectures.
 
-Of the 1,236 meteorological measurements, 1,234 carry normal quality codes and two carry quasi-normal quality codes.
+Under the adopted candidate interpretation of historical validity periods, 155 surface observatory identifiers remain consistently represented within the prefectural domain throughout the study period.
 
-A primary quality policy and a separate sensitivity policy have been proposed to investigate the consequences of admitting observations calculated from incomplete source measurements.
+This stable reference network provides at least one candidate observation location for every prefecture and every FDMA collection date.
 
-These investigations establish that the selected meteorological observations can be preserved, normalized and associated with the geographical domain of the emergency transport records.
+The national historical acquisition has now established the availability of the corresponding meteorological resources.
 
-They do not establish that the population of a prefecture experiences the conditions measured at a particular weather station.
+Twenty-six original CSV resources were acquired for the recurring periods from 1 April to 30 September between 2008 and 2026. Together, they describe 538,935 station-days and contain 2,155,740 expected measurement slots for daily minimum temperature, maximum temperature, mean temperature and mean relative humidity.
 
-The remaining meteorological investigation must therefore address national historical coverage and the construction of territorial indicators suitable for describing population exposure.
+Of these measurement slots, 973 contain no numerical value. Numerical availability consequently reaches 99.9549%, while measurements classified as normal by the JMA represent 99.5615% of the requested measurement domain.
 
-The national geographical investigation establishes that the historical
-JMA surface observatory reference covers all 47 prefectures throughout
-the examined period.
+The initial numerical examination identified no violations of the elementary temperature ordering, humidity bounds or value-quality consistency constraints.
 
-A total of 155 station identifiers remain continuously referenced
-within their respective prefectures.
+The geographical distribution of the network nevertheless remains particularly uneven. Eight prefectures are represented by a single stable observatory, whereas Hokkaido is represented by twenty-two.
 
-The distribution of these stations is nevertheless uneven. Eight
-prefectures have only one continuously referenced observatory,
-whereas Hokkaido has twenty-two.
+Nearly all the requested numbers are available. What remains to be established is whether they describe the quantity we actually wish to study.
 
-Complete administrative coverage and adequate observation of
-population exposure are different properties.
+The existence of a meteorological station within a prefecture establishes an administrative relationship, not the representativeness of its measurements for the population living there.
 
-The next investigation concerns the acquisition of historical
-measurements from the candidate network and the assessment of
-their actual coverage and quality.
+The next investigation therefore concerns historical observation normalisation, element-specific statistical continuity and the construction of scientifically defensible territorial meteorological indicators.
 
 ## 4. Investigation documents
 
@@ -135,6 +127,8 @@ The research scripts are maintained separately from the production package.
 | `scripts/research/assess_jma_pilot_quality.py` | Assessment of primary and sensitivity quality eligibility across the pilot resources |
 | `scripts/research/jma_geographical_rules.py` | Deterministic interpretation of historical meteorological regional designations |
 | `scripts/research/profile_jma_prefecture_coverage.py` | Daily prefectural reference coverage and historical network stability |
+| `scripts/research/jma_acquisition_rules.py` | Deterministic acquisition planning, station identifier reconciliation and structural validation of meteorological CSV resources |
+| `scripts/research/acquire_jma_observations.py` | Sequential historical HTTP acquisition, resource integrity verification, provenance preservation and offline recovery |
 
 
 These tools serve to establish the properties that the future production components will need to accommodate.

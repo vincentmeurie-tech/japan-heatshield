@@ -602,3 +602,192 @@ and humidity measurements associated with the candidate network.
 
 The geographical investigation supports their acquisition.
 It does not establish their scientific suitability in advance.
+
+## 14. Empirical follow-up: National JMA historical acquisition
+
+Checkpoint: 21 December 2026
+
+### 14.1. From reference coverage to actual observations
+
+The geographical investigation established that the historical
+surface observatory reference provides complete coverage of the
+47 Japanese prefectures throughout the study period.
+
+It remained to establish whether the corresponding meteorological
+observations could actually be acquired.
+
+The distinction is not entirely academic. A station appearing
+in an institutional reference is of limited assistance to a
+statistical model if its measurements cannot be obtained.
+
+The national acquisition examined the recurring period from
+1 April to 30 September for each year between 2008 and 2026.
+
+The acquisition domain comprises:
+
+| Indicator | Result |
+|---|---:|
+| Prefectures | 47 |
+| Stable station identifiers | 155 |
+| Distinct observation dates | 3,477 |
+| Station-days | 538,935 |
+| Meteorological measurement slots | 2,155,740 |
+| Original CSV resources | 26 |
+| Original resource bytes | 19,233,043 |
+
+All twenty-six resources were acquired and subsequently verified.
+
+The completeness of the acquisition domain establishes that the
+requested observation keys and measurement slots are represented
+in the acquired resources. It does not imply that every slot
+contains an available and scientifically admissible measurement.
+
+### 14.2. Numerical availability and measurement quality
+
+The initial national numerical examination establishes the
+following measurement quality distribution.
+
+| Source quality code | Measurement slots |
+|---|---:|
+| 0 | 32 |
+| 1 | 941 |
+| 4 | 1,981 |
+| 5 | 6,498 |
+| 8 | 2,146,288 |
+| Total | 2,155,740 |
+
+A total of 973 measurement slots contain no numerical value.
+
+Numerical availability reaches 99.9549%, while measurements
+classified as normal represent 99.5615% of the requested domain.
+
+When eligibility is assessed jointly for all four meteorological
+elements, the resulting station-day coverage is slightly lower.
+
+| Quality policy | Complete station-days | Proportion |
+|---|---:|---:|
+| Normal measurements only | 534,181 | 99.1179% |
+| Normal and quasi-normal measurements | 537,204 | 99.6788% |
+
+The inclusion of quasi-normal measurements consequently makes
+3,023 additional complete station-day vectors eligible under
+the sensitivity policy.
+
+No violations were identified in the examined elementary
+numerical constraints. Temperature bounds, relative humidity
+bounds and the correspondence between numerical availability
+and source quality information were consistent throughout
+the inspected resources.
+
+Missingness is nevertheless unevenly distributed.
+
+The Mount Fuji observatory alone accounts for 394 of the
+973 missing measurement slots. Mean relative humidity accounts
+for 495 missing values across the complete network.
+
+A national availability rate approaching 100% is therefore
+rather reassuring until one attempts to use a particular
+meteorological element at a particular location.
+
+The analytical consequences of this concentration must be
+examined before adopting a territorial aggregation procedure.
+
+The numerical examination was conducted as an exploratory
+research operation. Its reproducibility must subsequently
+be established through the version-controlled historical
+normalisation and validation tools.
+
+### 14.3. Engineering findings
+
+The acquisition investigation demonstrates the importance
+of distinguishing resource acquisition from resource validation.
+
+Three acquired resources initially failed station-name
+resolution because the meteorological export interface and
+historical reference resources used different documented
+representations of the same station names.
+
+The original response bytes were preserved.
+
+All three resources were subsequently validated through offline
+recovery without repeating their HTTP requests.
+
+The investigation also exposed a weakness in the initial
+persistence strategy. HTTP response metadata was not fully
+persisted independently of the structural validation outcome.
+
+For one recovered resource, the exact retrieval timestamp
+and complete content disposition header could not subsequently
+be recovered.
+
+These properties remain explicitly identified as unavailable
+or incomplete rather than being reconstructed without evidence.
+
+The acquisition implementation now preserves response metadata
+before structural CSV validation and distinguishes these
+records from completed validation manifests.
+
+A failed interpretation of an institutional resource should
+not require the institutional server to provide the same
+resource a second time.
+
+The resulting refinements remain consistent with the existing
+architectural decisions concerning immutable source resources,
+explicit provenance and reproducible transformations.
+
+No replacement of the initial software architecture is required.
+
+### 14.4. Feasibility assessment
+
+| Design question | Empirical status |
+|---|---|
+| National historical reference coverage | Established |
+| Historical observation acquisition | Established for the selected network |
+| Acquisition domain completeness | Established |
+| Numerical measurement availability | 99.9549% |
+| Normal-quality measurement proportion | 99.5615% |
+| Complete normal-quality station-day proportion | 99.1179% |
+| Presence of element-specific homogeneity information | Established for all acquired measurement slots |
+| Historical metadata association | Established for the pilot; national application pending |
+| Statistical continuity of measurement series | Requires further investigation |
+| Prefectural meteorological representativeness | Not established |
+| Historical availability of operational predictive information | Not established |
+
+The national acquisition provides a substantial empirical
+basis for retrospective meteorological analysis.
+
+It does not establish that the acquired historical observations
+were available in their present statistical form at the time
+when a historical operational forecast would have been issued.
+
+Nor does it establish that averaging the measurements associated
+with a prefecture would produce a meaningful estimate of the
+heat exposure experienced by its population.
+
+Consequently, FQ-004 remains open.
+
+### 14.5. Next scientific investigation
+
+The next stage concerns the normalisation of the acquired
+historical observations and their temporal association with
+the applicable station metadata versions.
+
+Element-specific measurement quality and statistical
+homogeneity must remain recoverable throughout this process.
+
+The subsequent construction of prefectural weather indicators
+must address the geographical distribution, statistical
+continuity and representativeness of the contributing
+meteorological observations.
+
+The administrative location of an observatory is a property
+of the observatory. The representativeness of its measurements
+is a property of the relationship between those measurements
+and the phenomenon under investigation.
+
+The two properties should not be confused merely because
+their respective identifiers can be joined in a database.
+
+See the [JMA source investigation](data-sources/jma.md),
+the [JMA source anomaly register](data-sources/jma-source-anomalies.md)
+and the [JMA data quality policy](data-sources/jma-data-quality-policy.md).

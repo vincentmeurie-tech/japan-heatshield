@@ -24,6 +24,9 @@ The purpose of this register is to make such conditions explicit before they aff
 | JMA-007 | Element-specific meteorological discontinuities | Pilot transition verified; adjustment policy unresolved |
 | JMA-008 | Unresolved altitude encoding scale | Characterized; numerical conversion deferred |
 | JMA-009 | Quasi-normal meteorological measurements | Quantified; analytical eligibility policy proposed |
+| JMA-010 | Alternative institutional station-name representations | Resolved |
+| JMA-011 | Concentration of historical meteorological missingness | Quantified; mechanism unresolved |
+| JMA-012 | Incomplete transport metadata for one recovered acquisition | Documented |
 
 ## 3. Individual findings
 
@@ -334,6 +337,117 @@ It also provides no evidence that their inclusion or exclusion has a negligible 
 **Status:** quantified; primary and sensitivity eligibility policies proposed, with national coverage and scientific consequences remaining to be assessed.
 
 See the [JMA data quality policy](jma-data-quality-policy.md) for the applicable analytical conditions.
+
+### JMA-010: Alternative institutional station-name representations
+
+During historical observation acquisition, three station names
+returned by the JMA download service differed from those contained
+in the historical surface observatory reference.
+
+| Surface identifier | International identifier | Historical name | CSV name |
+|---|---|---|---|
+| 646 | 47646 | 館野 | つくば（館野） |
+| 690 | 47690 | 日光 | 奥日光（日光） |
+| 945 | 47945 | 南大東島 | 南大東（南大東島） |
+
+The correspondences were independently confirmed using
+institutional station identifiers and observation services.
+
+Supporting references:
+
+- [JMA institutional station identifier table](https://www.data.jma.go.jp/suishin/jyouhou/pdf/499.pdf)
+- [Tateno observation service](https://www.data.jma.go.jp/stats/etrn/index.php?block_no=47646&prec_no=40)
+- [Nikko observation service](https://www.data.jma.go.jp/stats/etrn/view/annually_s.php?block_no=47690&prec_no=41)
+- [Minamidaito observation service](https://www.data.jma.go.jp/stats/etrn/index.php?block_no=47945&prec_no=91)
+
+The discrepancy concerns the representation of station identity.
+It does not establish a geographical relocation or a change
+in measurement conditions.
+
+**Treatment:** authorize the three documented correspondences
+explicitly. Require the historical reference to confirm the
+expected station identity and reject conflicting candidates.
+
+The original station names remain recoverable.
+
+Generalized removal of parenthetical expressions, approximate
+string matching and unsupported name substitution are not authorized.
+
+**Status:** resolved for the acquired resources.
+
+### JMA-011: Concentration of historical meteorological missingness
+
+The acquired resources contain 973 absent numerical measurements
+across 2,155,740 expected measurement slots.
+
+| Characteristic | Missing measurements |
+|---|---:|
+| Mean temperature | 157 |
+| Maximum temperature | 160 |
+| Minimum temperature | 161 |
+| Mean relative humidity | 495 |
+| Station 639 (Mount Fuji) | 394 |
+| Year 2019 | 314 |
+
+The station-specific and year-specific counts describe different
+dimensions of missingness and must not be added together.
+
+The absence of these measurements is compatible with the supplied
+source quality information.
+
+Their underlying causes have not yet been established.
+
+**Treatment:** preserve missing values, associated source quality
+codes and geographical and temporal identities. Assess the
+consequences separately for each proposed analytical transformation.
+
+Automatic interpolation is not authorized by the observed
+national availability proportion.
+
+**Status:** quantified; missingness mechanisms and consequences
+for territorial indicators remain under investigation.
+
+### JMA-012: Incomplete transport metadata for one recovered acquisition
+
+The original acquisition of `batch-0008` completed its HTTP and
+response-type checks but failed during station-name validation.
+
+The response bytes and request body were preserved. However, the
+initial acquisition implementation had not yet persisted all
+HTTP response metadata independently of the validation outcome.
+
+The exact UTC retrieval timestamp and complete Content-Disposition
+header could not subsequently be recovered.
+
+The resource was validated locally after the station-name
+correspondence documented under JMA-010 had been established.
+
+Resource SHA-256:
+
+`faf6b51ae89b06d8d3cb31d27bde94488be0c6297821c9b234784294a3e3738a`
+
+| Property | Result |
+|---|---|
+| Batch identifier | batch-0008 |
+| Resource size | 744,717 bytes |
+| HTTP status established by the original execution | 200 |
+| Exact UTC retrieval timestamp | Unavailable |
+| Complete Content-Disposition header | Unavailable |
+| Resource validation after recovery | Successful |
+| Additional HTTP requests during recovery | 0 |
+
+The original JMA download timestamp remains present in the
+CSV resource.
+
+It must not be substituted for an unavailable local HTTP
+retrieval timestamp.
+
+**Treatment:** preserve the incomplete transport provenance
+explicitly. Subsequent acquisitions persist HTTP response
+metadata before structural validation.
+
+**Status:** documented; exact missing transport metadata
+cannot be reconstructed from the preserved resource alone.
 
 ## 4. General treatment principles
 
