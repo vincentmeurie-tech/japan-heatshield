@@ -1363,3 +1363,202 @@ The compressed dataset, its uncompressed representation and the
 configuration reference have been independently verified against
 their recorded SHA-256 fingerprints. No further HTTP acquisition
 is required for this investigation.
+
+## 16. What can prefectural station averages actually describe?
+
+The preceding investigation establishes that historical observations can
+be associated with a station configuration and a prefecture. It does
+not establish which quantity should be calculated from the stations
+belonging to that prefecture.
+
+An equal-weight mean provides a useful starting point precisely because
+its assumptions can be stated explicitly. Each eligible station receives
+the same weight, irrespective of the area surrounding it, the number
+of people living nearby or the geographical conditions under which it
+measures the weather.
+
+The resulting quantity describes a selected network of observatories.
+Calling it population exposure would not make it so.
+
+### 16.1. Observation domain and quality support
+
+The investigation retains the 538,935 station-day observations acquired
+for the 155 selected surface stations. Their geographical aggregation
+defines 163,419 prefecture-days, of which 122,153 belong to the FDMA
+collection calendar.
+
+For a prefecture $g$, let $S_g$ denote the selected station network.
+The subset eligible for element $k$ under quality policy $p$ on date
+$t$ is denoted by $S_{g,t,k}^{(p)}$. The joint support is defined by
+
+$$
+J_{g,t}^{(p)} = \bigcap_{k=1}^{4} S_{g,t,k}^{(p)}.
+$$
+
+Individual and joint coverage are their respective cardinalities
+divided by $|S_g|$. In particular, joint coverage cannot exceed the
+coverage of any individual element.
+
+Two established quality policies are considered: normal observations
+only, and normal or quasi-normal observations. Each is evaluated on
+individual element support and on common four-element support.
+
+| Joint station support on the FDMA collection calendar | Primary | Sensitivity |
+|---|---:|---:|
+| Expected prefecture-days | 122,153 | 122,153 |
+| No eligible station | 94 | 22 |
+| At least one eligible station | 122,059 | 122,131 |
+| All selected stations eligible | 118,628 | 120,786 |
+| Nonzero but incomplete support | 3,431 | 1,345 |
+| Exactly one eligible station | 21,367 | 21,022 |
+
+The singleton counts overlap the full and partial support categories.
+Eight prefectures contain only one station in the selected network;
+a full observation vector is consequently not evidence of spatial
+redundancy in those prefectures.
+
+The primary policy supplies at least one complete station vector for
+99.923% of the prefecture-days on the FDMA collection calendar. The
+sensitivity policy increases this proportion to 99.982%. The 72
+additional supported prefecture-days represent 76.6% of the 94
+prefecture-days without primary joint support.
+
+These are calendar-based counts, not counts of successfully joined
+meteorological and emergency transport observations.
+
+### 16.2. Geographical dispersion
+
+The geographical diameter of a prefectural network on date $t$ is
+the largest pairwise spherical distance among its applicable station
+configurations. Distances use a spherical Earth radius of 6,371 km.
+Elevation is not used.
+
+The investigation encountered 369 distinct tuples of historical
+station configuration identities. A change of configuration identity
+does not necessarily imply a change of geographical coordinates.
+
+| Prefecture | Selected stations | Maximum observed diameter (km) |
+|---|---:|---:|
+| Tokyo | 6 | 1,863.32 |
+| Okinawa | 8 | 840.81 |
+| Kagoshima | 7 | 530.92 |
+| Hokkaido | 22 | 475.63 |
+| Shizuoka | 7 | 130.75 |
+| Osaka | 1 | 0.00 |
+
+The eight singleton networks are Akita, Gunma, Kanagawa, Shiga,
+Osaka, Nara, Tokushima and Saga.
+
+A network diameter describes the dispersion of its stations, not
+the fraction of prefectural territory observed, their proximity to
+population centres or their capacity to represent local weather.
+A singleton has zero diameter by definition; this is not evidence
+of geographical representativeness.
+
+### 16.3. Sensitivity to the removal of one station
+
+For $n$ eligible station values, let $\bar{x}$ be their equal-weight
+mean. If $n \geq 2$, the mean after removing station $j$ satisfies
+
+$$
+\bar{x}_{-j}-\bar{x} = \frac{\bar{x}-x_j}{n-1}.
+$$
+
+Consequently,
+
+$$
+\max_j |\bar{x}_{-j}-\bar{x}|
+= \frac{\max(\bar{x}-x_{\min},x_{\max}-\bar{x})}{n-1}.
+$$
+
+The estimator therefore requires only the sample mean and its extrema.
+It is undefined for a singleton because removing the sole observation
+leaves an empty support.
+
+The largest observed deletion effects under the primary joint policy
+on the FDMA collection calendar are:
+
+| Element | Prefecture | Maximum absolute effect |
+|---|---|---:|
+| Mean daily temperature | Shizuoka | 6.9167 C |
+| Maximum daily temperature | Shizuoka | 6.7333 C |
+| Minimum daily temperature | Shizuoka | 7.1667 C |
+| Mean daily relative humidity | Yamanashi | 22.50 percentage points |
+
+These are counterfactual changes in an arithmetic mean, not measured
+forecast errors or estimates of the contribution of any particular
+observatory. No cause or responsible station is inferred from these
+maxima.
+
+### 16.4. Comparison of the four descriptive estimators
+
+The following comparisons concern the joint-support estimators under
+the primary and sensitivity policies, restricted to the common defined
+support of 122,059 prefecture-days on the FDMA collection calendar.
+
+| Element | Mean absolute difference | Maximum absolute difference |
+|---|---:|---:|
+| Mean daily temperature (C) | 0.009289 | 4.60 |
+| Maximum daily temperature (C) | 0.011549 | 5.45 |
+| Minimum daily temperature (C) | 0.009717 | 5.75 |
+| Mean daily relative humidity (percentage points) | 0.029835 | 14.00 |
+
+A small mean absolute difference does not establish that the choice
+of eligibility policy is immaterial for every date. The intended
+application concerns heat-related emergency demand, which makes the
+behaviour of the estimators under extreme conditions particularly
+relevant. The relationship between their largest discrepancies and
+observed thermal conditions or emergency demand remains to be examined.
+
+Changing from individual to common four-element support also produces
+differences: under the primary quality policy, the largest absolute
+differences on the same calendar reach 4.50 C for mean temperature,
+5.90 C for maximum temperature, 4.45 C for minimum temperature and
+14.00 percentage points for relative humidity.
+
+These comparisons justify retaining the eligibility counts and
+estimator definitions alongside the numerical results.
+
+### 16.5. Engineering and reproduction
+
+The investigation uses temporary local SQLite storage to order the
+associated observations by prefecture, date and station identity.
+The mathematical estimators are independent of this persistence
+mechanism. The temporary resource is removed rather than adopted as
+a production data store.
+
+The 352-test suite, including 15 new test cases, passed. Static type
+checking of the two new source modules, dependency verification,
+linting and formatting checks also passed.
+
+The investigation can be reproduced locally using:
+
+```shell
+python -m scripts.research.profile_jma_prefecture_indicators
+```
+
+The generated resources are located under:
+
+`data/raw/jma/observations/daily/historical/prefecture-indicators/`
+
+They comprise the compressed prefecture-day dataset and the
+investigation report. The outputs retain the association resource
+fingerprints and the explicit definition of the equal-weight
+descriptive estimators. Undefined numerical indicators are not
+imputed. No HTTP acquisition is required.
+
+### 16.6. Remaining scientific question
+
+This investigation establishes the feasibility of constructing
+descriptive prefectural weather indicators, but it does not select
+an exposure estimator.
+
+A population-weighted approach would require a verified geographical
+population distribution, historically applicable station positions
+and a justified method of assigning population locations to
+meteorological observations. These additional requirements are
+scientific, not simply computational.
+
+In particular, the availability of a contemporary population map
+would not alone establish the validity of its use throughout the
+historical study period or at a historical forecast decision time.

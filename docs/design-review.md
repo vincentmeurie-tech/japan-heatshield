@@ -874,3 +874,72 @@ prefectural indicators to station selection and aggregation.
 
 No production aggregation policy is accepted on the sole basis
 of geographical association.
+
+## 16. Empirical follow-up: Descriptive prefectural meteorological indicators
+
+### 16.1. Feasibility and observed support
+
+The 538,935 associated station-days yield the expected 163,419
+prefecture-day groups, including 122,153 on the FDMA collection
+calendar. Primary joint eligibility is established for 122,059
+of these calendar groups, while sensitivity joint eligibility is
+established for 122,131.
+
+The distinction between the individual support of an element and
+the common support of the meteorological vector is operational.
+Both kinds of aggregation are retained for comparison without
+accepting either as the definitive model input.
+
+### 16.2. Representativeness and estimator sensitivity
+
+Eight of the 47 prefectural networks contain only one selected
+station. The maximum historical geographical diameter of the
+Tokyo network reaches approximately 1,863 km.
+
+Under the primary joint policy, removal of a single eligible station
+can alter the daily minimum temperature mean by 7.17 C in Shizuoka
+and the daily relative humidity mean by 22.50 percentage points
+in Yamanashi.
+
+These observations are sufficient to reject the assumption that
+administrative coverage alone establishes spatial representativeness.
+They are not sufficient to determine an optimal weighting procedure.
+
+The largest primary versus sensitivity joint-estimator differences
+on the FDMA collection calendar reach 5.75 C for minimum temperature
+and 14.00 percentage points for relative humidity, despite small
+mean absolute differences over their common defined support.
+
+The behaviour of these estimators during high-exposure and
+high-demand periods remains unverified.
+
+### 16.3. Engineering assessment
+
+The investigation preserves the expected station-day domain and
+both national joint quality counts. The descriptive rules are
+separated from ordering and persistence, with no additional
+external dependency.
+
+All 352 tests passed, including 15 new cases. Static typing of
+the two new modules, dependency checks, linting and formatting
+also passed. Generated local research resources remain excluded
+from version control.
+
+### 16.4. Design consequences
+
+No population exposure policy has yet been accepted. Equal-weight
+network means remain experimental baselines; station removal
+diagnostics and explicit eligible-station counts will support
+subsequent comparative evaluation.
+
+The next investigation must establish the availability, historical
+validity and spatial resolution of demographic resources before
+a population-informed estimator can be designed. Any future
+weighting method must state its spatial assignment rule, treatment
+of unavailable station measurements and historical information
+availability assumptions.
+
+The final feature policy will also need to define how continuity
+boundaries and unavailable prefecture-day vectors are treated.
+No production feature generation or model validation is implied
+by the completion of descriptive aggregation.

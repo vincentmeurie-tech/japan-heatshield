@@ -19,7 +19,7 @@ The purpose of this investigation is to establish that foundation before constru
 | Institution | Statistical contribution | Investigation |
 |---|---|---|
 | Fire and Disaster Management Agency (FDMA) | Heat-related emergency transport counts | Historical audit and information availability investigation completed |
-| Japan Meteorological Agency (JMA) | Meteorological observations | National historical acquisition, normalization and station association completed; territorial representativeness under investigation |
+| Japan Meteorological Agency (JMA) | Meteorological observations | National acquisition, normalization, historical association and descriptive prefectural indicator investigation completed; population exposure weighting under investigation |
 | Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | Pending |
 | Ministry of the Environment (MOE) | Wet Bulb Globe Temperature observations | Pending |
 | Meteorological forecast archives | Historically available forecast information | Pending |
@@ -90,7 +90,9 @@ The resulting intermediate resource contains 538,935 unique station-day records,
 
 The historical meteorological dataset now contains 538,935 station-day observations associated with 699 historical station configurations across the 47 prefectures. Nine observed homogeneity transition windows have been reconciled with documented institutional events. This establishes the documentary coherence of the selected network, not its representativeness of population exposure.
 
-The next investigation concerns the construction and comparative evaluation of prefectural meteorological indicators.
+Descriptive prefectural aggregation now covers 163,419 expected prefecture-days. Within the FDMA collection calendar, 122,059 of 122,153 prefecture-days have at least one station satisfying the primary joint quality policy. The corresponding figure under the sensitivity policy is 122,131. These results establish numerical availability, not the representativeness of the selected stations. The maximum observed effect of removing one eligible station reaches 7.17 degrees Celsius for daily minimum temperature.
+
+The next investigation concerns the feasibility of geographically and demographically informed exposure indicators.
 
 ## 4. Investigation documents
 
@@ -139,6 +141,8 @@ The research scripts are maintained separately from the production package.
 | `scripts/research/normalize_jma_historical_observations.py` | National offline observation normalisation, reproducible numerical validation and integrity-controlled publication |
 | `scripts/research/jma_station_association_rules.py` | Deterministic historical configuration resolution, geographical association and element-specific continuity comparison |
 | `scripts/research/associate_jma_historical_observations.py` | National station-day association, reference integrity verification and institutional discontinuity reconciliation |
+| `scripts/research/jma_prefecture_indicator_rules.py` | Pure descriptive aggregation, quality support and station deletion sensitivity rules |
+| `scripts/research/profile_jma_prefecture_indicators.py` | National prefectural indicator investigation, geographical dispersion and estimator comparison |
 
 These tools serve to establish the properties that the future production components will need to accommodate.
 
