@@ -20,7 +20,7 @@ The purpose of this register is to make such conditions explicit before they aff
 | JMA-003 | Historical evolution of documented measurement capabilities | Quantified |
 | JMA-004 | Repeated identifiers in the contemporary AMeDAS reference | Interpretation pending |
 | JMA-005 | Distinct surface observatory identifier representations | Candidate correspondence established |
-| JMA-006 | Meteorological regional designations and the prefectural domain | Pilot mapping validated; national mapping pending |
+| JMA-006 | Meteorological regional designations and the prefectural domain | Historical surface network mapping established within the study period; representativeness unresolved |
 | JMA-007 | Element-specific meteorological discontinuities | Pilot transition verified; adjustment policy unresolved |
 | JMA-008 | Unresolved altitude encoding scale | Characterized; numerical conversion deferred |
 | JMA-009 | Quasi-normal meteorological measurements | Quantified; analytical eligibility policy proposed |
@@ -152,6 +152,49 @@ It does not establish that the measurements describe the meteorological exposure
 **Treatment:** preserve the original regional designations and associate historical station configurations with independently documented prefectural identifiers. Restrict the established correspondence to the investigated pilot stations. Stations outside the analytical domain must remain distinguishable from unresolved geographical assignments.
 
 **Status:** pilot geographical mapping validated; national mapping, historical boundary compatibility and meteorological representativeness remain to be established.
+
+#### Extension to the complete historical surface network
+
+The geographical investigation was subsequently extended to
+the complete surface observatory reference.
+
+Of the 3,054 historical station configurations, 1,128 lack a
+regional designation.
+
+All affected configurations terminate no later than
+31 December 1989.
+
+None intersects the study period beginning on 1 January 2008.
+
+The missing historical designations therefore do not prevent
+geographical assignment within the examined observation domain.
+
+Twenty-eight historical representations of Hokkaido administrative
+subdivision names were identified and reconciled with the
+corresponding prefectural identifier.
+
+Of the 768 configurations intersecting the study period,
+765 are associated with Japanese prefectures and three concern
+the Antarctic observatory.
+
+No unresolved geographical assignment remains within the
+examined domain.
+
+All 47 prefectures are represented on every one of the
+6,926 examined calendar dates.
+
+The corresponding coverage is also complete for the
+2,599 days of the historical FDMA collection calendar.
+
+**Treatment:** preserve the original regional designations and
+their documented correspondences. Keep missing geographical
+information distinguishable from established membership outside
+the supported domain.
+
+**Updated status:** historical surface network geographical
+mapping established for the examined reference versions and
+study period. Meteorological representativeness remains
+unresolved.
 
 ### JMA-007: Element-specific meteorological discontinuities
 
@@ -329,6 +372,7 @@ The institutional reference investigation produces the following reports:
 - `surface-history-profile.json`
 - `surface-discontinuity-profile.json`
 - `network-reconciliation-report.json`
+- `prefecture-coverage-profile.json`
 
 The pilot observation investigation can be reproduced by executing the following modules from the repository root:
 
@@ -339,6 +383,7 @@ python -m scripts.research.normalize_jma_pilot_reference
 python -m scripts.research.normalize_jma_pilot_observations
 python -m scripts.research.map_jma_pilot_prefectures
 python -m scripts.research.assess_jma_pilot_quality
+python -m scripts.research.profile_jma_prefecture_coverage
 ```
 
 The corresponding report paths within `data/raw/jma/observations/daily/pilot/` are:

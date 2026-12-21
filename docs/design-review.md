@@ -542,3 +542,63 @@ by this assessment.
 See the [JMA source investigation](data-sources/jma.md),
 the [JMA source anomaly register](data-sources/jma-source-anomalies.md)
 and the [JMA data quality policy](data-sources/jma-data-quality-policy.md).
+
+## 13. Empirical follow-up: Historical meteorological network coverage
+
+Checkpoint: 21 December 2026
+
+### 13.1. Feasibility assessment
+
+The geographical investigation establishes the existence of
+a continuously referenced surface observatory network covering
+the complete Japanese prefectural domain.
+
+All 325,522 prefecture-day combinations in the examined
+calendar have at least one applicable station reference.
+
+This result also holds for all 122,153 combinations belonging
+to the historical FDMA collection calendar.
+
+The investigation identifies 155 station identifiers that remain
+continuously referenced within their respective prefectures.
+
+Of the 768 historical station configurations intersecting the
+study period, 765 are associated with Japanese prefectures
+and three are located outside the supported geographical domain.
+
+No unresolved geographical assignment was identified.
+
+The independently calculated network totals agree at all
+470 examined historical transition dates.
+
+| Design question | Empirical status |
+|---|---|
+| Historical surface network geographical mapping | Established |
+| Daily prefectural reference coverage | Complete over the examined domain |
+| Stable historical station identity support | Established for 155 identifiers |
+| Historical measurement completeness | Not established |
+| Population exposure representativeness | Not established |
+| Final geographical aggregation procedure | Not established |
+| Historical availability of predictive meteorological information | Not established |
+
+FQ-004 is therefore partially resolved.
+
+### 13.2. Implementation consequences
+
+The existing canonical contracts accommodate the established
+geographical correspondences and historical station versions.
+
+No additional contract or architectural change is required
+at this checkpoint.
+
+The implemented research tools separate deterministic
+geographical interpretation, temporal coverage calculation
+and external resource access.
+
+At this checkpoint, 243 repository tests pass.
+
+The next development stage will examine the actual temperature
+and humidity measurements associated with the candidate network.
+
+The geographical investigation supports their acquisition.
+It does not establish their scientific suitability in advance.

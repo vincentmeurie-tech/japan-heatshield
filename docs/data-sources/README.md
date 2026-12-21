@@ -19,7 +19,7 @@ The purpose of this investigation is to establish that foundation before constru
 | Institution | Statistical contribution | Investigation |
 |---|---|---|
 | Fire and Disaster Management Agency (FDMA) | Heat-related emergency transport counts | Historical audit and information availability investigation completed |
-| Japan Meteorological Agency (JMA) | Meteorological observations | Reference and pilot observation investigations completed; national coverage and representativeness under investigation |
+| Japan Meteorological Agency (JMA) | Meteorological observations | Historical reference, pilot observation and national reference coverage investigations completed; measurement completeness and representativeness pending |
 | Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | Pending |
 | Ministry of the Environment (MOE) | Wet Bulb Globe Temperature observations | Pending |
 | Meteorological forecast archives | Historically available forecast information | Pending |
@@ -76,6 +76,23 @@ They do not establish that the population of a prefecture experiences the condit
 
 The remaining meteorological investigation must therefore address national historical coverage and the construction of territorial indicators suitable for describing population exposure.
 
+The national geographical investigation establishes that the historical
+JMA surface observatory reference covers all 47 prefectures throughout
+the examined period.
+
+A total of 155 station identifiers remain continuously referenced
+within their respective prefectures.
+
+The distribution of these stations is nevertheless uneven. Eight
+prefectures have only one continuously referenced observatory,
+whereas Hokkaido has twenty-two.
+
+Complete administrative coverage and adequate observation of
+population exposure are different properties.
+
+The next investigation concerns the acquisition of historical
+measurements from the candidate network and the assessment of
+their actual coverage and quality.
 
 ## 4. Investigation documents
 
@@ -116,6 +133,8 @@ The research scripts are maintained separately from the production package.
 | `scripts/research/map_jma_pilot_prefectures.py` | Association of verified station configurations with FDMA prefectural identifiers |
 | `scripts/research/jma_quality_rules.py` | Reusable interpretation of measurement quality and analytical eligibility rules |
 | `scripts/research/assess_jma_pilot_quality.py` | Assessment of primary and sensitivity quality eligibility across the pilot resources |
+| `scripts/research/jma_geographical_rules.py` | Deterministic interpretation of historical meteorological regional designations |
+| `scripts/research/profile_jma_prefecture_coverage.py` | Daily prefectural reference coverage and historical network stability |
 
 
 These tools serve to establish the properties that the future production components will need to accommodate.

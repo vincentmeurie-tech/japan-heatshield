@@ -616,3 +616,266 @@ python -m scripts.research.normalize_jma_pilot_reference
 python -m scripts.research.normalize_jma_pilot_observations
 python -m scripts.research.map_jma_pilot_prefectures
 python -m scripts.research.assess_jma_pilot_quality
+```
+
+## 12. How much of Japan does the historical surface network cover?
+
+The geographical investigation of the pilot resources established
+that meteorological station observations could be associated with
+the prefectural domain used by the FDMA.
+
+Four stations are sufficient to test a geographical correspondence
+mechanism. They are rather less useful for establishing whether
+the remaining territory is covered.
+
+The investigation was therefore extended to the complete historical
+surface observatory reference and the 47 prefectures identified in
+the verified FDMA geographical reference.
+
+### 12.1. When missing information becomes irrelevant to the study
+
+The complete historical surface reference contains 3,054 station
+configurations and 76 distinct representations of geographical
+designations, including an empty representation.
+
+Of these configurations, 1,128 contain no regional designation.
+
+Taken in isolation, this result suggests that geographical information
+is unavailable for approximately 37% of the historical reference.
+
+However, all affected configurations terminate no later than
+31 December 1989.
+
+None intersects the study period beginning on 1 January 2008.
+
+The apparent geographical completeness problem therefore disappears
+when the reference is examined over the temporal domain actually
+required by the project.
+
+This does not make the missing historical information reappear.
+It establishes that the missing information does not prevent
+geographical assignment within the investigated period.
+
+### 12.2. From meteorological regions to prefectures
+
+The geographical designations used by the JMA do not all correspond
+directly to prefecture names.
+
+Hokkaido is the principal example. Its historical station metadata
+contain regional designations associated with its fourteen administrative
+subdivisions rather than the prefecture name alone.
+
+The administrative reform of April 2010 introduced changes in these
+regional designations, including the transition from Abashiri to
+Okhotsk.
+
+These changes do not require a change in the corresponding FDMA
+prefecture identifier.
+
+Twenty-eight distinct historical representations of Hokkaido
+subdivision names were identified in the inspected JMA resource.
+
+Their prefectural correspondence is established using institutional
+administrative references.
+
+Other Japanese prefecture designations are reconciled directly
+against the verified FDMA geographical reference.
+
+Three historical configurations of the Antarctic observatory intersect
+the study period.
+
+Their exclusion from the prefectural domain follows from their
+established geographical location, not from an inability to interpret
+their regional designation.
+
+The investigation distinguishes the following geographical assignment
+statuses:
+
+| Status | Meaning |
+|---|---|
+| MAPPED | An applicable prefectural correspondence is established |
+| OUTSIDE_DOMAIN | The station lies outside the supported prefectural domain |
+| UNRESOLVED | The corresponding geographical assignment cannot be established |
+
+The complete correspondence result is:
+
+| Indicator | Result |
+|---|---:|
+| Historical configurations intersecting the study period | 768 |
+| Mapped configurations | 765 |
+| Configurations outside the Japanese prefectural domain | 3 |
+| Unresolved configurations | 0 |
+
+Institutional geographical references:
+
+- [Hokkaido Government: Administrative subdivisions](https://www.pref.hokkaido.lg.jp/gyosei/shicho/)
+- [Hokkaido Government: Historical subprefectural administration](https://www.pref.hokkaido.lg.jp/ss/scs/shichou/sichoutowa.html)
+- [Hokkaido Government: Population census and administrative changes](https://www.pref.hokkaido.lg.jp/fs/4/9/9/8/2/6/8/_/27kekkanogaiyou.pdf)
+
+### 12.3. Does every prefecture have a historically referenced observatory?
+
+The investigation examines two distinct temporal domains.
+
+The first extends from 1 January 2008 to 17 December 2026,
+encompassing 6,926 calendar days.
+
+The second comprises the 2,599 days belonging to the historically
+established FDMA collection calendar.
+
+For both domains, the number of applicable surface observatory
+identifiers is calculated independently for every prefecture and
+calendar day.
+
+| Indicator | Complete calendar | FDMA collection calendar |
+|---|---:|---:|
+| Days | 6,926 | 2,599 |
+| Prefectures | 47 | 47 |
+| Prefecture-day combinations | 325,522 | 122,153 |
+| Combinations with at least one referenced station | 325,522 | 122,153 |
+| Uncovered combinations | 0 | 0 |
+| Geographical reference coverage | 100% | 100% |
+
+An independent calculation of applicable station identifiers
+at 470 historical transition dates establishes agreement with
+the calculated network totals.
+
+The existence of a geographically continuous reference network
+is therefore established over the complete examined domain.
+
+This result concerns station references.
+
+Neither the presence of a station identifier nor the applicability
+of its historical metadata establishes that every required
+meteorological element was measured on the corresponding day.
+
+### 12.4. How stable is the composition of the network?
+
+The geographical investigation identifies 156 Japanese surface
+observatory identifiers within the study period.
+
+Of these, 155 remain continuously referenced within their respective
+prefectures.
+
+The remaining station is Asosan, identified by source identifier
+821, whose last documented configuration terminates on
+11 December 2017.
+
+Its disappearance from the applicable reference reduces the
+number of candidate surface observatories in Kumamoto from
+four to three.
+
+All other prefectures retain constant station counts and
+station identities over the examined period.
+
+The historically stable network contains:
+
+| Stations per prefecture | Number of prefectures |
+|---:|---:|
+| 1 | 8 |
+| 2 | 17 |
+| 3 | 8 |
+| 4 | 7 |
+| 5 | 1 |
+| 6 | 2 |
+| 7 | 2 |
+| 8 | 1 |
+| 22 | 1 |
+| Total | 47 |
+
+The median prefecture contains two continuously referenced
+surface observatories.
+
+Eight prefectures contain only one.
+
+The availability of a geographically sophisticated aggregation
+method will not necessarily make its application equally
+sophisticated throughout Japan: where only one station contributes,
+a weighted arithmetic mean has remarkably little mathematics
+left to perform.
+
+### 12.5. Geographical membership is not geographical representativeness
+
+Tokyo provides a particularly useful illustration of the distinction
+between administrative membership and population exposure.
+
+Its six continuously referenced observatories are Tokyo, Oshima,
+Miyakejima, Hachijojima, Chichijima and Minamitorishima.
+
+All six belong to the same prefectural domain.
+
+This establishes that their observations can be associated with
+the same administrative identifier. It does not establish that
+an arithmetic mean of their measurements describes the conditions
+experienced by Tokyo's inhabitants.
+
+The investigation also identifies Mount Fuji among the seven
+continuously referenced observatories assigned to Shizuoka.
+
+Its inclusion in the prefectural reference is geographically
+consistent. Its inclusion with an equal statistical weight in
+a population exposure indicator would require an entirely
+different justification.
+
+An administrative boundary is not a meteorological sampling
+design.
+
+The network must consequently be assessed against the scientific
+meaning of the explanatory quantities that Japan HeatShield
+seeks to construct.
+
+### 12.6. Consequences for historical measurement acquisition
+
+The reference investigation establishes two candidate observation
+networks:
+
+- A stable network of 155 surface observatory identifiers.
+- A historical network of 156 identifiers, including Asosan.
+
+The stable network is a candidate for the initial analysis because
+it limits changes in station identity and geographical membership.
+
+The complete historical network may support subsequent sensitivity
+analyses.
+
+These selections concern candidate observation locations.
+They do not yet establish measurement completeness, statistical
+homogeneity or population representativeness.
+
+Within the FDMA collection calendar, the stable network represents
+402,845 theoretical station-day combinations and 1,611,380 possible
+measurement slots for the four initially selected meteorological
+elements.
+
+Additional observation dates preceding the FDMA collection periods
+will be necessary to construct cumulative exposure and lagged
+meteorological variables.
+
+Actual observation coverage will be established through acquisition
+and validation rather than inferred from the reference inventory.
+
+### 12.7. Reproduction
+
+The geographical investigation introduces two research modules:
+
+| Module | Responsibility |
+|---|---|
+| `scripts/research/jma_geographical_rules.py` | Deterministic geographical correspondence rules |
+| `scripts/research/profile_jma_prefecture_coverage.py` | Historical daily station reference coverage and network stability |
+
+The investigation is reproduced from the previously verified
+JMA and FDMA reference resources:
+
+```bash
+python -m scripts.research.profile_jma_prefecture_coverage
+```
+
+The resulting report is stored locally at:
+
+`data/raw/jma/reference/prefecture-coverage-profile.json`
+
+It preserves resource fingerprints, historical geographical
+assignments, daily coverage counts and prefecture-level
+coverage summaries.
+
+The investigation does not modify the original institutional
+resources.
