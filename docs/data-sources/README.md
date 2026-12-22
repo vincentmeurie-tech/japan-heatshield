@@ -128,6 +128,8 @@ The cross-source audit establishes 120,170 common FDMA target and JMA primary-qu
 | [MOE WBGT forecast archive](moe-forecast.md) | Historical origins, valid-time support, response overlap, corrections and point-in-time eligibility |
 | [JMA numerical weather forecast products](jma-forecast.md) | Public MSM sample, multi-field GRIB2 decoding, packing, physical and temporal descriptors, archive access constraints |
 | [Cross-source support and feasibility](joint-support.md) | Common prefecture-day domain, missingness, demographic release screening and candidate retrospective scope |
+| [Source usage and publication boundaries](source-usage.md) | General institutional policies, restrictions and publication controls |
+| [Phase 2 feasibility decision](../phase2-feasibility.md) | Consolidated findings, final local audit and conditional scope of Phase 3 |
 
 Further source investigations will be added as their empirical basis becomes available.
 

@@ -1,0 +1,87 @@
+{
+  "scope": "INSTITUTIONAL_TERMS_REFERENCE_ONLY_NOT_REDISTRIBUTION_APPROVAL",
+  "audit_commit": "45c15f58fabbf21ca629f8eeda1d62658c6170fb",
+  "resources": [
+    {
+      "path": "data/raw/feasibility/terms/pdl-japanese.html",
+      "metadata_path": "data/raw/feasibility/terms/pdl-japanese.html.metadata.json",
+      "requested_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+      "effective_url": "https://www.digital.go.jp/resources/open_data/public_data_license_v1.0",
+      "sha256": "e04f4a2c65dcc3004699c40c578cae4f2dd62f3312457c75811c4c7ed0b64a9d",
+      "metadata_sha256": "790b69558e95be8bad7b788082498c25815ca702508454da8f844cf3f8fb6a91",
+      "size_bytes": 59078
+    },
+    {
+      "path": "data/raw/feasibility/terms/pdl-english.html",
+      "metadata_path": "data/raw/feasibility/terms/pdl-english.html.metadata.json",
+      "requested_url": "https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0",
+      "effective_url": "https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0",
+      "sha256": "61d60293cb43a430471ba6508c23a5a4858486ef9fbeaca51e43a30e1e69c61e",
+      "metadata_sha256": "04d68c1959e29b7e04034f3bb63e3bcbd76da01f74e5bb6ad81571dea321967b",
+      "size_bytes": 58018
+    },
+    {
+      "path": "data/raw/feasibility/terms/fdma-terms.html",
+      "metadata_path": "data/raw/feasibility/terms/fdma-terms.html.metadata.json",
+      "requested_url": "https://www.fdma.go.jp/about/others/post3.html",
+      "effective_url": "https://www.fdma.go.jp/about/others/post3.html",
+      "sha256": "6850429bb4c657dbd668eb9874ec63a6a2c7663fe7e65425c0152fc1c931f49d",
+      "metadata_sha256": "a7fdad1d7c6c444fe6bb9245d0e44c6ea509b0a70a92182659fc6a73ec387177",
+      "size_bytes": 31964
+    },
+    {
+      "path": "data/raw/feasibility/terms/jma-terms.html",
+      "metadata_path": "data/raw/feasibility/terms/jma-terms.html.metadata.json",
+      "requested_url": "https://www.jma.go.jp/jma/en/copyright.html",
+      "effective_url": "https://www.jma.go.jp/jma/en/copyright.html",
+      "sha256": "ff851548d5d8351c5b64abb3b253a540469a98c8fc25ad539b8b51a4b89d6f62",
+      "metadata_sha256": "6e855bf833f07930ad1442e38725656645a666f94ecf8f662b53be3a1c30083d",
+      "size_bytes": 13749
+    },
+    {
+      "path": "data/raw/feasibility/terms/estat-terms.html",
+      "metadata_path": "data/raw/feasibility/terms/estat-terms.html.metadata.json",
+      "requested_url": "https://www.e-stat.go.jp/en/terms-of-use",
+      "effective_url": "https://www.e-stat.go.jp/en/terms-of-use",
+      "sha256": "4b8eef856ecef6c72b5fc717506af57b57994eac144c68705dbe1da2ecbfb647",
+      "metadata_sha256": "96ef0b53880f90f7cfa316f1487930af06b75e86081a65d6e7c6ff478c095ab0",
+      "size_bytes": 89746
+    },
+    {
+      "path": "data/raw/feasibility/terms/statistics-bureau-terms.html",
+      "metadata_path": "data/raw/feasibility/terms/statistics-bureau-terms.html.metadata.json",
+      "requested_url": "https://www.stat.go.jp/english/info/riyou.html",
+      "effective_url": "https://www.stat.go.jp/english/info/riyou.html",
+      "sha256": "0f3041962a0ca20fe272d25e7195cfbab00f72919538fbc2013dcd0fd2fff813",
+      "metadata_sha256": "92591195b882615d122b5f6cae44c5acde50ad51fd58def50c760428156981f1",
+      "size_bytes": 20410
+    },
+    {
+      "path": "data/raw/feasibility/terms/moe-wbgt-terms.html",
+      "metadata_path": "data/raw/feasibility/terms/moe-wbgt-terms.html.metadata.json",
+      "requested_url": "https://www.wbgt.env.go.jp/tos.php",
+      "effective_url": "https://www.wbgt.env.go.jp/tos.php",
+      "sha256": "0d9998e4d3a34d84499d4cc88573111b1b565b87c13abe38a4c93c9dc3d91b23",
+      "metadata_sha256": "07616fcad1e53e79902e8e65db781acd56618edb62a987b5d7d390418dd6c904",
+      "size_bytes": 21674
+    },
+    {
+      "path": "data/raw/feasibility/terms/mlit-terms.html",
+      "metadata_path": "data/raw/feasibility/terms/mlit-terms.html.metadata.json",
+      "requested_url": "https://nlftp.mlit.go.jp/ksj/other/agreement_01.html",
+      "effective_url": "https://nlftp.mlit.go.jp/ksj/other/agreement_01.html",
+      "sha256": "cd4286280a26d485824d8b221221686f9ddcb5bcac8e3355adb5c803323e98bb",
+      "metadata_sha256": "6e951399ed858d790873d844bf4df76e53614dd33fc3812fd0629d2a84bd0931",
+      "size_bytes": 62475
+    },
+    {
+      "path": "data/raw/feasibility/terms/mlit-faq.html",
+      "metadata_path": "data/raw/feasibility/terms/mlit-faq.html.metadata.json",
+      "requested_url": "https://nlftp.mlit.go.jp/ksj/other/faq.html",
+      "effective_url": "https://nlftp.mlit.go.jp/ksj/other/faq.html",
+      "sha256": "2c28024acb7df93b560ab1fefb0304eada2e40f40309388974660d7c8fcb5004",
+      "metadata_sha256": "400dd419bcca14a561622a4f680510c31b8bfd3064cf187ec935039c03180887",
+      "size_bytes": 47909
+    }
+  ]
+}

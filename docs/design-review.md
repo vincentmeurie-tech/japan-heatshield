@@ -1347,3 +1347,35 @@ operational path remains conditional; no production contract,
 model performance or readiness claim is adopted.
 
 See the [cross-source support investigation](data-sources/joint-support.md).
+
+
+## 27. Phase 2 feasibility decision
+
+The final local audit verifies the joint-support report and its
+24 input fingerprints. General institutional usage policies have
+been identified and nine terms references and their sidecars
+preserved. Source-specific exceptions and distribution conditions
+remain relevant, especially for third-party forecast archives.
+The software licence does not apply to institutional data.
+
+At commit 45c15f58fabbf21ca629f8eeda1d62658c6170fb,
+the dependency, lint, formatting, static typing and test checks
+passed on the development machine. Pytest reported 571 tests and
+18 subtests. The raw, artifact and virtual environment directories
+totalled 378,952,816 logical bytes. FQ-009 is partially resolved
+for the existing local research workflow; future model training
+and archive acquisition costs remain unmeasured.
+
+The decision is to proceed conditionally to retrospective dataset
+construction and conditional probabilistic modelling, rather
+than to claim operational forecasting feasibility. The remaining
+questions are carried forward as experiment-specific gates.
+No predictive performance or operational readiness has been
+established.
+
+The full [Phase 2 feasibility decision](phase2-feasibility.md)
+records the status of FQ-001 through FQ-010, the conditions of
+Phase 3 and the scope of permissible interpretation. The phase
+branch remains subject to final pull-request review and CI before
+integration into main. Independent pre-publication assessment
+remains a separate decision.
