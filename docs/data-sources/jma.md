@@ -1562,3 +1562,25 @@ scientific, not simply computational.
 In particular, the availability of a contemporary population map
 would not alone establish the validity of its use throughout the
 historical study period or at a historical forecast decision time.
+
+
+## 17. Population-informed indicators: the Tokyo pilot
+
+The [population-weighted investigation](estat.md#12-how-many-inhabitants-does-a-thermometer-represent)
+uses the selected six-station Tokyo network and the 2020 population
+grid to examine an alternative to equal station weights. Under the
+primary joint quality policy, the two candidate indicators differ
+by as much as 8.9021 C for daily maximum temperature on dates with
+full assigned-population coverage.
+
+The investigation also identifies a distinction between station
+coverage and assigned-population coverage. On 27 May 2020, the
+primary policy leaves 0.1741% of the assigned population represented;
+the sensitivity policy restores full assigned-population support
+without changing the geographical assignment.
+
+The implementation retains conditional and full-support indicators
+separately. This is a retrospective pilot, under an unverified
+coordinate compatibility assumption. It establishes neither the
+optimality of the selected network nor the predictive performance
+of either aggregation procedure.

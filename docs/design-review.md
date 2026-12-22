@@ -1121,3 +1121,37 @@ unchanged. No station assignment or weighting procedure is
 accepted at this checkpoint.
 
 See the [territorial population investigation](data-sources/estat.md#11-where-a-population-grid-meets-an-administrative-boundary).
+
+
+## 21. Empirical follow-up: Population weighting and observation support
+
+The Tokyo 2020 pilot assigns 14,047,594 reported residents to six
+historical station locations under an explicit, unverified
+coordinate compatibility assumption. The Tokyo observatory
+receives 99.826% of the weight. On full-support dates, daily
+maximum temperature differs by up to 8.9021 C between the
+candidate weighted and equal-weight indicators.
+
+Numerical availability of an indicator is not equivalent to
+availability of observations representing its intended population.
+The primary joint quality policy yields full assigned-population
+support on 175 of 183 dates, with a minimum daily coverage of
+0.1741%. The sensitivity policy yields full support on 180 dates,
+without redistributing population in response to station availability.
+
+The research implementation retains the geographical assignment
+separately from daily quality eligibility and distinguishes
+conditional statistics from full-support statistics. These are
+candidate design constraints, not a production estimator selection.
+The pilot uses census information with a reference date after the
+observation season and is not an operational forecast experiment.
+
+FQ-004 remains open for nationwide and historical representativeness.
+FQ-005 remains open for the demographic profiles required across
+the analytical domain, and FQ-006 for point-in-time eligibility.
+No change to the production demographic contract is required by
+this experiment. The next demographic investigation concerns
+prefectural population denominators and age composition rather
+than the national deployment of this experimental estimator.
+
+See the [population-weighted pilot](data-sources/estat.md#12-how-many-inhabitants-does-a-thermometer-represent).

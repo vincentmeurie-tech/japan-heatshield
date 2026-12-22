@@ -711,3 +711,204 @@ the datum of those historical station coordinates. A geographical
 assignment can proceed only under an explicit, defensible coordinate
 compatibility policy. Its sensitivity must remain distinguishable
 from the actual positional uncertainty, which has not been measured.
+
+
+## 12. How many inhabitants does a thermometer represent?
+
+The Tokyo pilot now makes it possible to quantify one consequence of
+giving every observatory the same weight. It combines the 1,612
+JGD2011 meshes in the Tokyo census resource with the historical station
+configurations applicable during the 183 observation dates from April
+to September 2020.
+
+The experiment assumes compatibility between the interpreted JMA
+coordinates and the population grid. That compatibility has not been
+established. Furthermore, the census reference date is 1 October
+2020, after the observation period. The indicators are retrospective
+and cannot serve as historically available forecasting inputs on
+these dates.
+
+### 12.1. A candidate geographical assignment
+
+Let $M_p$ be the reported prefectural mesh support, $P_m$ the total
+population disclosed for mesh $m$, $c_m$ its geometrical centre and
+$x_{s,t}$ the applicable location of station $s$ on date $t$.
+For the selected prefectural network $S_{p,t}$, the candidate
+assignment is the nearest station under the spherical distance $d$:
+
+$$
+s^*(m,t) = \underset{s \in S_{p,t}}{\arg\min}\ d(c_m,x_{s,t}).
+$$
+
+Equal distances are resolved deterministically by station version
+identifier, not interpreted as evidence that one station is more
+representative than the other. The weight associated with each
+station is
+
+$$
+w_{s,t} = \sum_{\substack{m \in M_p \\ s^*(m,t)=s}} P_m,
+\qquad
+\sum_{s \in S_{p,t}} w_{s,t} = \sum_{m \in M_p} P_m = P_p.
+$$
+
+One configuration of six stations occurs throughout the examined
+season. The 14,047,594 reported inhabitants are assigned as follows.
+
+| Station | Assigned population |
+|---|---:|
+| Tokyo | 14,023,133 |
+| Oshima | 7,699 |
+| Miyakejima | 6,622 |
+| Hachijojima | 7,211 |
+| Chichijima | 2,920 |
+| Minamitorishima | 9 |
+
+The Tokyo observatory receives 99.826% of the weight. The
+Minamitorishima observatory receives nine inhabitants. On an
+equal-weight day with all six stations eligible, the latter
+thermometer would contribute just as much to the prefectural mean
+as the former. It is an economical way to give the inhabitants of
+an outlying mesh considerable statistical influence.
+
+This assignment conserves the published total by construction.
+It does not establish that the six stations measure the conditions
+experienced by the populations assigned to them. Nor does it
+redistribute confidentiality-group age counts.
+
+The population-weighted mean distance from mesh centres to their
+assigned stations is 15.275 km. The maximum distance over reported
+meshes is 271.493 km. The closest selected thermometer can still
+be rather far away.
+
+### 12.2. Sensitivity of the nearest-station assignment
+
+Let $d_1$ and $d_2$ denote the distances from a mesh centre to its
+two nearest stations. If the population location can lie anywhere
+within the mesh, and each station is displaced by at most a
+hypothetical great-circle distance $\delta$, the triangle
+inequality gives a sufficient condition for an unchanged assignment:
+
+$$
+d_2-d_1 > 2(r+\delta),
+$$
+
+where $r$ bounds the spherical distance from the centre to any
+point within the mesh. With angular height 30 arcseconds and
+width 45 arcseconds, a conservative latitude-plus-longitude path
+bound on a sphere with radius 6,371 km is
+
+$$
+r = 6371\frac{\pi}{180}\frac{15+22.5}{3600}
+  \approx 1.1583\ \mathrm{km}.
+$$
+
+| Hypothetical station displacement (km) | Population for which stability is not guaranteed |
+|---:|---:|
+| 0 | 67 |
+| 0.1 | 67 |
+| 0.5 | 270 |
+| 1.0 | 270 |
+
+These counts describe the failure of a sufficient condition,
+not observed misassignments. The perturbations are scenarios;
+they are not estimates or verified bounds of actual datum errors.
+A stable nearest-station assignment would not establish meteorological
+representativeness, irrespective of how stable it is.
+
+### 12.3. What happens when a station observation is inadmissible?
+
+Let $E_{p,t}^{(q)}$ denote the subset of stations satisfying the
+joint four-element quality policy $q$. The represented population
+and the associated coverage are
+
+$$
+P_{p,t}^{(q)} = \sum_{s \in E_{p,t}^{(q)}} w_{s,t},
+\qquad
+C_{p,t}^{(q)} = \frac{P_{p,t}^{(q)}}{P_p}.
+$$
+
+For a meteorological quantity $T_{s,t}$, the conditional weighted
+indicator is
+
+$$
+\widehat{T}_{p,t}^{(q)}
+= \frac{\sum_{s \in E_{p,t}^{(q)}} w_{s,t}T_{s,t}}
+       {P_{p,t}^{(q)}},
+\qquad P_{p,t}^{(q)} > 0.
+$$
+
+It is designated a full-assigned-population indicator only when
+$P_{p,t}^{(q)}=P_p$. Otherwise the full-support value is undefined,
+while the conditional estimate and coverage remain identifiable.
+Weights are not silently reassigned to the remaining observers.
+
+| Joint quality policy | Primary | Sensitivity |
+|---|---:|---:|
+| Full-support days out of 183 | 175 | 180 |
+| Zero-support days | 0 | 0 |
+| Mean assigned population coverage | 99.4526% | 99.9992% |
+| Minimum assigned population coverage | 0.1741% | 99.9487% |
+
+On 27 May 2020, the primary joint policy retains observations
+representing just 24,461 assigned inhabitants. The sensitivity
+policy admits the previously excluded station vector and restores
+full assigned-population support. The quality policy has changed;
+the population geography has not. This does not establish that
+a quasi-normal measurement is as reliable as a normal one.
+
+There are three days without full support even under the
+sensitivity policy. The missing assigned populations on these
+dates are not reconstructed.
+
+### 12.4. Does the weighting change the indicator?
+
+The comparison uses identical eligible station sets for the
+equal-weight and population-weighted statistics on each date.
+The following absolute differences are restricted to dates
+with full assigned-population coverage under each policy.
+
+| Meteorological element | Primary mean absolute difference (175 days) | Sensitivity mean absolute difference (180 days) | Maximum under either policy |
+|---|---:|---:|---:|
+| Daily mean temperature (C) | 2.2393 | 2.2332 | 7.7227 |
+| Daily maximum temperature (C) | 2.1252 | 2.1071 | 8.9021 |
+| Daily minimum temperature (C) | 2.9523 | 2.9430 | 7.7892 |
+| Mean relative humidity (percentage points) | 7.4462 | 7.3603 | 27.1183 |
+
+Differences remain substantial when the assigned population is
+fully represented and when the sensitivity quality policy is used.
+The comparison identifies a material dependence on estimator choice.
+It does not measure estimation error against actual population
+exposure, or improvement in predicting emergency transports.
+No outcome model was evaluated.
+
+### 12.5. Reproducible research result
+
+The deterministic pilot verifies the population archive and its
+acquisition metadata, the territorial report, and the historical
+station association resources. Both quality policies retain
+daily conditional estimates, full-support estimates, and assigned
+population coverage. Neither the existing population reports nor
+their contents are replaced.
+
+```shell
+python -m scripts.research.profile_jma_population_exposure
+```
+
+The report is located at
+`artifacts/research/estat/mesh/2020/pilot/population-exposure.json`.
+Its SHA-256 on the examined resources is
+
+`57dbb0baa270186f095965747b77a5999c42a9addeadfde91b59b90466346fc5`.
+
+The primary-policy results reproduce the independent exploratory
+calculation; the report was reproduced without rewriting the existing
+artifact. All 537 repository tests passed at this checkpoint, together
+with dependency, lint, formatting and static type checks.
+
+This establishes the feasibility of a retrospective, conditional
+population-weighted indicator in one geographical domain and one
+season. It does not justify national extrapolation, historical
+reuse of the 2020 census, or operational forecasting. A prefectural
+demographic profile for the analytical outcome domain still requires
+a separate source investigation. The choice of meteorological
+estimator remains subject to scientific evaluation.

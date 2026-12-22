@@ -100,7 +100,9 @@ The pilot preserves these distinctions, reproduces the separate population total
 
 The historical pilot has interpreted four census vintages within primary grid square 5339. Published total population increased from 27.61 million in 2005 to 30.22 million in 2020. Of 4,790 distinct reported mesh codes, 4,637 occur in all four vintages. The selected 2005 and 2010 tables contain no age counts.
 
-The institutional publication dates establish a distinction between the census reference date and the availability of grid statistics, but do not establish the release chronology of the exact archived versions. The paired 2020 population tables in JGD2000 and JGD2011 exhibit differences on 2,774 of 4,691 common mesh codes in primary square 5339, despite a difference of only six persons in the reported total. The examined Tokyo administrative archive declares JGD2011. The subsequent territorial pilot validates the 6,173 source polygons and compares both JGD2011 population scopes against the Tokyo boundary. All 1,205 fully covered common meshes reconcile exactly; the sum of absolute population differences on the 242 partially intersecting common meshes is 576,972. Historical geographical compatibility and population-informed weather indicators remain under investigation.
+The institutional publication dates establish a distinction between the census reference date and the availability of grid statistics, but do not establish the release chronology of the exact archived versions. The paired 2020 population tables in JGD2000 and JGD2011 exhibit differences on 2,774 of 4,691 common mesh codes in primary square 5339, despite a difference of only six persons in the reported total. The examined Tokyo administrative archive declares JGD2011. The subsequent territorial pilot validates the 6,173 source polygons and compares both JGD2011 population scopes against the Tokyo boundary. All 1,205 fully covered common meshes reconcile exactly; the sum of absolute population differences on the 242 partially intersecting common meshes is 576,972. Historical geographical compatibility remains under investigation.
+
+The Tokyo 2020 population-weighted pilot assigns 99.826% of the reported population to one of the six selected stations. On days with full assigned-population support, the difference between the weighted and equal-weight daily maximum temperature indicators reaches 8.9021 C. The primary quality policy provides full assigned-population coverage on 175 of 183 dates, compared with 180 under the sensitivity policy. These are retrospective estimator comparisons, not evidence of forecasting performance. The next demographic investigation concerns prefectural population denominators and age composition.
 
 ## 4. Investigation documents
 
@@ -157,6 +159,8 @@ The research scripts are maintained separately from the production package.
 | `scripts/research/profile_estat_population.py` | Deterministic profiling and comparison of historical population archives and geodetic references |
 | `scripts/research/mlit_territorial_rules.py` | Validation and union of administrative polygons, mesh topology and population support comparison |
 | `scripts/research/run_estat_population_profile.py` | Offline resource verification, provenance preservation and separate pilot, historical, geodetic and territorial reports |
+| `scripts/research/jma_population_exposure_rules.py` | Conditional nearest-station population weights, spatial sensitivity and daily population support |
+| `scripts/research/profile_jma_population_exposure.py` | Retrospective Tokyo population-weighted indicator investigation under two joint quality policies |
 | `scripts/research/research_io.py` | Shared deterministic JSON serialization and exclusive resource creation |
 
 These tools serve to establish the properties that the future production components will need to accommodate.
