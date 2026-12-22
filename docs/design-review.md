@@ -1190,3 +1190,39 @@ DC-006 remains prefectural and unchanged; FQ-004 remains open for
 the representativeness of population-informed weather indicators.
 
 See the [prefectural demographic investigation](data-sources/estat.md#13-a-prefectural-denominator-is-not-a-census-mesh).
+
+
+## 23. Empirical follow-up: WBGT observations and historical information
+
+The MOE pilot contains 6,696 hourly records at 37 distinct
+station identifiers within eight selected three-day windows.
+All reported station-hour slots are present and one WBGT value
+is null. Nevertheless, 72 of the 73 records with quality code 0
+contain a numerical WBGT. Eleven class-1 records have quality
+code 3. Product class, input availability and numerical
+availability must consequently remain distinct.
+
+The contemporary station master disagrees with the historical API
+support on 144 activity-period observations, and with the recorded
+product class on 144 observations. The diagnostics overlap.
+MOE notices acknowledge discrepancies in relocation dates for
+historical locations. The pilot does not establish geographical
+identity with the JMA network or historical station coordinates.
+
+The institutional notices establish that archived WBGT values
+are subject to retrospective replacement. In particular, the
+20 September 2026 globe-data communication failure falls within
+the selected pilot window; the currently retrieved values cannot
+be presumed to be the values originally disseminated that day.
+The archive is not, without further evidence, a point-in-time
+forecast-information dataset.
+
+FQ-004, FQ-006 and FQ-007 remain open. The pilot is insufficient
+to accept national exposure indicators or operational forecast
+features. No aggregation policy or production contract revision
+is adopted. DC-007 remains a draft pending the establishment
+of historical location references, coverage and aggregation rules.
+The next forecast archive investigation must examine issue time,
+valid time and the availability of the archived version separately.
+
+See the [MOE WBGT investigation](data-sources/moe.md).

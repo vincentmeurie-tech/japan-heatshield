@@ -21,7 +21,7 @@ The purpose of this investigation is to establish that foundation before constru
 | Fire and Disaster Management Agency (FDMA) | Heat-related emergency transport counts | Historical audit and information availability investigation completed |
 | Japan Meteorological Agency (JMA) | Meteorological observations | National acquisition, normalization, historical association and descriptive prefectural indicator investigation completed; population exposure weighting under investigation |
 | Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | Historical mesh pilots and prefectural demographic profile completed; point-in-time eligibility and geographical compatibility under investigation |
-| Ministry of the Environment (MOE) | Wet Bulb Globe Temperature observations | Pending |
+| Ministry of the Environment (MOE) | Wet Bulb Globe Temperature observations | Historical survey pilot completed; historical station compatibility, coverage and availability under investigation |
 | Meteorological forecast archives | Historically available forecast information | Pending |
 
 The FDMA investigation takes precedence because it concerns the quantity the project seeks to explain and predict.
@@ -104,6 +104,8 @@ The institutional publication dates establish a distinction between the census r
 
 The Tokyo 2020 population-weighted pilot assigns 99.826% of the reported population to one of the six selected stations. On days with full assigned-population support, the difference between the weighted and equal-weight daily maximum temperature indicators reaches 8.9021 C. The primary quality policy provides full assigned-population coverage on 175 of 183 dates, compared with 180 under the sensitivity policy. These are retrospective estimator comparisons, not evidence of forecasting performance. The separate prefectural population investigation now covers all 47 prefectures from 2006 to 2025. Summed reported population aged 65 or above increased from 26.61 million to 36.14 million, while total population declined from 127.77 million to 122.97 million. All 940 annual observations satisfy the stated rounding compatibility bound. Differences between annual and revised series establish that demographic vintage must be preserved; exact historical availability remains unestablished.
 
+The MOE pilot examines 6,696 historical hourly WBGT records in eight windows across Tokyo, Ishikari and Okinawa. Every returned station has 72 hourly records in its respective window; one WBGT is missing. Quality code 0 nevertheless accompanies a numerical WBGT in 72 records, and 144 records fall outside the activity periods in the contemporary station master. The ministry documents retrospective replacements of observations and forecasts, including a September 2026 event within the pilot. Historical availability and national exposure representativeness remain unestablished.
+
 ## 4. Investigation documents
 
 | Document | Scope |
@@ -117,6 +119,7 @@ The Tokyo 2020 population-weighted pilot assigns 99.826% of the reported populat
 | [JMA data quality policy](jma-data-quality-policy.md) | Measurement quality, statistical homogeneity and proposed analytical eligibility policies |
 | [e-Stat demographic source investigation](estat.md) | Historical population mesh pilots, prefectural demographic profiles, dissemination scopes, confidentiality, provenance and publication chronology |
 
+| [MOE WBGT investigation](moe.md) | Historical hourly survey responses, product class, input availability, station reference discrepancies and retrospective revisions |
 
 Further source investigations will be added as their empirical basis becomes available.
 
@@ -164,6 +167,9 @@ The research scripts are maintained separately from the production package.
 | `scripts/research/estat_prefecture_population_rules.py` | Population units, age aggregation and rounding compatibility |
 | `scripts/research/estat_prefecture_resources.py` | Fingerprints of the 38 observed demographic workbooks |
 | `scripts/research/profile_estat_prefecture_population.py` | Offline prefectural demographic profiling, vintage comparison and provenance verification |
+| `scripts/research/moe_wbgt_resources.py` | Fingerprints of the 14 acquired MOE pilot resources |
+| `scripts/research/moe_wbgt_rules.py` | Historical hourly WBGT response interpretation and support diagnostics |
+| `scripts/research/profile_moe_wbgt.py` | Offline survey profiling, provenance verification and immutable publication |
 | `scripts/research/research_io.py` | Shared deterministic JSON serialization and exclusive resource creation |
 
 These tools serve to establish the properties that the future production components will need to accommodate.
