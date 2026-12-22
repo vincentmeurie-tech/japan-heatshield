@@ -2,11 +2,12 @@
 
 import csv
 import io
-import json
 import re
 from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta
+
+from scripts.research.research_io import strict_json_loads
 
 # MOE codes are not JIS prefecture codes. Only investigated scopes are admitted.
 SCOPES = {
@@ -153,7 +154,7 @@ def parse_observation(row: object) -> Observation:
 
 
 def parse_response(raw: bytes) -> list[Observation]:
-    payload = json.loads(raw)
+    payload = strict_json_loads(raw)
     if not isinstance(payload, dict) or set(payload) != {"status", "data", "count"}:
         raise ValueError("Unexpected response envelope")
     if payload["status"] != "success" or not isinstance(payload["data"], list):

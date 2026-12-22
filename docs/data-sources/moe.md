@@ -234,8 +234,11 @@ The report is written to
 `artifacts/research/moe/wbgt/pilot/survey-profile.json`. Its verified
 pilot SHA-256 is
 `f2f2a3bad926f5d5f388f5232c6d5d973eeebeec72e71333c170153926aaaf1a`.
-The reader verifies the raw fingerprints and consistency with acquisition
-metadata; the original sidecar fingerprints are retained for comparison.
+The reader requires both the raw and acquisition sidecar fingerprints
+to match the pinned snapshot. It rejects duplicate JSON object keys and
+non-finite numbers, including in the acquisition metadata. A new acquisition
+of identical content with different metadata requires its own explicitly
+pinned acquisition inventory and report; it is not a replay of this snapshot.
 Identical reports are not rewritten; conflicting reports are rejected.
 An independently derived numerical baseline agrees with the report.
 The nine new tests and ten subtests passed; the full suite contained

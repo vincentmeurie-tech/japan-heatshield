@@ -75,6 +75,19 @@ class TestWbgt(unittest.TestCase):
         payload = {"status": "success", "data": [row()], "count": 1}
         self.assertEqual(len(parse_response(json.dumps(payload).encode())), 1)
 
+    def test_duplicate_envelope_keys_rejected(self) -> None:
+        raw = (
+            '{"status":"error","status":"success","data":[' + json.dumps(row()) + '],"count":1}'
+        ).encode()
+        with self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
+            parse_response(raw)
+
+    def test_duplicate_record_keys_rejected(self) -> None:
+        raw_row = json.dumps(row())[:-1] + ', "wbgt_WI": "0.0"}'
+        raw = ('{"status":"success","data":[' + raw_row + '],"count":1}').encode()
+        with self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
+            parse_response(raw)
+
     def test_master_open_end_and_measured_period(self) -> None:
         stream = io.StringIO()
         writer = csv.writer(stream)
@@ -156,9 +169,57 @@ class TestWbgt(unittest.TestCase):
             data, provenance = read_source(root, path.name, pins)
             self.assertEqual(data, raw)
             self.assertTrue(provenance["original_pilot_metadata_match"])
+            # A syntactically valid sidecar with changed retrieval evidence is not
+            # the pinned acquisition, even though its payload fingerprint matches.
+            changed = dict(metadata, retrieval_completed_at_utc="2026-12-22T00:00:02Z")
+            Path(str(path) + ".metadata.json").write_bytes(json.dumps(changed).encode())
+            with self.assertRaisesRegex(ValueError, "metadata fingerprint"):
+                read_source(root, path.name, pins)
+            Path(str(path) + ".metadata.json").write_bytes(sidecar)
             path.write_bytes(b"changed")
             with self.assertRaisesRegex(ValueError, "fingerprint"):
                 read_source(root, path.name, pins)
+
+    def test_pinned_malformed_metadata_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "sample.json"
+            content = b"sample"
+            path.write_bytes(content)
+            digest = sha256(content).hexdigest()
+            metadata = {
+                "sha256": digest,
+                "size_bytes": len(content),
+                "http_status": 200,
+                "requested_url": "https://www.wbgt.env.go.jp/api/v1/getSurveyData",
+                "effective_url": "https://www.wbgt.env.go.jp/api/v1/getSurveyData",
+                "retrieval_started_at_utc": "2026-12-22T00:00:00Z",
+                "retrieval_completed_at_utc": "2026-12-22T00:00:01Z",
+            }
+            prefix = json.dumps(metadata)[:-1]
+            for suffix in (
+                ', "http_status": 200}',
+                ', "extra": NaN}',
+                ', "extra": Infinity}',
+                ', "extra": -Infinity}',
+                ', "extra": 1e309}',
+            ):
+                with self.subTest(suffix=suffix), self.assertRaises(ValueError):
+                    raw = (prefix + suffix).encode()
+                    Path(str(path) + ".metadata.json").write_bytes(raw)
+                    read_source(root, path.name, (digest, sha256(raw).hexdigest()))
+
+    def test_nonfinite_report_not_published(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "report.json"
+            with self.assertRaises(ValueError):
+                publish_report(output, {"count": float("nan")})
+            self.assertFalse(output.exists())
+            publish_report(output, {"count": 1})
+            before = output.read_bytes()
+            with self.assertRaises(ValueError):
+                publish_report(output, {"count": float("inf")})
+            self.assertEqual(output.read_bytes(), before)
 
     def test_immutable_publication(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
