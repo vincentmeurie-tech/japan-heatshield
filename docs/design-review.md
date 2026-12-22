@@ -1263,3 +1263,41 @@ forecast archive must be investigated before a historical
 operational experiment can be deemed feasible.
 
 See the [MOE forecast archive investigation](data-sources/moe-forecast.md).
+
+
+## 25. Empirical follow-up: Numerical weather forecast products
+
+The JMA public MSM example contains 742 fields in two physical
+GRIB2 envelopes. The 190 surface fields account for 46,151,950
+decoded values; none is missing or non-finite. The independent
+binary field counts agree with the multi-field ecCodes decoder.
+The pressure-level fields were inventoried without numerical
+array decoding.
+
+The exact fixed-surface metadata establish a height of 1.5 m
+for air temperature and relative humidity, despite a simplified
+decoder level of 2. Independent inspection also distinguishes
+instantaneous lead times from fifteen consecutive one-hour
+intervals for each of the two statistically processed groups.
+Two parameter labels remain unresolved in the decoder and are
+retained by numeric descriptor.
+
+Of 3,886,480 decoded humidity values, 845 exceed 100 percent.
+The maximum excess is 0.0156154633 percentage points, within
+half the observed 0.03125 percentage-point quantization spacing.
+This establishes compatibility with quantization, not proof of
+the original unquantized values. No source clipping was applied.
+
+The archive routes identified through JMA, RISH and DIAS require
+further evidence of historical coverage, access and conditions
+of use. A public December 2017 example is not a forecast archive
+for the heat-related target periods. Its model reference time does
+not establish dissemination time or the availability of a version.
+
+FQ-007 remains partially resolved. FQ-006, FQ-004, FQ-008 and
+FQ-009 remain open. No production decoder, source quality rule,
+territorial aggregation or operational forecast eligibility is
+adopted; DC-008 remains unchanged. The sample may support further
+technical research but cannot support an operational backtest.
+
+See the [JMA numerical weather forecast investigation](data-sources/jma-forecast.md).

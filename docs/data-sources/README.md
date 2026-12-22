@@ -22,7 +22,7 @@ The purpose of this investigation is to establish that foundation before constru
 | Japan Meteorological Agency (JMA) | Meteorological observations | National acquisition, normalization, historical association and descriptive prefectural indicator investigation completed; population exposure weighting under investigation |
 | Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | Historical mesh pilots and prefectural demographic profile completed; point-in-time eligibility and geographical compatibility under investigation |
 | Ministry of the Environment (MOE) | Wet Bulb Globe Temperature observations | Historical survey pilot completed; historical station compatibility, coverage and availability under investigation |
-| Meteorological forecast archives | Historically available forecast information | MOE WBGT forecast archive pilot completed; exact historical availability and alternative forecast products under investigation |
+| Meteorological forecast archives | Historically available forecast information | MOE forecast archive and public JMA MSM decoding pilots completed; operational historical availability unresolved |
 
 The FDMA investigation takes precedence because it concerns the quantity the project seeks to explain and predict.
 
@@ -108,6 +108,8 @@ The MOE pilot examines 6,696 historical hourly WBGT records in eight windows acr
 
 The MOE forecast pilot reproduces 4,068 rows from ten responses, representing 4,046 distinct station-origin-valid-time keys. The six missing Tokyo origins on 20 July 2026 match the institutional notice. All 198 returned station-origin pairs follow the candidate three-hour valid-time grid. The archive confirms that historical forecasts can be retrieved, not that the retrieved versions were available at their stated origins. The operational forecast information requirement remains unresolved.
 
+The JMA forecast investigation decodes a public MSM sample containing 742 fields, including 190 surface fields and 46,151,950 decoded surface values. Independent binary inspection verifies the exact 1.5 m temperature and humidity height, the one-hour interval support and the humidity packing extrema. The public sample establishes local technical decodability, not historical archive access or point-in-time eligibility.
+
 ## 4. Investigation documents
 
 | Document | Scope |
@@ -122,6 +124,7 @@ The MOE forecast pilot reproduces 4,068 rows from ten responses, representing 4,
 | [e-Stat demographic source investigation](estat.md) | Historical population mesh pilots, prefectural demographic profiles, dissemination scopes, confidentiality, provenance and publication chronology |
 | [MOE WBGT investigation](moe.md) | Historical hourly survey responses, product class, input availability, station reference discrepancies and retrospective revisions |
 | [MOE WBGT forecast archive](moe-forecast.md) | Historical origins, valid-time support, response overlap, corrections and point-in-time eligibility |
+| [JMA numerical weather forecast products](jma-forecast.md) | Public MSM sample, multi-field GRIB2 decoding, packing, physical and temporal descriptors, archive access constraints |
 
 Further source investigations will be added as their empirical basis becomes available.
 
