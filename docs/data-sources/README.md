@@ -22,7 +22,7 @@ The purpose of this investigation is to establish that foundation before constru
 | Japan Meteorological Agency (JMA) | Meteorological observations | National acquisition, normalization, historical association and descriptive prefectural indicator investigation completed; population exposure weighting under investigation |
 | Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | Historical mesh pilots and prefectural demographic profile completed; point-in-time eligibility and geographical compatibility under investigation |
 | Ministry of the Environment (MOE) | Wet Bulb Globe Temperature observations | Historical survey pilot completed; historical station compatibility, coverage and availability under investigation |
-| Meteorological forecast archives | Historically available forecast information | Pending |
+| Meteorological forecast archives | Historically available forecast information | MOE WBGT forecast archive pilot completed; exact historical availability and alternative forecast products under investigation |
 
 The FDMA investigation takes precedence because it concerns the quantity the project seeks to explain and predict.
 
@@ -106,6 +106,8 @@ The Tokyo 2020 population-weighted pilot assigns 99.826% of the reported populat
 
 The MOE pilot examines 6,696 historical hourly WBGT records in eight windows across Tokyo, Ishikari and Okinawa. Every returned station has 72 hourly records in its respective window; one WBGT is missing. Quality code 0 nevertheless accompanies a numerical WBGT in 72 records, and 144 records fall outside the activity periods in the contemporary station master. The ministry documents retrospective replacements of observations and forecasts, including a September 2026 event within the pilot. Historical availability and national exposure representativeness remain unestablished.
 
+The MOE forecast pilot reproduces 4,068 rows from ten responses, representing 4,046 distinct station-origin-valid-time keys. The six missing Tokyo origins on 20 July 2026 match the institutional notice. All 198 returned station-origin pairs follow the candidate three-hour valid-time grid. The archive confirms that historical forecasts can be retrieved, not that the retrieved versions were available at their stated origins. The operational forecast information requirement remains unresolved.
+
 ## 4. Investigation documents
 
 | Document | Scope |
@@ -118,8 +120,8 @@ The MOE pilot examines 6,696 historical hourly WBGT records in eight windows acr
 | [JMA source anomaly register](jma-source-anomalies.md) | Historical metadata irregularities, source representation differences and unresolved findings |
 | [JMA data quality policy](jma-data-quality-policy.md) | Measurement quality, statistical homogeneity and proposed analytical eligibility policies |
 | [e-Stat demographic source investigation](estat.md) | Historical population mesh pilots, prefectural demographic profiles, dissemination scopes, confidentiality, provenance and publication chronology |
-
 | [MOE WBGT investigation](moe.md) | Historical hourly survey responses, product class, input availability, station reference discrepancies and retrospective revisions |
+| [MOE WBGT forecast archive](moe-forecast.md) | Historical origins, valid-time support, response overlap, corrections and point-in-time eligibility |
 
 Further source investigations will be added as their empirical basis becomes available.
 
@@ -170,6 +172,9 @@ The research scripts are maintained separately from the production package.
 | `scripts/research/moe_wbgt_resources.py` | Fingerprints of the 14 acquired MOE pilot resources |
 | `scripts/research/moe_wbgt_rules.py` | Historical hourly WBGT response interpretation and support diagnostics |
 | `scripts/research/profile_moe_wbgt.py` | Offline survey profiling, provenance verification and immutable publication |
+| `scripts/research/moe_forecast_resources.py` | Pinned forecast response and sidecar fingerprints and requested origins |
+| `scripts/research/moe_forecast_rules.py` | Forecast record interpretation, support and overlap diagnostics |
+| `scripts/research/profile_moe_forecast.py` | Offline forecast archive profiling and immutable publication |
 | `scripts/research/research_io.py` | Shared deterministic JSON serialization and exclusive resource creation |
 
 These tools serve to establish the properties that the future production components will need to accommodate.

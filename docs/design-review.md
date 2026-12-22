@@ -1226,3 +1226,40 @@ The next forecast archive investigation must examine issue time,
 valid time and the availability of the archived version separately.
 
 See the [MOE WBGT investigation](data-sources/moe.md).
+
+
+## 24. Empirical follow-up: Archived WBGT forecasts
+
+Ten forecast requests yield 4,068 records and 4,046 distinct
+station-origin-valid-time keys. The overlapping origin and range
+requests agree on all 22 common keys. The single 2020 request
+returns a successful empty response; the four selected origins
+between 2021 and 2026 return all requested station-origin pairs.
+
+All 198 returned pairs match the candidate three-hour valid-time
+grid. The six absent Tokyo origins on 20 July 2026 correspond to
+the institutional notice and account for 132 candidate slots.
+Counting returned records alone would conceal the distinction
+between a missing forecast origin and a missing valid time.
+
+The source fields contain no confirmed availability of the exact
+historical version. The institutional correction notices establish
+that reference time cannot serve as a substitute for availability.
+Moreover, the raw forecast-value scale and flag semantics remain
+unestablished. The pilot retains the original quantities rather
+than interpreting them as calibrated meteorological measurements.
+
+FQ-007 is partially resolved for the existence and sampled structure
+of the MOE forecast archive. FQ-006 remains open for operational
+eligibility. FQ-004, FQ-008 and FQ-009 remain open for historical
+territorial representativeness, conditions of reuse and acquisition
+at the required scale. DC-008 remains unchanged: a WBGT forecast
+cannot populate its temperature or humidity fields, and valid-time
+instants do not establish target-period semantics.
+
+The investigation accepts the resource for retrospective research
+on the archive, not for operational backtesting. An alternative
+forecast archive must be investigated before a historical
+operational experiment can be deemed feasible.
+
+See the [MOE forecast archive investigation](data-sources/moe-forecast.md).

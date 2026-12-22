@@ -214,9 +214,9 @@ would create information that the source does not establish.
 
 The download notices also advertise forecast archives from 2021, while
 the historical survey archive begins in 2010. The forecast API distinguishes
-issue time and forecast valid time. The forecasts have not yet been
-acquired in this pilot. A subsequent investigation must determine their
-actual coverage, lead-time semantics, quality fields and revision history.
+issue time and forecast valid time. The forecasts were not acquired in the survey pilot. The separate
+[forecast archive investigation](moe-forecast.md) examines their sampled
+coverage, lead-time semantics, raw fields and revision history.
 The documented forecast corrections already preclude assuming that
 an archived issue timestamp is proof of contemporaneous availability.
 
@@ -250,7 +250,7 @@ is made here.
 
 FQ-004 remains open for spatial representativeness and historical
 station compatibility. FQ-006 remains open for point-in-time eligibility.
-FQ-007 requires a separate forecast archive investigation. FQ-008 and
+FQ-007 is addressed separately in the forecast archive investigation. FQ-008 and
 FQ-009 remain open for definitive reuse conditions and full-scale
 acquisition and resource requirements. DC-007 is not advanced to an
 accepted production contract: its future implementation must preserve
