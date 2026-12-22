@@ -100,7 +100,7 @@ The pilot preserves these distinctions, reproduces the separate population total
 
 The historical pilot has interpreted four census vintages within primary grid square 5339. Published total population increased from 27.61 million in 2005 to 30.22 million in 2020. Of 4,790 distinct reported mesh codes, 4,637 occur in all four vintages. The selected 2005 and 2010 tables contain no age counts.
 
-The institutional publication dates establish a distinction between the census reference date and the availability of grid statistics, but do not establish the release chronology of the exact archived versions. The next investigation concerns territorial and geodetic compatibility before population-informed weather indicators can be examined.
+The institutional publication dates establish a distinction between the census reference date and the availability of grid statistics, but do not establish the release chronology of the exact archived versions. The paired 2020 population tables in JGD2000 and JGD2011 exhibit differences on 2,774 of 4,691 common mesh codes in primary square 5339, despite a difference of only six persons in the reported total. The examined Tokyo administrative archive declares JGD2011. Territorial compatibility, historical coordinate transformation and population-informed weather indicators remain under investigation.
 
 ## 4. Investigation documents
 
@@ -154,8 +154,8 @@ The research scripts are maintained separately from the production package.
 | `scripts/research/profile_jma_prefecture_indicators.py` | National prefectural indicator investigation, geographical dispersion and estimator comparison |
 | `scripts/research/estat_mesh_rules.py` | Exact interpretation of tertiary grid bounds |
 | `scripts/research/estat_population_rules.py` | Population observation interpretation and closed confidentiality group validation |
-| `scripts/research/profile_estat_population.py` | Deterministic profiling and comparison of historical population archives |
-| `scripts/research/run_estat_population_profile.py` | Offline pilot resource verification, provenance preservation and controlled publication of separate pilot and historical reports |
+| `scripts/research/profile_estat_population.py` | Deterministic profiling and comparison of historical population archives and geodetic references |
+| `scripts/research/run_estat_population_profile.py` | Offline resource verification, provenance preservation and separate pilot, historical and geodetic comparison reports |
 | `scripts/research/research_io.py` | Shared deterministic JSON serialization and exclusive resource creation |
 
 These tools serve to establish the properties that the future production components will need to accommodate.

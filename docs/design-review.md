@@ -1063,3 +1063,31 @@ station positions. No station assignment or demographic
 weighting rule has been accepted.
 
 See the [historical population investigation](data-sources/estat.md#9-historical-population-resources).
+
+
+## 19. Empirical follow-up: Population grid reference systems
+
+The paired 2020 census tables show that the statistical identity
+of a reported mesh includes its geodetic reference. The primary
+grid square 5339 exhibits different population values on 2,774
+of its 4,691 common codes. In the Tokyo prefectural resource,
+the total population is identical across both datums despite
+differences on 1,002 common codes.
+
+The inspected Tokyo administrative archive declares JGD2011.
+The examined historical population resources use JGD2000.
+Consequently, a shared numerical coordinate or grid identifier
+cannot be taken as sufficient evidence of a shared geographical
+position across these resources.
+
+The research implementation distinguishes both datums without
+changing the existing historical and pilot report formats.
+The production demographic contract remains prefectural and
+no geodetic transformation or population allocation rule is
+accepted at this checkpoint.
+
+FQ-004, FQ-005 and FQ-006 remain open where the evidence does not
+establish meteorological representativeness, historical territorial
+compatibility or information availability.
+
+See the [geodetic population comparison](data-sources/estat.md#10-when-the-same-mesh-code-describes-a-different-place).

@@ -491,3 +491,83 @@ area. The institutional notes distinguish geodetic reference
 systems and administrative dissemination scopes. These differences
 must be reconciled with historical station coordinates and
 boundary references before populations are assigned to stations.
+
+
+## 10. When the same mesh code describes a different place
+
+The 2020 census provides an opportunity to separate the effect of
+a geodetic reference change from demographic evolution. Tables
+[T001100](https://www.e-stat.go.jp/help/data-definition-information/downloaddata/T001100.pdf)
+and [T001140](https://www.e-stat.go.jp/help/data-definition-information/downloaddata/T001140.pdf)
+describe the same reference date and nominal grid resolution, in
+JGD2000 and JGD2011 respectively. The inspected field identifiers
+differ by table prefix, while their corresponding labels agree
+under both tested decoders.
+
+The population totals differ by six persons in primary square
+5339 and do not differ at all in the Tokyo prefectural resource.
+One might conclude that the two tables are practically identical.
+The distribution of those populations tells a rather different story.
+
+| Scope | Primary square 5339 | Tokyo prefecture |
+|---|---:|---:|
+| JGD2000 total | 30,215,026 | 14,047,594 |
+| JGD2011 total | 30,215,032 | 14,047,594 |
+| Common mesh codes | 4,691 | 1,611 |
+| Common codes with different totals | 2,774 | 1,002 |
+| Sum of absolute differences on common codes | 11,762 | 4,643 |
+| Maximum absolute difference on a common code | 74 | 74 |
+| Added codes | 0 | 1 |
+| Lost codes | 0 | 0 |
+
+More than half of the common codes exhibit a different population
+count. The absolute differences remain small relative to the
+aggregate population. In Tokyo, the sum of absolute differences
+on common codes represents approximately 0.033% of the total.
+This is a measure of discrepancy between published counts, not
+a count of people who moved, and not a bound on the error of a
+meteorological estimator.
+
+The [Statistics Bureau download notes](https://www.stat.go.jp/data/mesh/pdf/ryuijikou.pdf)
+identify differences in the grid results across twenty prefectures,
+including Tokyo. The [Geospatial Information Authority](https://www.gsi.go.jp/sokuchikijun/jgd2000-2011.html)
+documents the change of reference system and provides a coordinate
+correction mechanism. The historical population tables examined
+here remain in JGD2000. The comparison does not establish a
+conversion rule for those resources.
+
+The inspected MLIT administrative archive for Tokyo
+(`N03-20200101_13_GML.zip`) declares JGD2011 in its metadata,
+GML and shapefile reference. The GeoJSON declares EPSG:6668
+and contains 6,173 polygon features. The sampled GML positions
+are ordered latitude then longitude, whereas the corresponding
+GeoJSON sample is ordered longitude then latitude. These
+observations establish the declared coordinate systems and
+sampled axis order, not the topological validity of the polygons
+or complete equivalence of the representations.
+
+The datum comparison is published separately from the historical
+and original census pilot reports:
+
+```shell
+python -m scripts.research.run_estat_population_profile --datum-comparison
+```
+
+The report is located at
+`artifacts/research/estat/mesh/2020/pilot/datum-comparison.json`.
+
+The report was reproduced without rewriting the existing
+artifact. Its SHA-256 is:
+
+`e7ea37e08a93622115a3cacf2c0a057c998486bf16fff69db47a4af0e240aea1`
+
+At this checkpoint, all 504 repository tests pass. Both
+previous population reports retain their original fingerprints.
+
+Both geodetic references are explicit in the comparison. Age
+counts are validated on their disclosed mesh or confidentiality
+group support, never redistributed to individual meshes.
+
+A shared mesh code across two datums does not establish a common
+physical cell. No historical coordinate transformation, territorial
+allocation or population exposure estimator has been adopted.
