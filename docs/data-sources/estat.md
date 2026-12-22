@@ -571,3 +571,143 @@ group support, never redistributed to individual meshes.
 A shared mesh code across two datums does not establish a common
 physical cell. No historical coordinate transformation, territorial
 allocation or population exposure estimator has been adopted.
+
+
+## 11. Where a population grid meets an administrative boundary
+
+The previous comparison established that the choice of geodetic
+reference matters even when the published population total barely
+changes. It is now possible to examine the Tokyo population and its
+administrative boundary in a common declared reference system, JGD2011.
+
+The [MLIT administrative area archive](https://nlftp.mlit.go.jp/ksj/gml/data/N03/N03-2020/N03-20200101_13_GML.zip)
+contains 6,173 polygon features in its GeoJSON representation.
+All source rings were closed, and no empty or invalid source polygon
+was found. Their union is a valid MultiPolygon. No geometry repair
+or coordinate transformation was applied. The boundary refers to
+1 January 2020, whereas the census refers to 1 October 2020.
+Agreement between the two dates' administrative definitions is not
+established by this topological examination.
+
+### 11.1. What an intersection establishes
+
+Let $G_m$ denote the closed rectangle associated with mesh $m$ and
+$P$ the union of the Tokyo administrative polygons. The four
+classification categories are defined by whether the two geometries
+are disjoint, touch without interior intersection, overlap partially,
+or satisfy $G_m \subseteq P$. The predicates are evaluated in the
+declared angular coordinate system. No area in square kilometres
+is calculated.
+
+For each dissemination scope $S$, let $n_{S,m}$ be the published
+total population of mesh $m$ and $C$ one of the four geographical
+categories. The reported quantity is
+
+$$
+N_{S,C} = \sum_{\substack{m \in S \\ m \in C}} n_{S,m}.
+$$
+
+This is the sum of population counts attached to meshes of a given
+category. In particular, it is not an estimate of the number of people
+living within the intersection of those meshes and the boundary.
+
+| Geographical category | Primary 5339 meshes | Primary 5339 population | Tokyo meshes | Tokyo population |
+|---|---:|---:|---:|---:|
+| Disjoint | 3,201 | 15,295,507 | 0 | 0 |
+| Boundary contact only | 0 | 0 | 0 | 0 |
+| Partial intersection | 285 | 2,222,982 | 357 | 1,343,788 |
+| Fully covered | 1,205 | 12,696,543 | 1,255 | 12,703,806 |
+| Total | 4,691 | 30,215,032 | 1,612 | 14,047,594 |
+
+The two columns for population describe separate dissemination
+scopes and must not be added. In the Tokyo resource, approximately
+9.57% of the reported population belongs to meshes only partially
+covered by the prefecture's geometry. Such meshes can occur along a
+coast as well as an administrative boundary.
+
+A rectangle has a centre. Its inhabitants need not have chosen to
+live there. The geometrical centre and the population distribution
+are different quantities, and only the former can be calculated from
+the mesh bounds.
+
+### 11.2. Comparing the two dissemination scopes
+
+There are 1,447 common mesh codes in the two JGD2011 resources.
+Every Tokyo record within primary square 5339 has a counterpart
+in the primary-grid file. For common codes in category $C$, the
+discrepancy measured is
+
+$$
+D_C = \sum_{m \in M_C}
+\left|n_{\mathrm{primary},m} - n_{\mathrm{Tokyo},m}\right|,
+$$
+
+where $M_C$ denotes the set of common meshes in that category.
+
+| Common mesh category | Count | Sum of absolute population differences |
+|---|---:|---:|
+| Fully covered | 1,205 | 0 |
+| Partial intersection | 242 | 576,972 |
+
+All 1,205 fully covered common meshes have identical reported
+counts. No Tokyo count within the common support exceeds its
+primary-grid counterpart. The observed discrepancies are confined
+to partially intersecting meshes, consistent with the distinction
+between the two dissemination scopes. No anomaly was identified
+under the implemented comparison rules.
+
+Forty-three partially intersecting primary-grid meshes have no
+counterpart in the Tokyo publication. A missing record does not,
+by itself, establish a zero population within the Tokyo portion.
+Nor does the discrepancy of 576,972 measure the error of any
+centroid-based allocation: no such allocation has been performed.
+
+### 11.3. Reproducibility and limits
+
+The research implementation uses Shapely 2.1.2 and GEOS 3.13.1
+for polygon validation, union and topological predicates on the
+examined machine. The exact angular mesh bounds and population
+interpretation rules remain unchanged. The new dependency is confined
+to the research extra; its type declarations are a development
+dependency.
+
+The archive's verified SHA-256 is
+
+`d3a6a011550c0b035e7f6cb55e5b3c09db8d00eb659f4537f8e9f0ba352009f1`.
+
+No acquisition metadata sidecar was present for this resource.
+The report consequently preserves its verified byte identity, with
+unknown acquisition metadata and historical information availability.
+No retrospective acquisition record was manufactured.
+
+The offline report is generated with
+
+```shell
+python -m scripts.research.run_estat_population_profile --territorial
+```
+
+and published separately at
+`artifacts/research/estat/mesh/2020/pilot/territorial-support.json`.
+
+The report was reproduced without rewriting the existing artifact.
+Its SHA-256 is:
+
+`632e3a8fca7039335a66a839d1968f66f6e4ab7e3f526473caaa6f0f3a9b1df1`
+
+All 518 repository tests pass at this checkpoint, and the reported
+counts and geometry diagnostics agree with the independent pilot
+examination.
+
+The result establishes a territorial consistency check for two
+2020 population files and one prefectural geometry. It does not
+establish an allocation method for the earlier JGD2000 censuses,
+the historical validity of administrative boundaries, or the
+spatial representativeness of a meteorological station.
+
+The inspected JMA surface history contains no recorded coordinate
+change on either of the examined geodetic revision dates
+(1 April 2002 and 21 October 2011). This absence does not establish
+the datum of those historical station coordinates. A geographical
+assignment can proceed only under an explicit, defensible coordinate
+compatibility policy. Its sensitivity must remain distinguishable
+from the actual positional uncertainty, which has not been measured.

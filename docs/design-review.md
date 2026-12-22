@@ -1091,3 +1091,33 @@ establish meteorological representativeness, historical territorial
 compatibility or information availability.
 
 See the [geodetic population comparison](data-sources/estat.md#10-when-the-same-mesh-code-describes-a-different-place).
+
+
+## 20. Empirical follow-up: Territorial support of population observations
+
+The Tokyo pilot compares two 2020 census dissemination scopes
+and an MLIT administrative geometry in the same declared datum.
+All 6,173 source polygons passed the examined geometry checks.
+The 1,205 common meshes fully covered by Tokyo reconcile exactly,
+while the aggregate absolute difference on the 242 partially
+intersecting common meshes is 576,972 persons.
+
+The comparison supports the preservation of dissemination scope
+and geographical support in population data lineage. It does not
+establish that a mesh centroid represents the locations of its
+residents or that residents are distributed in proportion to area.
+The boundary and census reference dates also differ.
+
+The research implementation adds an offline territorial profile
+without altering the existing population reports or introducing
+a geometry dependency into the production package. The absence
+of the MLIT acquisition metadata remains explicit.
+
+FQ-004 and FQ-005 remain open for population-informed meteorological
+representativeness and historical geographical compatibility.
+FQ-006 remains open for historically available demographic and
+geographical data versions. DC-006 remains prefectural and
+unchanged. No station assignment or weighting procedure is
+accepted at this checkpoint.
+
+See the [territorial population investigation](data-sources/estat.md#11-where-a-population-grid-meets-an-administrative-boundary).
