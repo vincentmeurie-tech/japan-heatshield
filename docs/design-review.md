@@ -1301,3 +1301,49 @@ adopted; DC-008 remains unchanged. The sample may support further
 technical research but cannot support an operational backtest.
 
 See the [JMA numerical weather forecast investigation](data-sources/jma-forecast.md).
+
+
+## 26. Empirical follow-up: Cross-source support
+
+The intersection audit establishes 120,170 common target and
+primary-quality weather keys and 120,240 under the sensitivity
+policy, out of 122,153 expected collection keys. The primary
+policy excludes 92 admissible reported targets representing
+455 of 1,159,778 reported transports; the sensitivity policy
+excludes 22 representing 95 transports.
+
+The consecutive seasons 2015-2025 provide a candidate
+retrospective demographic modelling domain with 77,591 common
+primary keys out of 77,644 expected. This is a candidate domain,
+not a definitive split or an accepted analytical dataset.
+
+The annual population reference date follows the summer
+observation period. Earlier reference years with documented
+publication dates before each season exist for all common
+keys, yet the availability of the exact archived versions
+remains unestablished. A publication date is not a licence
+to reconstruct an operational information set.
+
+FQ-001 and FQ-002 are resolved within the audited FDMA
+collection domain; their limitations remain relevant outside
+that domain. FQ-003 is partially resolved for reported totals,
+with source-definition and classification caveats retained.
+FQ-005 is partially resolved for prefectural population
+support, not a daily denominator policy. FQ-004 remains
+open for spatial representativeness and estimator selection.
+FQ-006 and FQ-007 remain unresolved for operational historical
+information eligibility. FQ-008 and FQ-009 remain open for
+the intended conditions of source use and full-scale
+operational resource requirements. FQ-010 is partially
+resolved in terms of consecutive calendar seasons; independent
+evaluation and the power of rare-event diagnostics still
+require an explicit protocol.
+
+A retrospective conditional modelling experiment is the
+candidate next step, provided that dataset construction and
+validation gates are explicitly addressed. Observed target-day
+weather cannot serve as an operational forecast. The
+operational path remains conditional; no production contract,
+model performance or readiness claim is adopted.
+
+See the [cross-source support investigation](data-sources/joint-support.md).

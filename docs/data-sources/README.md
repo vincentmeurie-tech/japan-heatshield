@@ -110,6 +110,8 @@ The MOE forecast pilot reproduces 4,068 rows from ten responses, representing 4,
 
 The JMA forecast investigation decodes a public MSM sample containing 742 fields, including 190 surface fields and 46,151,950 decoded surface values. Independent binary inspection verifies the exact 1.5 m temperature and humidity height, the one-hour interval support and the humidity packing extrema. The public sample establishes local technical decodability, not historical archive access or point-in-time eligibility.
 
+The cross-source audit establishes 120,170 common FDMA target and JMA primary-quality weather keys out of 122,153 expected, and 120,240 under sensitivity criteria. Of the primary common keys, 112,985 have a same-reference-year demographic representation; all have an earlier documented release candidate but none has established exact historical demographic version availability. These are support counts, not a model-ready dataset.
+
 ## 4. Investigation documents
 
 | Document | Scope |
@@ -125,6 +127,7 @@ The JMA forecast investigation decodes a public MSM sample containing 742 fields
 | [MOE WBGT investigation](moe.md) | Historical hourly survey responses, product class, input availability, station reference discrepancies and retrospective revisions |
 | [MOE WBGT forecast archive](moe-forecast.md) | Historical origins, valid-time support, response overlap, corrections and point-in-time eligibility |
 | [JMA numerical weather forecast products](jma-forecast.md) | Public MSM sample, multi-field GRIB2 decoding, packing, physical and temporal descriptors, archive access constraints |
+| [Cross-source support and feasibility](joint-support.md) | Common prefecture-day domain, missingness, demographic release screening and candidate retrospective scope |
 
 Further source investigations will be added as their empirical basis becomes available.
 
