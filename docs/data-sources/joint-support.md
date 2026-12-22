@@ -193,7 +193,8 @@ retained at
 `30d1974ef02afc2a40d6f9bc160e410aaec09399b48eb51314b231fd5e19307d`.
 
 The report records input hashes and counts by year, prefecture and policy.
-The standalone exploratory probe is retained in the closure bundle for
-replay but is not a production pipeline component. It does not export a
+The standalone exploratory probe is version-controlled under
+[research replay](../../scripts/research/replay/README.md). It is not a
+production pipeline component and does not export a
 combined feature dataset. The synthetic domain and availability checks
 passed and source fingerprints remained unchanged.

@@ -184,6 +184,7 @@ The research scripts are maintained separately from the production package.
 | `scripts/research/moe_forecast_rules.py` | Forecast record interpretation, support and overlap diagnostics |
 | `scripts/research/profile_moe_forecast.py` | Offline forecast archive profiling and immutable publication |
 | `scripts/research/research_io.py` | Shared deterministic JSON serialization and exclusive resource creation |
+| [Research replay](../../scripts/research/replay/README.md) | Standalone joint-support, public MSM sample and local audit probes |
 
 These tools serve to establish the properties that the future production components will need to accommodate.
 

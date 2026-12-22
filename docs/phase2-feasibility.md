@@ -127,7 +127,8 @@ The original term snapshots remain outside Git. Their inventory is
 [tracked separately](data-sources/usage-resources.json). These are
 evidence of the local run; they are not a claim that the final pull
 request has passed its remote CI checks. The standalone audit scripts
-are preserved in the closure bundle for replay.
+are version-controlled under [research replay](../scripts/research/replay/README.md).
+A repeated audit measures the current environment, not the historical timings.
 
 ## 5. Conditions of Phase 3
 
