@@ -29,6 +29,7 @@ from scripts.research.profile_jma_surface_history import (
     SOURCE_SHA256,
     load_versions,
 )
+from scripts.research.research_io import json_bytes, write_new
 
 REFERENCE_ROOT = Path("data/raw/jma/reference")
 ROOT = Path("data/raw/jma/observations/daily/historical")
@@ -83,25 +84,6 @@ def fetch(body: bytes) -> Download:
             content_disposition=response.headers.get("Content-Disposition", ""),
             status=response.status,
         )
-
-
-def json_bytes(value: object) -> bytes:
-    """Serialize a structured report deterministically."""
-    return (
-        json.dumps(
-            value,
-            ensure_ascii=False,
-            indent=2,
-            sort_keys=True,
-        )
-        + "\n"
-    ).encode("utf-8")
-
-
-def write_new(path: Path, content: bytes) -> None:
-    """Create a resource without overwriting existing bytes."""
-    with path.open("xb") as stream:
-        stream.write(content)
 
 
 def finalize_batch(

@@ -11,10 +11,8 @@ from tempfile import TemporaryDirectory
 from scripts.research.acquire_jma_observations import (
     ROOT,
     build_acquisition_plan,
-    json_bytes,
     load_station_name_index,
     verify_existing_batch,
-    write_new,
 )
 from scripts.research.jma_acquisition_rules import MAX_STATIONS_PER_BATCH
 from scripts.research.jma_observation_rules import (
@@ -22,6 +20,7 @@ from scripts.research.jma_observation_rules import (
     iter_station_days,
     normalize_station_day,
 )
+from scripts.research.research_io import json_bytes, write_new
 
 OUTPUT = ROOT / "normalization"
 DATA_FILENAME = "station-days.jsonl.gz"

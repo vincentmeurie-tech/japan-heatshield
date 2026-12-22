@@ -10,7 +10,6 @@ from types import SimpleNamespace
 
 import pytest
 from scripts.research import profile_jma_prefecture_indicators as investigation
-from scripts.research.acquire_jma_observations import json_bytes
 from scripts.research.associate_jma_historical_observations import REFERENCE_FILENAME
 from scripts.research.associate_jma_historical_observations import (
     REPORT_FILENAME as ASSOCIATION_REPORT,
@@ -20,6 +19,7 @@ from scripts.research.jma_prefecture_indicator_rules import summarize_field
 from scripts.research.normalize_jma_historical_observations import (
     DATA_FILENAME as ASSOCIATED_DATA,
 )
+from scripts.research.research_io import json_bytes
 
 
 def test_summary_accumulators() -> None:

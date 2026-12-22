@@ -10,12 +10,12 @@ import pytest
 from scripts.research import (
     normalize_jma_historical_observations as normalization,
 )
-from scripts.research.acquire_jma_observations import json_bytes
 from scripts.research.jma_acquisition_rules import (
     Batch,
     BatchInspection,
     Station,
 )
+from scripts.research.research_io import json_bytes
 
 EXPECTED_COUNTS = {
     "batches": 26,

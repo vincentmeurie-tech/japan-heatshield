@@ -8,12 +8,7 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from scripts.research.acquire_jma_observations import (
-    ROOT,
-    build_acquisition_plan,
-    json_bytes,
-    write_new,
-)
+from scripts.research.acquire_jma_observations import ROOT, build_acquisition_plan
 from scripts.research.inspect_fdma import REFERENCE, REFERENCE_HASH
 from scripts.research.inspect_fdma import ROOT as FDMA_ROOT
 from scripts.research.jma_acquisition_rules import (
@@ -60,6 +55,7 @@ from scripts.research.profile_jma_surface_history import (
     group_versions,
     load_versions,
 )
+from scripts.research.research_io import json_bytes, write_new
 from scripts.research.resolve_jma_pilot_stations import version_identifier
 
 OUTPUT = ROOT / "association"

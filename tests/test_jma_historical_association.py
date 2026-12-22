@@ -10,7 +10,6 @@ from pathlib import Path
 
 import pytest
 from scripts.research import associate_jma_historical_observations as association
-from scripts.research.acquire_jma_observations import json_bytes
 from scripts.research.jma_acquisition_rules import Batch, Station
 from scripts.research.jma_observation_rules import FIELD_NAMES
 from scripts.research.normalize_jma_historical_observations import DATA_FILENAME
@@ -19,6 +18,7 @@ from scripts.research.normalize_jma_historical_observations import (
 )
 from scripts.research.profile_jma_surface_discontinuities import ELEMENTS, SurfaceDiscontinuity
 from scripts.research.profile_jma_surface_history import SurfaceStationVersion
+from scripts.research.research_io import json_bytes
 
 
 def test_offline_association_and_reproduction(

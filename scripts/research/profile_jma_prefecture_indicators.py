@@ -16,8 +16,6 @@ from scripts.research.acquire_jma_observations import (
     EXPECTED_STATIONS,
     ROOT,
     build_acquisition_plan,
-    json_bytes,
-    write_new,
 )
 from scripts.research.associate_jma_historical_observations import (
     OUTPUT as ASSOCIATION_ROOT,
@@ -45,6 +43,7 @@ from scripts.research.normalize_jma_historical_observations import (
 )
 from scripts.research.normalize_jma_historical_observations import resource_digest
 from scripts.research.profile_jma_prefecture_coverage import fdma_collection_dates
+from scripts.research.research_io import json_bytes, write_new
 
 OUTPUT = ROOT / "prefecture-indicators"
 DATA_FILENAME = "prefecture-days.jsonl.gz"
