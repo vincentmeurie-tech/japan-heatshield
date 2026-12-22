@@ -56,6 +56,17 @@ class TestForecast(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_response(b'{"status":"success","data":[],"count":1}')
 
+    def test_duplicate_envelope_keys_rejected(self) -> None:
+        raw = b'{"status":"error","status":"success","data":[],"count":0}'
+        with self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
+            parse_response(raw)
+
+    def test_duplicate_record_keys_rejected(self) -> None:
+        raw_row = json.dumps(record())[:-1] + ', "flag": 0}'
+        raw = ('{"status":"success","data":[' + raw_row + '],"count":1}').encode()
+        with self.assertRaisesRegex(ValueError, "Duplicate JSON key"):
+            parse_response(raw)
+
     def test_nonempty_response(self) -> None:
         raw = json.dumps({"status": "success", "data": [record()], "count": 1})
         self.assertEqual(len(parse_response(raw.encode())), 1)

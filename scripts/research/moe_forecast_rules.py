@@ -1,10 +1,11 @@
 """Research rules for the MOE forecast archive, without point-in-time assertions."""
 
-import json
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from datetime import datetime, time, timedelta
+
+from scripts.research.research_io import strict_json_loads
 
 FIELDS = {"wbgt_no", "reference_time", "forecast_time", "forecast_val", "flag"}
 HOUR = timedelta(hours=1)
@@ -54,7 +55,7 @@ def parse_forecast(row: object) -> Forecast:
 
 
 def parse_response(raw: bytes) -> list[Forecast]:
-    response = json.loads(raw)
+    response = strict_json_loads(raw)
     if not isinstance(response, dict) or set(response) != {"status", "data", "count"}:
         raise ValueError("Unexpected forecast response")
     if response["status"] != "success" or not isinstance(response["data"], list):

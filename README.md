@@ -5,194 +5,155 @@
 
 [![Python CI](https://github.com/vincentmeurie-tech/japan-heatshield/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/vincentmeurie-tech/japan-heatshield/actions/workflows/ci.yml)
 
-## Why this project?
+## Why study emergency transports associated with heat?
 
-Human beings have a limited capacity to dissipate heat.
-This capacity depends, among other factors, on air
-temperature, humidity, physical activity, age and the
-duration of exposure.
+Between May and September 2025, the Japanese Fire and Disaster Management
+Agency (FDMA) recorded 100,510 people transported by emergency services for
+heat-related conditions. The corresponding figure in 2024 was 97,578, an
+increase of approximately 3%.
 
-When temperatures remain high for several consecutive
-days, particularly at night, the opportunity for
-physiological recovery may become limited.
+These figures measure emergency transports, not the incidence of all
+heat-related illness. They also tell us rather little about how demand
+varies from one day to the next within a prefecture. Yet this variability,
+and the uncertainty surrounding it, matter when considering emergency
+service capacity.
 
-Japan faces this problem in a particular demographic
-context: an ageing population distributed across
-territories with markedly different climatic,
-geographical and urban characteristics.
+Temperature alone is unlikely to explain the observed differences.
+Population size and age structure, humidity, previous heat exposure,
+geography and reporting practices are among the factors that may contribute.
+Their respective predictive value is an empirical question.
 
-Between May and September 2025, the Japanese Fire and
-Disaster Management Agency (FDMA) recorded 100,510 people
-transported by emergency services for heat-related
-conditions, compared with 97,578 during the same
-period in 2024.
+Japan HeatShield is an independent investigation of that question using
+Japanese institutional data. It does not currently provide forecasts.
 
-These figures describe emergency medical transports,
-not the total number of heat-related illnesses.
+## Research question and statistical scope
 
-Nor do they tell us, on their own, how many people
-will require emergency assistance tomorrow, where
-these transports will occur, or how uncertain such
-an estimate might be.
+To what extent can weather, demographic and territorial information improve
+the estimation and, where historical information permits it, the prediction
+of heat-related emergency medical transport demand in Japan?
 
-These are the questions Japan HeatShield seeks to
-investigate.
+The observed outcome is the number of people transported in prefecture $g$
+during day $t$, denoted by $Y_{g,t}$. Although local authorities might
+benefit from finer geographical information, the audited outcome does not
+establish municipal-level resolution.
 
-## The research problem
-
-Emergency medical demand is not determined by
-temperature alone.
-
-Two prefectures experiencing similar meteorological
-conditions may record substantially different numbers
-of emergency transports. Population size, age structure,
-urban characteristics, previous heat exposure and
-differences in reporting or access to emergency services
-may all contribute to this variation.
-
-The question is whether these differences can be
-described, and to what extent anticipated, using
-publicly available Japanese data.
-
-More precisely:
-
-> To what extent can meteorological, demographic and
-> territorial information improve the probabilistic
-> prediction of heat-related emergency medical
-> transport demand in Japan?
-
-The initial unit of analysis is the prefecture.
-Daily observations are preferred, provided that
-the historical data support such a resolution.
-
-Municipal-level analysis would offer greater geographical
-detail, but developing a model at a resolution finer
-than that of the available outcome data would require
-additional assumptions that must first be justified.
-
-## From observations to probabilities
-
-The quantity of interest is a non-negative integer:
-the number of people transported by emergency services
-for heat-related conditions during a given period.
-
-Let $Y_{g,t}$ denote this quantity for prefecture $g$
-and period $t$.
-
-A prediction issued at time $s$, for a horizon $h$,
-seeks to estimate the conditional distribution:
+Two experiments must be distinguished. A retrospective conditional model
+estimates a distribution of the form
 
 $$
-\mathbb{P}(Y_{g,s+h}=k \mid \mathcal{F}_s),
-\qquad k \in \mathbb{N}_0
+\mathbb{P}(Y_{g,t}=k\mid X_{g,t},Z_{g,t}),
+\qquad k\in\mathbb{N}_0,
 $$
 
-where $\mathcal{F}_s$ represents the information
-available at the time of issuance.
+where $X_{g,t}$ denotes realised weather indicators and $Z_{g,t}$ denotes
+the retrospective demographic and other contextual information selected
+under the analytical protocol. This experiment assesses conditional
+associations and out-of-sample predictive performance given those inputs.
+It does not establish an advance forecasting capability.
 
-The distinction matters.
+An operational forecast for target day $t$ issued at an earlier time $s$
+instead seeks
 
-A model estimating 50 emergency transports with a
-narrow predictive interval does not convey the same
-information as a model estimating the same number
-with substantial uncertainty.
+$$
+\mathbb{P}(Y_{g,t}=k\mid\mathcal{F}_s),
+\qquad k\in\mathbb{N}_0,
+$$
 
-For emergency resource planning, the distribution
-of possible outcomes may be at least as informative
-as the expected value itself.
+where $\mathcal{F}_s$ contains only information available at issuance.
+Realised target-day weather cannot be substituted for an archived forecast
+that was available at $s$. The same restriction applies to revised counts
+and demographic versions.
 
-The initial investigation will consider historical
-reference models, Poisson regression and negative
-binomial regression.
+The first experiment is the candidate next step. The second requires
+evidence of historical information availability that has not yet been
+established.
 
-Population exposure, nonlinear meteorological
-relationships, cumulative heat exposure and territorial
-heterogeneity will be examined progressively.
+## What the data investigation found
 
-More complex models will be considered if simpler
-ones prove insufficient.
+The investigation has covered five institutional sources.
 
-There is little scientific interest in adding
-complexity unless it improves our understanding of
-the phenomenon or our ability to predict it.
-
-## Data
-
-Japan HeatShield is intended to rely on Japanese
-institutional data.
-
-| Institution | Data of interest |
+| Source | Evidence examined |
 | --- | --- |
-| [Fire and Disaster Management Agency](https://www.fdma.go.jp/) (消防庁) | Heat-related emergency medical transports |
-| [Japan Meteorological Agency](https://www.jma.go.jp/) (気象庁) | Meteorological observations and forecasts |
-| [e-Stat](https://www.e-stat.go.jp/) | Population and demographic statistics |
-| [Ministry of the Environment](https://www.wbgt.env.go.jp/) (環境省) | Wet Bulb Globe Temperature and heat stress indicators |
+| [FDMA](docs/data-sources/fdma.md) (消防庁) | Historical prefecture-day emergency transport totals and reporting definitions |
+| [JMA](docs/data-sources/jma.md) (気象庁) | Observations, station history, quality and geographical coverage |
+| [Statistics Bureau / e-Stat](docs/data-sources/estat.md) | Prefectural population, age composition, census mesh data and statistical vintages |
+| [MLIT](docs/data-sources/estat.md) (国土交通省) | Administrative boundaries used in the Tokyo territorial pilot |
+| [MOE](docs/data-sources/moe.md) (環境省) | Historical Wet Bulb Globe Temperature (WBGT) observations and archived forecasts |
 
-The existence of a published statistic does not
-necessarily imply that it can be used for historical
-forecasting.
+The [joint-support investigation](docs/data-sources/joint-support.md) quantifies
+the intersection of the outcome and weather observation domains rather
+than relying on the coverage rate of either source separately.
 
-Its geographical resolution, reporting frequency,
-publication delay, historical revisions and measurement
-definitions determine what can legitimately be inferred
-from it.
+| Empirical quantity | Observed value |
+| --- | ---: |
+| FDMA collection seasons investigated, 2008-2026 | 19 |
+| Expected prefecture-day keys in those seasons | 122,153 |
+| Admissible reported outcome keys | 120,262 |
+| People transported on those keys | 1,159,778 |
+| Common outcome and weather keys, primary quality policy | 120,170 |
+| Common outcome and weather keys, sensitivity policy | 120,240 |
+| Common primary keys in candidate 2015-2025 domain | 77,591 / 77,644 |
 
-These properties will be investigated before the
-corresponding datasets are integrated.
+The primary policy retains approximately 98.38% of the expected collection
+domain. The remaining keys cannot simply be assigned zero demand. Nor does
+this high coverage establish that the excluded observations are independent
+of weather or emergency demand.
 
-Data availability will determine the feasible scope
-of the analysis, rather than the other way around.
+The eleven seasons from 2015 to 2025 provide a candidate retrospective
+domain with both common outcome-weather support and same-reference-year
+population statistics. The population reference date follows the summer
+season; a denominator policy must therefore be specified. The 2020
+collection season also differs in length from most recent seasons. None
+of these counts represents an accepted analytical dataset or an
+independent sample of observations.
+
+Weather support is based on eligible stations, not on a validated measure
+of population exposure. The Tokyo pilot demonstrates the difference:
+on dates with full assigned-population support, the difference between
+population-weighted and equal-weight daily maximum temperature indicators
+reached 8.90 °C. This result is specific to the pilot.
+
+Historical versions matter as well. In a separate FDMA comparison, 134 of
+188 preliminary prefecture-week counts were subsequently revised. The
+cumulative absolute revision equalled 2.09% of the preliminary volume.
+Earlier demographic publication dates have been identified, but exact
+historically available versions have not been established.
+
+The [MOE forecast archive pilot](docs/data-sources/moe-forecast.md) and
+the [JMA numerical forecast investigation](docs/data-sources/jma-forecast.md)
+show that sampled archive responses can be retrieved and a public MSM
+GRIB2 example can be decoded locally. They do not establish the
+recoverability of the exact forecast versions available at past issuance
+times.
 
 ## Scientific evaluation
 
-A statistical model is of limited predictive interest
-if it cannot outperform a simpler reference model.
+The planned retrospective experiment will compare simple historical
+and seasonal references with conditional count models, initially including
+Poisson and negative binomial regression. The data must first be assembled
+under explicit quality, demographic and spatial aggregation policies.
 
-Candidate models will therefore be evaluated against
-historical and seasonal baselines using temporally
-ordered, out-of-sample observations.
+Training, validation and final evaluation periods will be defined
+chronologically before model selection. Because successive days and
+neighbouring prefectures may be dependent, the number of prefecture-day
+keys is not a measure of the number of independent observations.
 
-The evaluation will examine:
+Evaluation will use point prediction errors, proper probabilistic scoring
+rules, calibration, interval coverage and width, and diagnostics during
+high-demand periods and across prefectures. Model complexity will be
+justified by comparison with simpler alternatives, not assumed to be
+beneficial.
 
-- Point prediction accuracy.
-- Probabilistic scoring rules.
-- Prediction interval coverage and width.
-- Calibration of predictive distributions.
-- Performance during extreme heat events.
-- Differences in performance across prefectures.
-
-Particular attention will be paid to the distinction
-between retrospective estimation and operational
-forecasting.
-
-Explaining yesterday's emergency transport demand
-using yesterday's observed temperature is not
-equivalent to predicting tomorrow's demand using
-information available today.
-
-If historical meteorological forecasts cannot be
-obtained, the corresponding limitation will be
-reflected in the conclusions.
-
-Results that fail to support the initial hypotheses
-will be documented alongside those that do.
+No model has yet been fitted or evaluated. The retrospective experiment
+cannot establish causal effects or operational forecast skill.
 
 ## Software architecture
 
-The software architecture follows from the scientific
-problem and the constraints under which it is studied.
-
-The project must be executable on an ordinary
-workstation, without requiring paid cloud
-infrastructure or distributed computing.
-
-The backend adopts a modular monolithic architecture
-inspired by the ports and adapters approach.
-
-Data acquisition, scientific processing, statistical
-modelling, predictive inference and result presentation
-are separated to allow their respective assumptions
-and implementations to evolve independently.
+The project is designed to run on an ordinary workstation without paid
+cloud infrastructure. The proposed modular monolith separates acquisition,
+data processing, statistical modelling, inference and presentation.
+Python, Parquet and DuckDB are the initial technical choices; the latter
+two are design decisions rather than an implemented storage pipeline.
 
 ```mermaid
 flowchart TD
@@ -217,99 +178,66 @@ flowchart TD
     F --> G
 ```
 
-The preferred initial technical environment consists
-of Python, Parquet and DuckDB, with statistical
-computations performed locally.
+This is the intended architecture. At present, the implemented research
+utilities establish properties of institutional source data and preserve
+the evidence used to inform the design. They are separate from the
+future production components.
 
-The physical implementation will be refined once
-the actual source formats and data volumes are known.
+## Reproducibility and current status
 
-## Reproducibility
+Source files and their acquisition metadata are preserved locally with
+SHA-256 fingerprints. Raw resources and generated research artifacts remain
+outside Git. Their availability and permitted use cannot be inferred
+from the software's MIT licence.
 
-A result whose origin cannot be reconstructed is
-of limited scientific value.
+The investigative scripts, including the historical replay probes, are
+version-controlled. Replaying a preserved snapshot is distinct from
+downloading the resource again, since its provider may have revised it.
+The [replay instructions](scripts/research/replay/README.md) document the
+required inputs and environments.
 
-Original source resources will be preserved alongside
-their acquisition metadata and integrity checksums.
-
-Derived datasets, fitted models and evaluation reports
-will be associated with the relevant data versions,
-transformation configurations and software revisions.
-
-The objective is to make it possible to reconstruct
-the sequence of operations that led from an
-institutional source file to a statistical result.
-
-Source-specific usage and redistribution conditions
-will be documented. Acquired datasets and generated
-scientific artifacts are excluded from Git by default.
-
-## Technical and scientific documentation
-
-| Document | Scope |
-| --- | --- |
-| [Project Charter](docs/project-charter.md) | Research objectives and scope |
-| [System Requirements](docs/requirements.md) | Functional and non-functional requirements |
-| [Mathematical Framework](docs/mathematical-framework.md) | Statistical formulation |
-| [Functional Decomposition](docs/functional-decomposition.md) | Functional responsibilities and data flows |
-| [Domain Model](docs/domain-model.md) | Domain concepts, UML and mathematical invariants |
-| [Software Architecture](docs/architecture.md) | Architectural organisation and dependency rules |
-| [Data Contracts](docs/data-contracts.md) | Canonical schemas, integrity and temporal constraints |
-| [Scientific Validation Strategy](docs/validation-strategy.md) | Evaluation methodology and scoring rules |
-| [Architecture Decision Records](docs/adr/README.md) | Rationale and consequences of architectural decisions |
-| [Initial Design Review](docs/design-review.md) | Design consistency and unresolved feasibility questions |
-| [Institutional Data Source Investigation](docs/data-sources/README.md) | Empirical assessment of institutional datasets |
-| [FDMA Source Investigation](docs/data-sources/fdma.md) | Emergency transport data, historical schemas and validation findings |
-| [FDMA Source Anomaly Register](docs/data-sources/fdma-source-anomalies.md) | Historical source irregularities and documented exceptions |
-| [FDMA Data Quality Policy](docs/data-sources/fdma-data-quality-policy.md) | Reconstruction rules, provenance and analytical eligibility |
-| [FDMA Historical Information Availability](docs/data-sources/fdma-information-availability.md) | Statistical revisions, publication granularity and historical information availability |
-
-## Development status
-
-The initial mathematical framework, system requirements,
-software architecture and scientific evaluation
-protocol have been defined.
-
-The Python development environment and cross-platform
-continuous integration pipeline are established.
-
-The historical FDMA outcome audit has been completed.
-
-The nineteen annual workbooks contain 120,262 admissible reported daily prefecture-level observations, representing approximately 1.16 million recorded emergency transports.
-
-The period 2015-2026 provides twelve consecutive collection seasons with complete reported target coverage.
-
-Historical anomalies have been investigated, and explicit policies have been established to distinguish reported information from deterministic reconstruction and unresolved missingness.
-
-A comparison of four preliminary weekly publications with archived
-observations establishes that 134 of the 188 prefecture-week counts
-examined were subsequently revised.
-
-The cumulative absolute revision represents 2.09% of the
-preliminary transport volume.
-
-The historical availability of recent daily prefecture-level
-transport counts has not been established. These counts are
-therefore excluded from the initial operational predictive inputs.
-
-The next investigation concerns the availability, quality and
-integration of historical meteorological observations.
-
-Data integration, statistical estimation and predictive evaluation have not yet been completed.
+The Phase 2 investigation supports proceeding conditionally to retrospective
+dataset construction. The local review-remediation run passed 584 tests
+and 26 subtests, strict Mypy checks over 81 source files, Ruff and formatting
+checks. All 390 local raw and artifact fingerprints were preserved during
+the final FDMA replay. The 52% measured test coverage includes historical
+research scripts, and is not a measure of scientific validity or of
+production readiness.
 
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 0 | Environment setup | Complete |
 | 1 | Requirements and system design | Complete |
-| 2 | Data source investigation | In progress |
-| 3 | Data engineering | Planned |
+| 2 | Data source investigation | Investigation complete; conditional feasibility |
+| 3 | Data engineering | Planned; subject to dataset acceptance gates |
 | 4 | Exploratory data analysis | Planned |
 | 5 | Statistical modelling | Planned |
 | 6 | Model evaluation | Planned |
-| 7 | Backend development | Planned |
-| 8 | Frontend development | Planned |
-| 9 | Integration and DevOps | Planned |
-| 10 | Research and software release | Planned |
+| 7-10 | Application, integration and release | Planned |
+
+The [Phase 2 feasibility decision](docs/phase2-feasibility.md) records
+the remaining requirements for retrospective and operational experiments.
+No independently verified operational readiness, medical usefulness
+or predictive performance is claimed.
+
+## Documentation
+
+| Document | Scope |
+| --- | --- |
+| [Phase 2 feasibility decision](docs/phase2-feasibility.md) | Findings, evidence and restrictions on further development |
+| [Source investigation index](docs/data-sources/README.md) | Institutional source documentation and research tools |
+| [Source usage and publication boundaries](docs/data-sources/source-usage.md) | Conditions to examine before expanded use or redistribution |
+| [Project charter](docs/project-charter.md) | Research objectives and scope |
+| [System requirements](docs/requirements.md) | Functional and non-functional requirements |
+| [Mathematical framework](docs/mathematical-framework.md) | Statistical formulation |
+| [Scientific validation strategy](docs/validation-strategy.md) | Evaluation methodology |
+| [Functional decomposition](docs/functional-decomposition.md) | Responsibilities and data flows |
+| [Domain model](docs/domain-model.md) | Domain concepts and invariants |
+| [Software architecture](docs/architecture.md) | Architecture and dependency rules |
+| [Data contracts](docs/data-contracts.md) | Canonical schemas, integrity and temporal constraints |
+| [Architecture decision records](docs/adr/README.md) | Architectural decisions and consequences |
+| [Design review](docs/design-review.md) | Design consistency and empirical follow-up |
+| [Contributing](CONTRIBUTING.md) | Development workflow, quality checks and type-checking exclusions |
 
 ## Development setup
 
@@ -338,17 +266,17 @@ Or on Linux:
 source .venv/bin/activate
 ```
 
-Install the project and development dependencies:
+Install the project, development and research dependencies:
 
 ```bash
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,research]"
 ```
 
 Run the automated quality checks:
 
 ```bash
 python -m pip check
-python -m pytest
+python -m pytest --cov --cov-report=term-missing
 python -m ruff check .
 python -m ruff format --check .
 python -m mypy

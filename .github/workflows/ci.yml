@@ -60,7 +60,7 @@ jobs:
         run: python -m mypy
 
       - name: Run tests
-        run: python -m pytest --cov=japan_heatshield --cov-report=term-missing
+        run: python -m pytest --cov --cov-report=term-missing
 
       - name: Build Python distributions
         run: python -m build

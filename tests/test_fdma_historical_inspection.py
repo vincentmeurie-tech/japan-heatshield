@@ -206,11 +206,14 @@ def test_cli_full_synthetic_archive_reports_baseline_failure(tmp_path: Path) -> 
             sheet.append(observation(datetime(year, month, 1), 1, family=family))
         workbook.save(tmp_path / audit.annual_filename(year))
         workbook.close()
+    original = tmp_path / "historical-validation-report.json"
+    original.write_bytes(b'{"preserved": true}')
     command = [sys.executable, str(Path(audit.__file__).resolve()), "--root", str(tmp_path)]
     result = subprocess.run(command, capture_output=True, text=True, check=False)
     assert result.returncode == 1, result.stderr
+    assert original.read_bytes() == b'{"preserved": true}'
     report = json.loads(
-        (tmp_path / "historical-validation-report.json").read_text(encoding="utf-8")
+        (tmp_path / "historical-validation-report.failed.json").read_text(encoding="utf-8")
     )
     assert len(report["worksheets"]) == 85
     assert sum(year["expected"] for year in report["annual"].values()) == 122153
@@ -238,3 +241,23 @@ def test_matching_baseline_is_accepted(tmp_path: Path, monkeypatch: pytest.Monke
     assert report["reference_matches_baseline"]
     changed = audit.summarize([result], {2024: "changed"}, audit.REFERENCE_HASH)
     assert changed["baseline_failures"] == [2024]
+
+
+def test_cli_preserves_existing_successful_report(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(audit, "BASELINES", {})
+    report = audit.summarize([], {}, audit.REFERENCE_HASH)
+    monkeypatch.setattr(audit, "inspect_archive", lambda root: report)
+    monkeypatch.setattr(sys, "argv", ["inspect_fdma", "--root", str(tmp_path)])
+    destination = tmp_path / "historical-validation-report.json"
+    original = json.dumps(report, ensure_ascii=False).encode("utf-8")
+    destination.write_bytes(original)
+
+    audit.main()
+    assert destination.read_bytes() == original
+
+    report["reference_sha256"] = "different"
+    with pytest.raises(ValueError, match="Existing report differs"):
+        audit.main()
+    assert destination.read_bytes() == original

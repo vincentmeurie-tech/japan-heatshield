@@ -698,6 +698,12 @@ The historical validator generates a structured report at:
 
 `data/raw/fdma/historical-validation-report.json`
 
+A baseline failure is published separately as
+`data/raw/fdma/historical-validation-report.failed.json`. Existing reports are
+reused without rewriting only if the parsed content matches; a differing existing
+report causes the command to fail. The original successful audit is never replaced
+by a failed run.
+
 The report contains annual and monthly validation results, source fingerprints, missing observation keys, reconciliation findings and non-regression controls.
 
 Successful execution of the validator does not constitute dataset acceptance.

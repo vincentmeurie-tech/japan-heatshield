@@ -158,13 +158,14 @@ this one example must not be used indiscriminately for other encodings.
 
 ## 5. Evidence and reproducibility
 
-Two exploratory probes, delivered separately from the project source,
-were executed offline on the pinned example. The first uses ecCodes and
+Two exploratory probes were executed offline on the pinned example. The first uses ecCodes and
 independent envelope counting; the second uses the Python standard
 library for raw fixed-surface, interval and humidity packing inspection.
-The original probe files are retained in the investigation closure
-bundle for replay; they are sample-specific diagnostics rather than
-production parsers or part of the project's automated test suite.
+The probes are now version-controlled under
+[research replay](../../scripts/research/replay/README.md). Their synthetic
+checks run in the automated test suite; full sample replay requires the
+preserved resources and the documented decoder environment. They remain
+sample-specific diagnostics rather than production parsers.
 The closure verifies the fingerprints and preserves the original
 reports without rewriting them.
 

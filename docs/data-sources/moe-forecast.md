@@ -177,9 +177,12 @@ and their metadata sidecars:
 
 The report is written to
 `artifacts/research/moe/wbgt/forecast/pilot/forecast-profile.json`.
-Both data and sidecar fingerprints are checked against the pinned
-snapshot. The reader also verifies the request's station and origin scope
-and rejects duplicate keys, invalid timestamps and inconsistent envelopes.
+Both data and sidecar fingerprints must match the pinned snapshot. A
+different acquisition sidecar cannot reproduce the original snapshot,
+even when the raw response is unchanged. The reader rejects duplicate
+JSON object keys and non-finite numbers, verifies the request's station
+and origin scope, and rejects duplicate observation keys, invalid
+timestamps and inconsistent envelopes.
 The report is not rewritten if its bytes are unchanged; conflicting
 publication is rejected.
 

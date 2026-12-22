@@ -1,6 +1,5 @@
 """Profile preserved MOE WBGT samples without network access or imputation."""
 
-import json
 from datetime import datetime, timedelta
 from hashlib import sha256
 from pathlib import Path
@@ -9,7 +8,7 @@ from urllib.parse import urlparse
 
 from scripts.research.moe_wbgt_resources import RESOURCE_PINS
 from scripts.research.moe_wbgt_rules import parse_response, parse_station_master, summarize_survey
-from scripts.research.research_io import json_bytes, write_new
+from scripts.research.research_io import json_bytes, strict_json_loads, write_new
 
 ROOT = Path("data/raw/moe/wbgt")
 OUTPUT = Path("artifacts/research/moe/wbgt/pilot/survey-profile.json")
@@ -34,7 +33,9 @@ def read_source(
     fingerprint, metadata_hash = sha256(raw).hexdigest(), sha256(sidecar).hexdigest()
     if fingerprint != pins[0]:
         raise ValueError(f"Unexpected raw fingerprint: {relative}")
-    parsed = json.loads(sidecar.decode("utf-8-sig"))
+    if metadata_hash != pins[1]:
+        raise ValueError(f"Unexpected metadata fingerprint: {relative}")
+    parsed = strict_json_loads(sidecar.decode("utf-8-sig"))
     if not isinstance(parsed, dict):
         raise ValueError("Invalid metadata envelope")
     metadata = cast(dict[str, object], parsed)

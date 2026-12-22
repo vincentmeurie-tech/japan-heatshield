@@ -19,20 +19,20 @@ The purpose of this investigation is to establish that foundation before constru
 | Institution | Statistical contribution | Investigation |
 |---|---|---|
 | Fire and Disaster Management Agency (FDMA) | Heat-related emergency transport counts | Historical audit and information availability investigation completed |
-| Japan Meteorological Agency (JMA) | Meteorological observations | National acquisition, normalization, historical association and descriptive prefectural indicator investigation completed; population exposure weighting under investigation |
-| Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | Historical mesh pilots and prefectural demographic profile completed; point-in-time eligibility and geographical compatibility under investigation |
-| Ministry of the Environment (MOE) | Wet Bulb Globe Temperature observations | Historical survey pilot completed; historical station compatibility, coverage and availability under investigation |
+| Japan Meteorological Agency (JMA) | Meteorological observations | National acquisition, normalization, historical association and descriptive prefectural indicator investigation completed; Tokyo population exposure weighting pilot completed; national representativeness unresolved |
+| Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | Historical mesh pilots and prefectural demographic profile completed; point-in-time eligibility and national historical geographical compatibility unresolved |
+| Ministry of the Environment (MOE) | Wet Bulb Globe Temperature observations | Historical survey pilot completed; historical station compatibility, national coverage and point-in-time availability unresolved |
 | Meteorological forecast archives | Historically available forecast information | MOE forecast archive and public JMA MSM decoding pilots completed; operational historical availability unresolved |
 
 The FDMA investigation takes precedence because it concerns the quantity the project seeks to explain and predict.
 
 If emergency medical demand cannot be observed at the proposed resolution, there is little reason to develop a meteorological integration pipeline on the assumption that it can.
 
-The other sources will be investigated once the outcome's usable observation domain has been established.
+The other investigations use the audited outcome domain as the reference for cross-source support. The resulting evidence does not establish eligibility for every intended experiment.
 
 ## 3. What has been established?
 
-Nineteen annual FDMA workbooks have been acquired and examined.
+Nineteen annual FDMA workbooks have been acquired and examined for their actual collection seasons, not complete calendar years.
 
 Their 85 monthly worksheets contain three physical schema families and 120,262 admissible reported transport counts.
 
@@ -46,17 +46,17 @@ The period 2015-2026 provides twelve consecutive collection seasons with complet
 
 This establishes the existence of a daily prefecture-level outcome suitable for further research.
 
-Historical information availability, compatibility with meteorological and demographic observations, and predictive performance remain to be established.
+Retrospective compatibility has subsequently been quantified through the cross-source audit below. Exact historical information availability and predictive performance remain unestablished.
 
 The investigation of historical information availability establishes that preliminary and archived FDMA counts are not generally interchangeable.
 
-The initial operational forecasting model will exclude recent daily transport counts as predictive inputs unless their historical availability can be demonstrated.
+Any future operational experiment must exclude recent daily transport counts as predictive inputs unless the relevant historical versions can be demonstrated to have been available at issuance.
 
 The investigation of JMA reference resources establishes that the properties of meteorological stations have changed substantially over the historical study period.
 
 The AMeDAS historical reference contains 8,755 metadata versions associated with 1,868 distinct station identifiers. The surface observatory reference contains 3,054 metadata versions associated with 168 identifiers.
 
-A station's contemporary properties cannot consequently be assumed to describe the conditions under which its historical measurements were obtained. The thermometer may have moved even if its administrative identifier has remained comfortably in place.
+A current station record cannot substitute for its historical metadata: a persistent administrative identifier does not establish a persistent observation location or measurement method.
 
 The reference investigation also establishes substantial geographical and temporal differences in documented measurement capabilities, particularly for humidity.
 
@@ -88,7 +88,7 @@ The national normalisation has subsequently reproduced the numerical results of 
 
 The resulting intermediate resource contains 538,935 unique station-day records, preserving the original meteorological values, element-specific quality information, homogeneity numbers and source cell references.
 
-The historical meteorological dataset now contains 538,935 station-day observations associated with 699 historical station configurations across the 47 prefectures. Nine observed homogeneity transition windows have been reconciled with documented institutional events. This establishes the documentary coherence of the selected network, not its representativeness of population exposure.
+The associated research intermediate contains 538,935 station-day observations associated with 699 historical station configurations across the 47 prefectures. Nine observed homogeneity transition windows have been reconciled with documented institutional events. This establishes the documentary coherence of the selected network, not its representativeness of population exposure.
 
 Descriptive prefectural aggregation now covers 163,419 expected prefecture-days. Within the FDMA collection calendar, 122,059 of 122,153 prefecture-days have at least one station satisfying the primary joint quality policy. The corresponding figure under the sensitivity policy is 122,131. These results establish numerical availability, not the representativeness of the selected stations. The maximum observed effect of removing one eligible station reaches 7.17 degrees Celsius for daily minimum temperature.
 
@@ -100,7 +100,7 @@ The pilot preserves these distinctions, reproduces the separate population total
 
 The historical pilot has interpreted four census vintages within primary grid square 5339. Published total population increased from 27.61 million in 2005 to 30.22 million in 2020. Of 4,790 distinct reported mesh codes, 4,637 occur in all four vintages. The selected 2005 and 2010 tables contain no age counts.
 
-The institutional publication dates establish a distinction between the census reference date and the availability of grid statistics, but do not establish the release chronology of the exact archived versions. The paired 2020 population tables in JGD2000 and JGD2011 exhibit differences on 2,774 of 4,691 common mesh codes in primary square 5339, despite a difference of only six persons in the reported total. The examined Tokyo administrative archive declares JGD2011. The subsequent territorial pilot validates the 6,173 source polygons and compares both JGD2011 population scopes against the Tokyo boundary. All 1,205 fully covered common meshes reconcile exactly; the sum of absolute population differences on the 242 partially intersecting common meshes is 576,972. Historical geographical compatibility remains under investigation.
+The institutional publication dates establish a distinction between the census reference date and the availability of grid statistics, but do not establish the release chronology of the exact archived versions. The paired 2020 population tables in JGD2000 and JGD2011 exhibit differences on 2,774 of 4,691 common mesh codes in primary square 5339, despite a difference of only six persons in the reported total. The examined Tokyo administrative archive declares JGD2011. The subsequent territorial pilot validates the 6,173 source polygons and compares both JGD2011 population scopes against the Tokyo boundary. All 1,205 fully covered common meshes reconcile exactly; the sum of absolute population differences on the 242 partially intersecting common meshes is 576,972. The Tokyo comparison does not establish historical geographical compatibility nationally.
 
 The Tokyo 2020 population-weighted pilot assigns 99.826% of the reported population to one of the six selected stations. On days with full assigned-population support, the difference between the weighted and equal-weight daily maximum temperature indicators reaches 8.9021 C. The primary quality policy provides full assigned-population coverage on 175 of 183 dates, compared with 180 under the sensitivity policy. These are retrospective estimator comparisons, not evidence of forecasting performance. The separate prefectural population investigation now covers all 47 prefectures from 2006 to 2025. Summed reported population aged 65 or above increased from 26.61 million to 36.14 million, while total population declined from 127.77 million to 122.97 million. All 940 annual observations satisfy the stated rounding compatibility bound. Differences between annual and revised series establish that demographic vintage must be preserved; exact historical availability remains unestablished.
 
@@ -131,7 +131,7 @@ The cross-source audit establishes 120,170 common FDMA target and JMA primary-qu
 | [Source usage and publication boundaries](source-usage.md) | General institutional policies, restrictions and publication controls |
 | [Phase 2 feasibility decision](../phase2-feasibility.md) | Consolidated findings, final local audit and conditional scope of Phase 3 |
 
-Further source investigations will be added as their empirical basis becomes available.
+The remaining source investigations are conditional on the intended analytical experiment and its information requirements.
 
 ## 5. Investigation tools
 
@@ -184,6 +184,7 @@ The research scripts are maintained separately from the production package.
 | `scripts/research/moe_forecast_rules.py` | Forecast record interpretation, support and overlap diagnostics |
 | `scripts/research/profile_moe_forecast.py` | Offline forecast archive profiling and immutable publication |
 | `scripts/research/research_io.py` | Shared deterministic JSON serialization and exclusive resource creation |
+| [Research replay](../../scripts/research/replay/README.md) | Standalone joint-support, public MSM sample and local audit probes |
 
 These tools serve to establish the properties that the future production components will need to accommodate.
 
@@ -193,7 +194,7 @@ Original institutional resources remain outside the Git repository.
 
 ## 6. Criteria for proceeding to data engineering
 
-A source will be considered suitable for integration when its statistical meaning, geographical identity, temporal resolution, observation coverage and conditions of use have been established to the extent required by the intended research.
+A source may be accepted for a defined analytical use when its statistical meaning, geographical identity, temporal resolution, observation coverage and conditions of use have been established to the extent required by the intended research.
 
 Remaining uncertainties must be documented rather than replaced by assumptions of completeness.
 
@@ -207,4 +208,4 @@ For operational forecasting, a further condition applies: the information used b
 
 The two conditions are not interchangeable.
 
-The final feasibility assessment will determine which parts of the proposed research can be supported by the available sources and which require changes to the initial design.
+The [Phase 2 feasibility decision](../phase2-feasibility.md) supports proceeding conditionally to retrospective dataset construction. It does not accept a feature dataset, establish operational historical information eligibility or resolve the conditions of expanded use and redistribution.

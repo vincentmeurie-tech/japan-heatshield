@@ -1379,3 +1379,36 @@ Phase 3 and the scope of permissible interpretation. The phase
 branch remains subject to final pull-request review and CI before
 integration into main. Independent pre-publication assessment
 remains a separate decision.
+
+
+## 28. Phase 2 review remediation
+
+The review distinguished the research evidence from the software that
+generated it. Standalone acquisition and inspection probes were
+version-controlled with replay instructions and synthetic checks.
+Original C9-C11 report fingerprints were retained. Stricter MOE JSON
+parsing and sidecar provenance checks reproduced both original MOE
+pilot reports without changing their bytes.
+
+The package no longer prints its version at import. The FDMA historical
+audit preserves an existing matching report and publishes a failed
+baseline audit separately rather than replacing successful evidence.
+Development and CI coverage now include research scripts, and the
+strict type-checking scope was extended with documented historical
+exceptions. The observed Windows environment is recorded separately
+from the portable dependency declarations.
+
+The local C12c run passed 584 tests and 26 subtests and reported no
+Mypy issues in 81 source files. The combined instruction and branch
+coverage was 52%. The FDMA audit was reproduced and all 390 local raw
+and artifact fingerprints were unchanged. Some historical executable
+paths remain uninstrumented or lack automated tests; this is a
+documented engineering limitation, not a change to the scientific
+feasibility decision.
+
+The original audit measurements in Section 27 remain historical
+evidence. The updated [feasibility decision](phase2-feasibility.md)
+distinguishes them from the subsequent remediation checks. Final
+integration requires applicable remote CI and review. Pre-publication
+assessment is separate and no result in this review establishes
+predictive performance, operational readiness or a completed dataset.
