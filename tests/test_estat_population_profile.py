@@ -266,3 +266,13 @@ def test_invalid_population_preserves_source_line() -> None:
     row[4] = "1"
     with pytest.raises(ValueError, match="line 3: Population by sex does not reconcile"):
         profile(archive_bytes(table_bytes((tuple(row),))))
+
+
+def test_malformed_csv() -> None:
+    with pytest.raises(ValueError, match="Invalid population CSV at line 1"):
+        profile(archive_bytes(b'"unterminated'))
+
+
+def test_multiline_record() -> None:
+    with pytest.raises(ValueError, match="Multiline population record at line 1"):
+        profile(archive_bytes(b'"first\nsecond",x\n'))
