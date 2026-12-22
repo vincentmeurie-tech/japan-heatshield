@@ -20,7 +20,7 @@ The purpose of this investigation is to establish that foundation before constru
 |---|---|---|
 | Fire and Disaster Management Agency (FDMA) | Heat-related emergency transport counts | Historical audit and information availability investigation completed |
 | Japan Meteorological Agency (JMA) | Meteorological observations | National acquisition, normalization, historical association and descriptive prefectural indicator investigation completed; population exposure weighting under investigation |
-| Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | Historical population pilot interpretation and comparison completed; publication chronology and geographical compatibility under investigation |
+| Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | Historical mesh pilots and prefectural demographic profile completed; point-in-time eligibility and geographical compatibility under investigation |
 | Ministry of the Environment (MOE) | Wet Bulb Globe Temperature observations | Pending |
 | Meteorological forecast archives | Historically available forecast information | Pending |
 
@@ -102,7 +102,7 @@ The historical pilot has interpreted four census vintages within primary grid sq
 
 The institutional publication dates establish a distinction between the census reference date and the availability of grid statistics, but do not establish the release chronology of the exact archived versions. The paired 2020 population tables in JGD2000 and JGD2011 exhibit differences on 2,774 of 4,691 common mesh codes in primary square 5339, despite a difference of only six persons in the reported total. The examined Tokyo administrative archive declares JGD2011. The subsequent territorial pilot validates the 6,173 source polygons and compares both JGD2011 population scopes against the Tokyo boundary. All 1,205 fully covered common meshes reconcile exactly; the sum of absolute population differences on the 242 partially intersecting common meshes is 576,972. Historical geographical compatibility remains under investigation.
 
-The Tokyo 2020 population-weighted pilot assigns 99.826% of the reported population to one of the six selected stations. On days with full assigned-population support, the difference between the weighted and equal-weight daily maximum temperature indicators reaches 8.9021 C. The primary quality policy provides full assigned-population coverage on 175 of 183 dates, compared with 180 under the sensitivity policy. These are retrospective estimator comparisons, not evidence of forecasting performance. The next demographic investigation concerns prefectural population denominators and age composition.
+The Tokyo 2020 population-weighted pilot assigns 99.826% of the reported population to one of the six selected stations. On days with full assigned-population support, the difference between the weighted and equal-weight daily maximum temperature indicators reaches 8.9021 C. The primary quality policy provides full assigned-population coverage on 175 of 183 dates, compared with 180 under the sensitivity policy. These are retrospective estimator comparisons, not evidence of forecasting performance. The separate prefectural population investigation now covers all 47 prefectures from 2006 to 2025. Summed reported population aged 65 or above increased from 26.61 million to 36.14 million, while total population declined from 127.77 million to 122.97 million. All 940 annual observations satisfy the stated rounding compatibility bound. Differences between annual and revised series establish that demographic vintage must be preserved; exact historical availability remains unestablished.
 
 ## 4. Investigation documents
 
@@ -115,7 +115,7 @@ The Tokyo 2020 population-weighted pilot assigns 99.826% of the reported populat
 | [JMA source investigation](jma.md) | Historical station references, pilot observation normalization, geographical reconciliation and integration constraints |
 | [JMA source anomaly register](jma-source-anomalies.md) | Historical metadata irregularities, source representation differences and unresolved findings |
 | [JMA data quality policy](jma-data-quality-policy.md) | Measurement quality, statistical homogeneity and proposed analytical eligibility policies |
-| [e-Stat demographic source investigation](estat.md) | Historical population mesh pilots, dissemination scopes, confidentiality, provenance, publication chronology and remaining feasibility questions |
+| [e-Stat demographic source investigation](estat.md) | Historical population mesh pilots, prefectural demographic profiles, dissemination scopes, confidentiality, provenance and publication chronology |
 
 
 Further source investigations will be added as their empirical basis becomes available.
@@ -161,6 +161,9 @@ The research scripts are maintained separately from the production package.
 | `scripts/research/run_estat_population_profile.py` | Offline resource verification, provenance preservation and separate pilot, historical, geodetic and territorial reports |
 | `scripts/research/jma_population_exposure_rules.py` | Conditional nearest-station population weights, spatial sensitivity and daily population support |
 | `scripts/research/profile_jma_population_exposure.py` | Retrospective Tokyo population-weighted indicator investigation under two joint quality policies |
+| `scripts/research/estat_prefecture_population_rules.py` | Population units, age aggregation and rounding compatibility |
+| `scripts/research/estat_prefecture_resources.py` | Fingerprints of the 38 observed demographic workbooks |
+| `scripts/research/profile_estat_prefecture_population.py` | Offline prefectural demographic profiling, vintage comparison and provenance verification |
 | `scripts/research/research_io.py` | Shared deterministic JSON serialization and exclusive resource creation |
 
 These tools serve to establish the properties that the future production components will need to accommodate.

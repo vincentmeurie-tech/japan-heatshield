@@ -1155,3 +1155,38 @@ prefectural population denominators and age composition rather
 than the national deployment of this experimental estimator.
 
 See the [population-weighted pilot](data-sources/estat.md#12-how-many-inhabitants-does-a-thermometer-represent).
+
+
+## 22. Empirical follow-up: Prefectural population and publication vintage
+
+The prefectural investigation establishes complete annual
+geographical support for the 47 prefectures over 2006-2025.
+All 940 annual records satisfy the applicable compatibility
+bound for independently rounded age counts. The largest observed
+age residual is three thousand persons. The original source unit
+therefore belongs to the demographic contract's interpretation;
+conversion to persons cannot be understood as recovery of exact
+individual counts.
+
+The summed population aged 65 or above increased by approximately
+35.8% between 2006 and 2025, while the total declined by approximately
+3.8%. These quantities motivate the investigation of time-varying
+demographic features, but do not establish their predictive utility.
+
+The historical comparison retains the different table and sheet
+vintages. For 2009 the sum of prefectural totals in historical
+Table 5 exceeds that of Table 10 by 522,000 persons. For 2019,
+Table 10 exceeds the annual publication by 388,000 persons,
+with differences on 44 prefectural totals. These are differences
+between statistical representations, not demographic events.
+
+FQ-005 is partially resolved for retrospective prefectural
+population and age composition. FQ-006 remains open for operational
+eligibility of the exact historical versions. The reference date,
+documented publication date and established availability timestamp
+must remain distinct. No interpolation, within-year denominator
+allocation or demographic feature selection is accepted here.
+DC-006 remains prefectural and unchanged; FQ-004 remains open for
+the representativeness of population-informed weather indicators.
+
+See the [prefectural demographic investigation](data-sources/estat.md#13-a-prefectural-denominator-is-not-a-census-mesh).

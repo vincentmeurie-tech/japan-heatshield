@@ -912,3 +912,188 @@ reuse of the 2020 census, or operational forecasting. A prefectural
 demographic profile for the analytical outcome domain still requires
 a separate source investigation. The choice of meteorological
 estimator remains subject to scientific evaluation.
+
+
+## 13. A prefectural denominator is not a census mesh
+
+The emergency transport outcome is observed at prefectural level.
+A prefectural population denominator and its age composition can
+therefore be investigated without allocating inhabitants to weather
+stations or reconciling individual grid squares.
+
+The examined corpus comprises 38 workbooks and seven documentary
+resources, preserved with their acquisition metadata. It describes
+all 47 prefectures at the annual reference date of 1 October from
+2006 to 2025. The historical compilation separately covers 2000 to
+2020.
+
+### 13.1. The precision of an inhabitant
+
+The workbooks report population in thousands of persons. Let
+$P_{p,y}$ denote the published total for prefecture $p$ and reference
+year $y$, in that unit, and let $A_{p,y}^{(j)}$ denote the published
+counts for mutually exclusive age classes. The residual
+
+$$
+r_{p,y} = P_{p,y} - \sum_{j=1}^{k} A_{p,y}^{(j)}
+$$
+
+is retained rather than allocated to one of the classes. If the
+total and each of the $k$ disjoint counts were independently rounded
+to the nearest thousand, an exhaustive partition would satisfy
+
+$$
+2|r_{p,y}| \leq k+1.
+$$
+
+This is a compatibility check under the stated rounding assumption,
+not a demonstration of the source's rounding mechanism. A value
+reported in thousands does not acquire three additional significant
+digits merely because a computer multiplies it by a thousand.
+
+The annual tables provide either three broad age categories or
+eighteen five-year categories, ending in an open-ended 85+ group.
+The latter are aggregated into 0-14, 15-64, 65+ and 75+. The last
+category is a subset of 65+, not a fourth disjoint class. The
+historical five-year tables end in an 80+ group through 2006.
+
+Of the 940 annual prefecture-year observations, 401 have a nonzero
+age residual; none lies outside the applicable rounding bound.
+The largest observed absolute residual is three thousand persons.
+The implementation therefore neither demands exact reconciliation
+of rounded counts nor silently manufactures it.
+
+### 13.2. A smaller and older population
+
+Summing the 47 reported prefectural counts gives the following
+orders of magnitude. The sums are not substituted for the separate
+published national totals.
+
+| Reference year | Total (thousand persons) | Age 65+ (thousand persons) | Age 65+ share |
+|---|---:|---:|---:|
+| 2006 | 127,771 | 26,605 | 20.82% |
+| 2010 | 128,054 | 29,484 | 23.02% |
+| 2015 | 127,094 | 33,877 | 26.66% |
+| 2020 | 126,146 | 36,022 | 28.56% |
+| 2025 | 122,973 | 36,139 | 29.39% |
+
+The total declined by approximately 3.8% between the two endpoints,
+while the reported population aged 65 or above increased by 35.8%.
+Its share rose by approximately 8.6 percentage points. A static
+demographic denominator would conceal this change before the
+meteorological variables had even entered the calculation.
+
+These counts describe age composition, not age-specific exposure
+or individual vulnerability. They establish neither an age effect
+on emergency demand nor a causal relationship with temperature.
+
+### 13.3. Which publication?
+
+The historical compilation contains separate tables for prefectural
+totals (Table 5), five-year age classes (Table 9), and broad age
+classes (Table 10). Their physical structure and statistical vintage
+are retained separately. The two sheet periods in Table 10 overlap
+in 2015; both observations are preserved. In total the audit retains
+1,034 prefecture-year-period records from Table 10 and 987 from
+Table 9. These counts must not be added to the 940 annual observations
+as if they constituted distinct populations.
+
+For each prefecture and comparable year, the report records the
+difference between the total stated in Table 5 and that in Table 10.
+The signed aggregate and the largest absolute prefectural difference
+are distinct quantities.
+
+| Reference year | Prefectures with different totals | Table 5 minus Table 10, sum (thousand persons) | Largest absolute prefectural difference (thousand persons) |
+|---|---:|---:|---:|
+| 2007 | 39 | 265 | 90 |
+| 2009 | 44 | 522 | 180 |
+| 2014 | 44 | 156 | 13 |
+| 2020 | 0 | 0 | 0 |
+
+For 2009, the annual publication and historical Table 10 agree on
+all 47 reported prefectural totals and 65+ counts. Table 5 does
+not agree with Table 10 on 44 totals. The pattern of agreement is different for 2019: historical Tables 5
+and 10 agree on every total, but Table 10 and the annual publication
+differ on 44 totals, with a signed aggregate difference of 388
+thousand persons (Table 10 less annual series). The latter also
+differ in 65+ counts for 41 prefectures.
+
+The source notes identify intercensal adjustments and the
+allocation of unknown age in census-derived series. Neither the
+notes nor numerical agreement alone establishes the history of
+every archived observation. In particular, census age groups formed
+by summing rounded five-year counts need not equal directly
+published broad groups. In 2020, the two annual and historical
+representations agree on every prefectural total but differ on
+23 reported 65+ counts.
+
+A year and a prefecture code are consequently insufficient as
+identifiers for a demographic observation. Its source, table,
+worksheet, publication vintage and population definition belong
+to the observation's lineage.
+
+### 13.4. Reference date is not information availability
+
+The annual profile retains the documented publication date where
+the examined references support one. The 2010 date is left null
+because the examined chronology and catalogue disagree. The
+availability timestamp of the exact archived resource remains
+null in every case. The acquisitions made for this investigation
+do not establish what a forecaster could have known in the past.
+
+For a forecast issued at time $t$, an eligible population version
+$v$ must satisfy an independently established condition
+
+$$
+\operatorname{available\_at}(v) \leq t.
+$$
+
+An unknown availability timestamp cannot establish that condition.
+The annual resource with reference date 1 October must not
+automatically be assigned to the preceding summer. Nor may the
+revised series be substituted retrospectively and then described as
+information that would have been available in real time.
+
+No operational denominator selection rule is accepted at this
+checkpoint. Retrospective demographic coverage and point-in-time
+eligibility remain separate questions.
+
+### 13.5. Reproduction
+
+The source inventory in [estat-prefecture-resources.json](estat-prefecture-resources.json)
+records the relative filenames, institutional acquisition URLs and
+SHA-256 fingerprints of the 45 resources examined. Acquisition
+of pilot resources is performed with PowerShell (for example
+`Invoke-WebRequest -UseBasicParsing -Uri $url -OutFile $temporaryPath`),
+verifying the digest before publishing the local resource and
+preserving the acquisition sidecar. A newly retrieved version must
+not silently replace the observed source. The raw files and their
+sidecars reside under `data/raw/estat/prefecture-population`.
+
+The offline profiler is invoked from the repository root:
+
+```powershell
+python -m scripts.research.profile_estat_prefecture_population
+```
+
+It verifies the pinned workbook fingerprints and the recorded
+resource digests, preserves the acquisition metadata, and publishes
+
+`artifacts/research/estat/prefecture-population/population-profile.json`.
+
+The report generated from the examined resources has SHA-256
+
+`f309cefa6c761e3ad19e996e386617f589917ab92d5ddc72035e1a6e0a4c04b8`.
+
+An independent empirical check reproduces the observation counts
+and selected published values. Repeating the profile leaves the
+report, five previous reports and raw resources unchanged. A new
+acquisition with different acquisition timestamps may produce a
+different report fingerprint even when the source bytes agree.
+
+At this checkpoint all 554 repository tests passed, including 17
+new demographic tests, with dependency, lint, formatting and
+strict static type checks also successful. The profile establishes
+prefectural demographic coverage for retrospective investigation.
+It establishes neither historical operational availability nor
+an accepted production demographic feature.
