@@ -22,11 +22,13 @@ dev = [
     "pytest-cov>=6.0",
     "ruff>=0.11",
     "mypy>=1.15",
+    "types-shapely>=2.1,<2.2",
     "build>=1.2",
 ]
 
 research = [
     "openpyxl>=3.1.5,<4",
+    "shapely==2.1.2",
 ]
 
 [tool.setuptools.packages.find]

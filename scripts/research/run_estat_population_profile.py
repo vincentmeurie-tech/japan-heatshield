@@ -483,6 +483,76 @@ def run_datum_profile(root: Path) -> Path:
     )
 
 
+TERRITORIAL_OUTPUT = Path("artifacts/research/estat/mesh/2020/pilot/territorial-support.json")
+MLIT_RESOURCE = SourceResource(
+    Path("data/raw/mlit/n03/2020/pilot/N03-20200101_13_GML.zip"),
+    "d3a6a011550c0b035e7f6cb55e5b3c09db8d00eb659f4537f8e9f0ba352009f1",
+)
+MLIT_MEMBER = "N03-20_13_200101.geojson"
+
+
+def run_territorial_profile(root: Path) -> Path:
+    """Compare the two JGD2011 dissemination scopes against the Tokyo boundary."""
+    from scripts.research.mlit_territorial_rules import (
+        classify_mesh,
+        compare_support,
+        read_territory,
+        summarize_support,
+    )
+    from shapely import __version__ as shapely_version
+    from shapely import geos_version_string
+
+    resources = [after for _, after in DATUM_RESOURCE_PAIRS]
+    if [(item.scope, item.scope_code) for item in resources] != [
+        ("primary_mesh", "5339"),
+        ("prefecture", "13"),
+    ] or any(
+        item.reference_year != 2020 or item.datum != GeodeticDatum.JGD2011 for item in resources
+    ):
+        raise ValueError("Territorial pilot requires the two calibrated JGD2011 resources.")
+
+    boundary_raw, boundary_source = _read_source(root, MLIT_RESOURCE)
+    territory = read_territory(boundary_raw, MLIT_MEMBER, "東京都")
+    primary_source, primary_profile, primary = _inspect_resource(root, resources[0])
+    prefecture_source, prefecture_profile, prefecture = _inspect_resource(root, resources[1])
+    relations = {
+        code: classify_mesh(territory, code, datum=GeodeticDatum.JGD2011)
+        for code in sorted(primary.keys() | prefecture.keys())
+    }
+
+    return _publish_report(
+        root / TERRITORIAL_OUTPUT,
+        {
+            "scope": "ESTAT_MLIT_TERRITORIAL_SUPPORT_PILOT",
+            "datum": GeodeticDatum.JGD2011.value,
+            "historical_availability_established": False,
+            "population_allocation_performed": False,
+            "boundary_reference_date": "2020-01-01",
+            "population_reference_date": "2020-10-01",
+            "geometry_engine": {"shapely": shapely_version, "geos": geos_version_string},
+            "boundary": {
+                "source": boundary_source,
+                "member": MLIT_MEMBER,
+                "crs": "EPSG:6668",
+                "feature_count": territory.feature_count,
+                "geometry_type": territory.geometry.geom_type,
+                "bounds": territory.geometry.bounds,
+            },
+            "primary_mesh": {
+                "source": primary_source,
+                "profile": primary_profile,
+                **summarize_support(primary, relations),
+            },
+            "prefecture": {
+                "source": prefecture_source,
+                "profile": prefecture_profile,
+                **summarize_support(prefecture, relations),
+            },
+            "comparison": compare_support(primary, prefecture, relations, primary_code="5339"),
+        },
+    )
+
+
 def main() -> None:
     """Profile the preserved pilot resources from the repository root."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -491,11 +561,14 @@ def main() -> None:
         "--historical", action="store_true", help="Compare historical pilot vintages."
     )
     modes.add_argument("--datum-comparison", action="store_true", help="Compare 2020 pilot datums.")
+    modes.add_argument("--territorial", action="store_true", help="Compare territorial support.")
     arguments = parser.parse_args()
     if arguments.historical:
         run = run_historical_profile
     elif arguments.datum_comparison:
         run = run_datum_profile
+    elif arguments.territorial:
+        run = run_territorial_profile
     else:
         run = run_pilot_profile
     print(run(Path.cwd()))
