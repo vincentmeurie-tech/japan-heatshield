@@ -9,12 +9,13 @@ from hashlib import sha256
 from pathlib import Path
 from typing import TypedDict
 
+from scripts.research.estat_population_rules import GeodeticDatum
 from scripts.research.profile_estat_population import (
     DisseminationScope,
     PopulationProfile,
+    compare_datum_population_support,
     compare_population_support,
     inspect_population_archive,
-    profile_population_archive,
 )
 from scripts.research.research_io import json_bytes, write_new
 
@@ -37,6 +38,7 @@ class PopulationResource:
     scope: DisseminationScope
     scope_code: str
     reference_year: int = 2020
+    datum: GeodeticDatum = GeodeticDatum.JGD2000
 
 
 PILOT_ROOT = Path("data/raw/estat/mesh/2020/pilot")
@@ -54,17 +56,16 @@ PRIMARY_2020_RESOURCE = PopulationResource(
     "5339",
 )
 
-PILOT_RESOURCES = (
-    PopulationResource(
-        SourceResource(
-            PILOT_ROOT / "tblT001100S13.zip",
-            "c21c930053ca9cee10ca24f5657f34996976450e5e800202d52e52578da09110",
-        ),
-        "prefecture",
-        "13",
+PREFECTURE_2020_RESOURCE = PopulationResource(
+    SourceResource(
+        PILOT_ROOT / "tblT001100S13.zip",
+        "c21c930053ca9cee10ca24f5657f34996976450e5e800202d52e52578da09110",
     ),
-    PRIMARY_2020_RESOURCE,
+    "prefecture",
+    "13",
 )
+PILOT_RESOURCES = (PREFECTURE_2020_RESOURCE, PRIMARY_2020_RESOURCE)
+
 REFERENCE_RESOURCES = (
     SourceResource(
         PILOT_ROOT / "T001100.pdf",
@@ -179,6 +180,50 @@ HISTORICAL_REFERENCE_RESOURCES = (
         "7323cb9226f5f85fe1bf7ee13d2edc66906d68cad33d6a9a37b1799b9a12de21",
         "47649116da6301403ab4f3102d7d00244fdb969228fd08a91ec4f9065b5578a8",
         "https://www.stat.go.jp/data/mesh/index.html",
+    ),
+)
+
+
+DATUM_OUTPUT = Path("artifacts/research/estat/mesh/2020/pilot/datum-comparison.json")
+DATUM_RESOURCE_PAIRS = (
+    (
+        PRIMARY_2020_RESOURCE,
+        PopulationResource(
+            SourceResource(
+                PILOT_ROOT / "T001140-primary-5339.zip",
+                "c4f70bd95e623ed8b4047a7ed156f11bf01444c77e1c69e799201a2c0ee93860",
+                "ab71c04d301146f72449a7762a51c1b999835104e903a457ca4b6a2b8dc09dc8",
+                "https://www.e-stat.go.jp/gis/statmap-search/data?"
+                "statsId=T001140&code=5339&downloadType=2",
+            ),
+            "primary_mesh",
+            "5339",
+            datum=GeodeticDatum.JGD2011,
+        ),
+    ),
+    (
+        PREFECTURE_2020_RESOURCE,
+        PopulationResource(
+            SourceResource(
+                PILOT_ROOT / "T001140-prefecture-13.zip",
+                "3b2f89ac1a8e9c169f313b1c2257f8689455281d0c49905e8171f644feff3746",
+                "273ae76fa9d05f55e2aba9ee414ed8d29a322e8ca67c69eb878b2d4549502d35",
+                "https://www.e-stat.go.jp/gis/statmap-search/data?"
+                "statsId=T001140&code=13&downloadType=2",
+            ),
+            "prefecture",
+            "13",
+            datum=GeodeticDatum.JGD2011,
+        ),
+    ),
+)
+DATUM_REFERENCE_RESOURCES = (
+    *REFERENCE_RESOURCES,
+    SourceResource(
+        PILOT_ROOT / "T001140.pdf",
+        "bf420f207ba9e3a6114b27168ca37250896131b12bf64bb0b729bf6a6ba2f7a7",
+        "03f78d195db943ec3c0c095bfd5baca32dad736863e1c1c9e66c32724f924b38",
+        "https://www.e-stat.go.jp/help/data-definition-information/downloaddata/T001140.pdf",
     ),
 )
 
@@ -298,20 +343,29 @@ def _read_source(root: Path, source: SourceResource) -> tuple[bytes, SourceEvide
     }
 
 
+def _inspect_resource(
+    root: Path, resource: PopulationResource
+) -> tuple[SourceEvidence, PopulationProfile, dict[str, int]]:
+    """Profile a pinned archive and retain counts on its reported mesh codes."""
+    content, source = _read_source(root, resource.source)
+    profile, populations = inspect_population_archive(
+        content,
+        expected_sha256=resource.source.sha256,
+        scope=resource.scope,
+        scope_code=resource.scope_code,
+        reference_year=resource.reference_year,
+        datum=resource.datum,
+    )
+    return source, profile, populations
+
+
 def run_pilot_profile(root: Path) -> Path:
     """Verify all pilot inputs and publish a deterministic report without overwriting."""
     references = [_read_source(root, source)[1] for source in REFERENCE_RESOURCES]
     population_resources: list[PopulationEvidence] = []
 
     for resource in PILOT_RESOURCES:
-        content, evidence = _read_source(root, resource.source)
-        profile = profile_population_archive(
-            content,
-            expected_sha256=resource.source.sha256,
-            scope=resource.scope,
-            scope_code=resource.scope_code,
-            reference_year=resource.reference_year,
-        )
+        evidence, profile, _ = _inspect_resource(root, resource)
         population_resources.append({"source": evidence, "profile": profile})
 
     report = {
@@ -343,7 +397,9 @@ def run_historical_profile(root: Path) -> Path:
     if len(years) < 2 or years != sorted(set(years)):
         raise ValueError("Historical resources require distinct increasing reference years.")
     if any(
-        resource.scope != "primary_mesh" or resource.scope_code != "5339"
+        resource.scope != "primary_mesh"
+        or resource.scope_code != "5339"
+        or resource.datum != GeodeticDatum.JGD2000
         for resource in HISTORICAL_RESOURCES
     ):
         raise ValueError("Historical resources require the calibrated primary mesh 5339.")
@@ -352,14 +408,7 @@ def run_historical_profile(root: Path) -> Path:
     population_resources: list[PopulationEvidence] = []
     populations: dict[int, dict[str, int]] = {}
     for resource in HISTORICAL_RESOURCES:
-        content, evidence = _read_source(root, resource.source)
-        profile, totals = inspect_population_archive(
-            content,
-            expected_sha256=resource.source.sha256,
-            scope=resource.scope,
-            scope_code=resource.scope_code,
-            reference_year=resource.reference_year,
-        )
+        evidence, profile, totals = _inspect_resource(root, resource)
         population_resources.append({"source": evidence, "profile": profile})
         populations[resource.reference_year] = totals
 
@@ -389,14 +438,66 @@ def run_historical_profile(root: Path) -> Path:
     )
 
 
+def run_datum_profile(root: Path) -> Path:
+    """Compare two disclosed datums without interpreting shared codes as shared cells."""
+    references = [_read_source(root, source)[1] for source in DATUM_REFERENCE_RESOURCES]
+    comparisons = []
+    for before, after in DATUM_RESOURCE_PAIRS:
+        if (
+            before.datum != GeodeticDatum.JGD2000
+            or after.datum != GeodeticDatum.JGD2011
+            or before.reference_year != after.reference_year
+            or before.scope != after.scope
+            or before.scope_code != after.scope_code
+        ):
+            raise ValueError(
+                "Matched population datum comparison requires equal vintage and scope."
+            )
+
+        old_source, old_profile, old_populations = _inspect_resource(root, before)
+        new_source, new_profile, new_populations = _inspect_resource(root, after)
+        comparisons.append(
+            {
+                "before": {
+                    "datum": before.datum.value,
+                    "source": old_source,
+                    "profile": old_profile,
+                },
+                "after": {
+                    "datum": after.datum.value,
+                    "source": new_source,
+                    "profile": new_profile,
+                },
+                "change": compare_datum_population_support(old_populations, new_populations),
+            }
+        )
+
+    return _publish_report(
+        root / DATUM_OUTPUT,
+        {
+            "scope": "ESTAT_POPULATION_DATUM_COMPARISON",
+            "historical_availability_established": False,
+            "reference_resources": references,
+            "comparisons": comparisons,
+        },
+    )
+
+
 def main() -> None:
     """Profile the preserved pilot resources from the repository root."""
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument(
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
         "--historical", action="store_true", help="Compare historical pilot vintages."
     )
+    modes.add_argument("--datum-comparison", action="store_true", help="Compare 2020 pilot datums.")
     arguments = parser.parse_args()
-    run = run_historical_profile if arguments.historical else run_pilot_profile
+    if arguments.historical:
+        run = run_historical_profile
+    elif arguments.datum_comparison:
+        run = run_datum_profile
+    else:
+        run = run_pilot_profile
     print(run(Path.cwd()))
 
 

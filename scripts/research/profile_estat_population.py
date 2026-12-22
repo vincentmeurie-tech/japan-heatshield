@@ -10,6 +10,7 @@ from zipfile import BadZipFile, ZipFile
 from scripts.research.estat_mesh_rules import decode_mesh_bounds
 from scripts.research.estat_population_rules import (
     ConfidentialityStatus,
+    GeodeticDatum,
     PopulationRecord,
     PopulationSchema,
     parse_population_record,
@@ -157,7 +158,9 @@ def _population_records(
 
         try:
             record = parse_population_record(
-                dict(zip(header, row, strict=True)), reference_year=reference_year
+                dict(zip(header, row, strict=True)),
+                reference_year=reference_year,
+                datum=schema.datum,
             )
         except ValueError as exc:
             raise ValueError(f"Invalid population record at line {line}: {exc}") from exc
@@ -192,17 +195,18 @@ def inspect_population_archive(
     scope: DisseminationScope,
     scope_code: str,
     reference_year: int = 2020,
+    datum: GeodeticDatum = GeodeticDatum.JGD2000,
 ) -> tuple[PopulationProfile, dict[str, int]]:
     """Validate one identified census pilot and retain its observed mesh totals.
 
-    The caller must establish the resource vintage and dissemination scope.
+    The caller must establish the resource vintage, datum and dissemination scope.
     A valid prefecture code is not proof of territorial membership.
     """
     archive_digest = sha256(archive).hexdigest()
     if archive_digest != expected_sha256.lower():
         raise ValueError("Archive SHA-256 mismatch.")
 
-    schema = population_schema(reference_year)
+    schema = population_schema(reference_year, datum=datum)
     member_name = _member_name(scope, scope_code, schema)
     payload = _read_member(archive, member_name)
     records, label_differences = _population_records(
@@ -285,6 +289,7 @@ def profile_population_archive(
     scope: DisseminationScope,
     scope_code: str,
     reference_year: int = 2020,
+    datum: GeodeticDatum = GeodeticDatum.JGD2000,
 ) -> PopulationProfile:
     """Profile one independently identified census pilot resource."""
     profile, _ = inspect_population_archive(
@@ -293,6 +298,7 @@ def profile_population_archive(
         scope=scope,
         scope_code=scope_code,
         reference_year=reference_year,
+        datum=datum,
     )
     return profile
 
@@ -313,9 +319,10 @@ class PopulationChange(TypedDict):
 def compare_population_support(
     before: Mapping[str, int], after: Mapping[str, int]
 ) -> PopulationChange:
-    """Compare validated mesh totals on the same grid scheme and spatial scope.
+    """Compare validated totals using the same mesh coding and dissemination scope.
 
     Added and lost refer to reported keys, not to imputed population changes.
+    Across datums, a common code does not establish a common physical cell.
     """
     common = before.keys() & after.keys()
     added = after.keys() - before.keys()
@@ -329,4 +336,26 @@ def compare_population_support(
         "change_common": sum(after[code] - before[code] for code in common),
         "delta": sum(after.values()) - sum(before.values()),
         "common_unchanged": sum(before[code] == after[code] for code in common),
+    }
+
+
+class DatumPopulationChange(PopulationChange):
+    """Measure discrepancies on common codes, not movements of individuals."""
+
+    changed_common_meshes: int
+    absolute_population_difference_common: int
+    maximum_absolute_difference: int | None
+
+
+def compare_datum_population_support(
+    before: Mapping[str, int], after: Mapping[str, int]
+) -> DatumPopulationChange:
+    """Compare published totals across datums for matched statistical scopes."""
+    change = compare_population_support(before, after)
+    differences = [abs(after[code] - before[code]) for code in before.keys() & after.keys()]
+    return {
+        **change,
+        "changed_common_meshes": sum(value != 0 for value in differences),
+        "absolute_population_difference_common": sum(differences),
+        "maximum_absolute_difference": max(differences, default=None),
     }

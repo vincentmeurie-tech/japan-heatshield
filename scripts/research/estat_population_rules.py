@@ -7,6 +7,13 @@ from enum import StrEnum
 from scripts.research.estat_mesh_rules import decode_mesh_bounds
 
 
+class GeodeticDatum(StrEnum):
+    """Distinguish the calibrated population grid reference systems."""
+
+    JGD2000 = "JGD2000"
+    JGD2011 = "JGD2011"
+
+
 class ConfidentialityStatus(StrEnum):
     """Describe the source confidentiality treatment."""
 
@@ -23,6 +30,7 @@ class PopulationSchema:
     field_count: int
     prefectural_scope: bool
     age_indices: tuple[int, int, int, int] | None
+    datum: GeodeticDatum = GeodeticDatum.JGD2000
 
     @property
     def metadata_columns(self) -> tuple[str, ...]:
@@ -40,19 +48,27 @@ class PopulationSchema:
 
 
 SCHEMAS = {
-    2005: PopulationSchema("T000148", 4, False, None),
-    2010: PopulationSchema("T000608", 4, False, None),
-    2015: PopulationSchema("T000846", 41, True, (4, 10, 16, 19)),
-    2020: PopulationSchema("T001100", 50, True, (4, 10, 19, 22)),
+    (2005, GeodeticDatum.JGD2000): PopulationSchema("T000148", 4, False, None),
+    (2010, GeodeticDatum.JGD2000): PopulationSchema("T000608", 4, False, None),
+    (2015, GeodeticDatum.JGD2000): PopulationSchema("T000846", 41, True, (4, 10, 16, 19)),
+    (2020, GeodeticDatum.JGD2000): PopulationSchema("T001100", 50, True, (4, 10, 19, 22)),
+    (2020, GeodeticDatum.JGD2011): PopulationSchema(
+        "T001140", 50, True, (4, 10, 19, 22), GeodeticDatum.JGD2011
+    ),
 }
 
 
-def population_schema(reference_year: int) -> PopulationSchema:
-    """Resolve an established reference year without guessing a schema."""
+def population_schema(
+    reference_year: int, *, datum: GeodeticDatum = GeodeticDatum.JGD2000
+) -> PopulationSchema:
+    """Resolve a calibrated year and datum without guessing a schema."""
+    if (reference_year, GeodeticDatum.JGD2000) not in SCHEMAS:
+        raise ValueError(f"Unsupported population reference year: {reference_year}")
+
     try:
-        return SCHEMAS[reference_year]
+        return SCHEMAS[reference_year, datum]
     except KeyError as exc:
-        raise ValueError(f"Unsupported population reference year: {reference_year}") from exc
+        raise ValueError(f"Unsupported population datum for {reference_year}: {datum}") from exc
 
 
 @dataclass(frozen=True, slots=True)
@@ -67,6 +83,7 @@ class PopulationRecord:
     """
 
     mesh_code: str
+    datum: GeodeticDatum
     status: ConfidentialityStatus | None
     population_total: int
     population_male: int
@@ -88,10 +105,13 @@ def _parse_count(token: str, field: str) -> int:
 
 
 def parse_population_record(
-    row: Mapping[str, str], *, reference_year: int = 2020
+    row: Mapping[str, str],
+    *,
+    reference_year: int = 2020,
+    datum: GeodeticDatum = GeodeticDatum.JGD2000,
 ) -> PopulationRecord:
     """Interpret an identified census observation without reconstructing absent counts."""
-    schema = population_schema(reference_year)
+    schema = population_schema(reference_year, datum=datum)
     total_field, male_field, female_field = (f"{schema.table_id}{i:03d}" for i in (1, 2, 3))
 
     try:
@@ -110,6 +130,7 @@ def parse_population_record(
     if schema.age_indices is None:
         return PopulationRecord(
             mesh_code=mesh_code,
+            datum=schema.datum,
             status=None,
             population_total=total,
             population_male=male,
@@ -168,6 +189,7 @@ def parse_population_record(
 
     return PopulationRecord(
         mesh_code=mesh_code,
+        datum=schema.datum,
         status=status,
         population_total=total,
         population_male=male,
@@ -191,6 +213,9 @@ def validate_closed_population_groups(
     The caller must establish that scope and preserve resource provenance.
     An empty collection satisfies these constraints but establishes no coverage.
     """
+    if len({record.datum for record in records}) > 1:
+        raise ValueError("Mixed population datums in confidentiality scope.")
+
     by_code: dict[str, PopulationRecord] = {}
     outgoing: set[tuple[str, str]] = set()
     incoming: set[tuple[str, str]] = set()
