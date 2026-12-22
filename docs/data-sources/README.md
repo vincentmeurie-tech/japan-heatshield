@@ -20,7 +20,7 @@ The purpose of this investigation is to establish that foundation before constru
 |---|---|---|
 | Fire and Disaster Management Agency (FDMA) | Heat-related emergency transport counts | Historical audit and information availability investigation completed |
 | Japan Meteorological Agency (JMA) | Meteorological observations | National acquisition, normalization, historical association and descriptive prefectural indicator investigation completed; population exposure weighting under investigation |
-| Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | Pending |
+| Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | 2020 mesh pilot interpretation and offline profiling completed; historical and geographical compatibility under investigation |
 | Ministry of the Environment (MOE) | Wet Bulb Globe Temperature observations | Pending |
 | Meteorological forecast archives | Historically available forecast information | Pending |
 
@@ -92,7 +92,13 @@ The historical meteorological dataset now contains 538,935 station-day observati
 
 Descriptive prefectural aggregation now covers 163,419 expected prefecture-days. Within the FDMA collection calendar, 122,059 of 122,153 prefecture-days have at least one station satisfying the primary joint quality policy. The corresponding figure under the sensitivity policy is 122,131. These results establish numerical availability, not the representativeness of the selected stations. The maximum observed effect of removing one eligible station reaches 7.17 degrees Celsius for daily minimum temperature.
 
-The next investigation concerns the feasibility of geographically and demographically informed exposure indicators.
+The initial demographic investigation has interpreted two 2020 census mesh resources, containing 1,611 prefectural records for Tokyo and 4,691 records for primary grid square 5339. Their population totals are approximately 14.05 million and 30.22 million, respectively.
+
+The two files share 1,446 mesh identifiers, of which 160 have different published population totals. An observation is consequently not identified by a mesh code alone. Confidentiality regrouping also gives certain age counts a geographical support different from that of the local total population.
+
+The pilot preserves these distinctions, reproduces the separate population totals exactly and generates an integrity-verified local profile. It does not establish historical population availability or compatibility with meteorological station locations.
+
+The next investigation concerns the historical and geographical conditions required before geographically and demographically informed exposure indicators can be examined.
 
 ## 4. Investigation documents
 
@@ -105,6 +111,7 @@ The next investigation concerns the feasibility of geographically and demographi
 | [JMA source investigation](jma.md) | Historical station references, pilot observation normalization, geographical reconciliation and integration constraints |
 | [JMA source anomaly register](jma-source-anomalies.md) | Historical metadata irregularities, source representation differences and unresolved findings |
 | [JMA data quality policy](jma-data-quality-policy.md) | Measurement quality, statistical homogeneity and proposed analytical eligibility policies |
+| [e-Stat demographic source investigation](estat.md) | 2020 population mesh pilot, dissemination scopes, confidentiality, provenance and remaining feasibility questions |
 
 
 Further source investigations will be added as their empirical basis becomes available.
@@ -143,6 +150,11 @@ The research scripts are maintained separately from the production package.
 | `scripts/research/associate_jma_historical_observations.py` | National station-day association, reference integrity verification and institutional discontinuity reconciliation |
 | `scripts/research/jma_prefecture_indicator_rules.py` | Pure descriptive aggregation, quality support and station deletion sensitivity rules |
 | `scripts/research/profile_jma_prefecture_indicators.py` | National prefectural indicator investigation, geographical dispersion and estimator comparison |
+| `scripts/research/estat_mesh_rules.py` | Exact interpretation of tertiary grid bounds |
+| `scripts/research/estat_population_rules.py` | Population observation interpretation and closed confidentiality group validation |
+| `scripts/research/profile_estat_population.py` | Deterministic profiling of individual 2020 population archives |
+| `scripts/research/run_estat_population_profile.py` | Offline pilot resource verification, provenance preservation and controlled report publication |
+| `scripts/research/research_io.py` | Shared deterministic JSON serialization and exclusive resource creation |
 
 These tools serve to establish the properties that the future production components will need to accommodate.
 

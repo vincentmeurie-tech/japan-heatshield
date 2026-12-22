@@ -1,0 +1,347 @@
+# e-Stat: Demographic source investigation
+
+## 1. What population should a weather indicator describe?
+
+A prefectural station average gives each contributing thermometer the same
+weight. It does not give each inhabitant the same weight. There is no
+particular reason for the geographical distribution of observatories to
+resemble that of inhabitants.
+
+The JMA investigation has established that eight prefectures have only
+one selected station, while Hokkaido has twenty-two. Removing one
+eligible station can change the descriptive mean of daily minimum
+temperatures by more than 7 C. Before examining a different aggregation
+method, it is therefore worth asking where the population actually lives.
+
+Population statistics could help answer that question. They must first
+describe people at a geographical resolution compatible with the intended
+transformation. A prefectural population total can serve as a candidate
+incidence denominator, but it says nothing about the distribution of
+that population within the prefecture. Conversely, a detailed population
+map does not establish which meteorological observation represents the
+conditions experienced by its inhabitants.
+
+This investigation concerns the demographic source, not the selection of
+a population exposure estimator.
+
+## 2. Source and pilot domain
+
+The [e-Stat geographical statistics portal](https://www.e-stat.go.jp/gis/statmap-search)
+provides access to the candidate resources. The acquired
+[T001100 definition](https://www.e-stat.go.jp/help/data-definition-information/downloaddata/T001100.pdf)
+identifies the population and household table of the 2020 Population
+Census under government statistics code 00200511. It specifies
+1 October 2020 as the census reference date, JGD2000 as the geodetic
+reference and a nominal resolution of 1 km. The archived
+[statistical catalogue](https://www.e-stat.go.jp/help/data-definition-information/shuroku/00200511.xlsx)
+corroborates the table identification and the selected field definitions.
+
+Two pilot resources were examined within that statistical vintage:
+
+| Resource | Dissemination scope | Observed mesh records |
+|---|---|---:|
+| `tblT001100S13.zip` | Tokyo prefecture, code 13 | 1,611 |
+| `T001100-primary-5339.zip` | Primary grid square 5339 | 4,691 |
+
+The first resource is identified by its prefectural dissemination scope;
+the second by a primary grid square. Their observation supports need not
+coincide. The pilot neither assumes that every possible cell is present
+nor establishes nationwide population coverage.
+
+The investigation retains the following fields, all expressed in persons:
+
+| Field | Statistical meaning |
+|---|---|
+| T001100001 | Total population |
+| T001100002 | Male population |
+| T001100003 | Female population |
+| T001100004 | Population aged 0 to 14 |
+| T001100010 | Population aged 15 to 64 |
+| T001100019 | Population aged 65 and over |
+| T001100022 | Population aged 75 and over |
+
+Household counts and other population classifications remain available
+in the original resources but are not interpreted by the current
+population rules. In particular, the presence of all 54 source columns
+does not establish analytical eligibility for all of them.
+
+## 3. What does an eight-digit mesh code identify?
+
+A tertiary grid code can be decoded without introducing floating-point
+rounding. Write its eight ASCII digits as the concatenation of two
+two-digit indices $a$ and $b$, followed by four one-digit indices
+$c$, $d$, $e$ and $f$. All six indices are integers. The structural
+domain of the implemented decoder is:
+
+$$
+\begin{aligned}
+0 &\leq a \leq 99, \\
+0 &\leq b \leq 79, \\
+0 &\leq c,d \leq 7, \\
+0 &\leq e,f \leq 9.
+\end{aligned}
+$$
+
+Each primary square is divided into eight secondary cells per axis,
+each of which is divided into ten tertiary cells per axis. The angular
+height and width of a tertiary cell are 30 and 45 arcseconds,
+respectively. The coordinate origins are 0 degrees latitude and
+100 degrees east longitude.
+
+The bounds in integer arcseconds follow directly:
+
+$$
+\begin{aligned}
+\mathrm{south} &= 30(80a + 10c + e), \\
+\mathrm{west} &= 360{,}000 + 45(80b + 10d + f), \\
+\mathrm{north} &= \mathrm{south} + 30, \\
+\mathrm{east} &= \mathrm{west} + 45.
+\end{aligned}
+$$
+
+The nominal kilometre resolution is not an assertion that the cells
+are equal in physical area. In particular, their east-west extent
+depends on latitude. A structural grid code also does not establish
+that the cell lies within the intended administrative territory or
+contains a published observation.
+
+The pilot confirms that all its observed mesh codes satisfy the
+implemented structural constraints. Every record in the primary-grid
+resource has the expected four-digit prefix. No corresponding
+administrative boundary test has yet been performed for the
+prefectural resource.
+
+### 3.1. A location is not an observation
+
+An independent comparison of the two preserved archives found 1,446
+mesh codes in common. For 160 of them, the published total populations
+differ between dissemination scopes. On the common codes, the
+population in the primary-grid file exceeds that in the prefectural
+file by 568,063 persons. For example, mesh 53393445 contains 352
+persons in the prefectural file and 14,250 in the primary-grid file.
+
+It would be premature to call one of the figures erroneous. They were
+not published as observations of the same administrative population.
+The spatial boundary attribution responsible for individual differences
+has not yet been verified.
+
+The observation identity must therefore include the resource
+dissemination scope as well as the mesh code and statistical vintage.
+Joining the two files on the mesh code alone would conflate those
+identities; adding their populations would risk counting inhabitants
+twice. The two profiles are kept separate.
+
+## 4. Physical representation and confidentiality
+
+Each original ZIP contains one text member. Both tables have an
+identifier row, a descriptive label row and 54 columns. The calibrated
+layout contains one observation per physical data line.
+
+Strict decoding with both CP932 and Shift_JIS produces identical
+column identifiers and observation records. Seven descriptive labels
+differ in the Unicode representation of the range separator. Their
+field identifiers are T001100004, T001100005, T001100006, T001100010,
+T001100011, T001100012 and T001100048. The pilot rejects divergent
+decoded observations rather than resolving the ambiguity by replacing
+characters. The original bytes and the affected label identifiers
+remain recoverable.
+
+### 4.1. The geographical support of an age count
+
+Population disclosure introduces a difficulty that grid geometry alone
+cannot resolve. The inspected files use three confidentiality states:
+
+| HTKSYORI | Observed treatment |
+|---|---|
+| 0 | No confidentiality regrouping for the selected fields |
+| 1 | Recipient of age counts published for a group of meshes |
+| 2 | Suppressed age counts; a recipient is declared |
+
+The HTKSAKI column identifies the recipient of a suppressed mesh;
+GASSAN contains the source mesh codes declared by a recipient. A
+semicolon separates multiple source codes. The selected age fields in
+suppressed rows contain the token `*`, interpreted as an absent
+disclosed value. Total and sex-specific populations remain numerical,
+including in those rows.
+
+Consider Tokyo mesh 49395569. Its total population is six, yet its
+published count of inhabitants aged 65 and over is twelve. A share of
+200% would be a rather remarkable demographic finding. It is instead
+a denominator error: the age count concerns a group of five meshes
+whose combined population is 31.
+
+The local total and the grouped age count describe different supports.
+A local age share cannot be calculated from them. Nor is the grouped
+count sufficient to reconstruct the age distribution of each
+suppressed mesh.
+
+### 4.2. Conservation over the disclosed group support
+
+Let $P(r,m)$ denote the published local population of mesh $m$ in
+resource $r$, and let $S(r,m)$ denote the set of source meshes declared
+by recipient $m$. The population of the recipient's group is
+
+$$
+G(r,m) = P(r,m) + \sum_{j \in S(r,m)} P(r,j).
+$$
+
+Within a validated closed resource, each suppressed mesh belongs to
+exactly one recipient group. All outgoing and incoming confidentiality
+links must be reciprocal, and no mesh identifier may occur twice.
+
+The unsuppressed meshes and the recipient groups consequently form
+a disjoint partition of the observed mesh records. Summing the local
+population over the individual meshes or over that partition gives
+the same number of persons.
+
+This is a conservation property, not an estimation procedure. It
+provides no information about how the undisclosed age counts are
+distributed inside a group.
+
+## 5. Empirical results
+
+Both archives satisfy the calibrated structural and numerical rules.
+There are no duplicate mesh identifiers within either file, no
+unresolved confidentiality links within their respective scopes and no
+violations of the local sex decomposition.
+
+| Quantity | Tokyo prefectural file | Primary square 5339 file |
+|---|---:|---:|
+| Total mesh records | 1,611 | 4,691 |
+| Unsuppressed records | 1,464 | 4,407 |
+| Recipient records | 66 | 127 |
+| Suppressed records | 81 | 157 |
+| Population total | 14,047,594 | 30,215,026 |
+| Male population | 6,898,388 | 14,947,845 |
+| Female population | 7,149,206 | 15,267,181 |
+| Population on recipient meshes | 46,993 | 86,287 |
+| Population on suppressed meshes | 1,217 | 1,730 |
+| Population over the disclosed group partition | 14,047,594 | 30,215,026 |
+| Minimum local population | 1 | 1 |
+| Maximum local population | 32,706 | 32,706 |
+
+The groups involve 48,210 persons in the prefectural file and 88,017
+in the primary-grid file, respectively 0.343% and 0.291% of their
+published totals. Age counts are suppressed on 5.03% and 3.35% of the
+mesh records. Confidentiality thus affects a considerably larger
+fraction of the cells than of the population. Geographical and
+demographic coverage are not interchangeable measures.
+
+The following age totals sum the disclosed counts over each resource's
+mesh or group support, counting each group once:
+
+| Age classification | Tokyo prefectural file | Primary square 5339 file |
+|---|---:|---:|
+| 0 to 14 | 1,566,840 | 3,499,986 |
+| 15 to 64 | 8,944,193 | 18,795,591 |
+| 65 and over | 3,107,822 | 7,041,064 |
+| 75 and over | 1,645,340 | 3,657,221 |
+| Residual against total for the three disjoint age categories | 428,739 | 878,385 |
+
+The residual represents 3.05% and 2.91% of the respective total
+populations. Its statistical interpretation, including the treatment
+of unknown ages, requires further documentary examination. No age
+count is imputed to close that difference. The 75-and-over category
+is nested within the 65-and-over category and is not included a
+second time in the disjoint sum.
+
+There are no published zero-population rows in these two resources.
+This observation says nothing about the population of cells absent
+from them. An observed zero, a suppressed value and an absent record
+are three distinct states.
+
+## 6. Provenance is not historical availability
+
+The pilot preserves the four original institutional resources and
+the two HTTP metadata sidecars actually available. The dictionary
+and the prefectural archive have no preserved HTTP metadata in this
+pilot. Their content identities remain established through their
+fingerprints; unknown acquisition details are not reconstructed.
+
+| Original resource | SHA-256 |
+|---|---|
+| tblT001100S13.zip | `c21c930053ca9cee10ca24f5657f34996976450e5e800202d52e52578da09110` |
+| T001100-primary-5339.zip | `3a3fbad283be760891cce8b2ccd6e82928b7768d99afd2b5a87eba1160e74d57` |
+| T001100.pdf | `04d17472f1ad555ab7cbe76f9c14f213adc1fbacb5e48504a13c5da3548f35a8` |
+| 00200511.xlsx | `06af191368906d2f132d1457fbc76c659b0a6f4f51b70c72146db92790cdd06e` |
+
+The [primary-grid resource](https://www.e-stat.go.jp/gis/statmap-search/data?statsId=T001100&code=5339&downloadType=2)
+and the statistical catalogue were retrieved on 21 December 2026,
+as established by their preserved HTTP metadata. These timestamps
+describe the acquisition for this project. They do not establish when
+the specific census tables, or any revisions to them, first became
+available to a forecaster.
+
+The census reference date cannot substitute for that availability
+date. Joining a census table to daily weather observations does not
+turn a census into a daily population measurement, any more than
+downloading it in 2026 makes it information available in 2008.
+
+The historical investigation must identify compatible grid resources
+and their release and revision chronology before determining which
+versions, if any, are admissible at each historical decision cutoff.
+The 2020 profile must not be used retrospectively as an operational
+input throughout the study period without such evidence.
+
+## 7. Engineering and reproduction
+
+Grid decoding, observation interpretation and archive profiling are
+deterministic rules, independent of resource loading and publication.
+The offline orchestration validates expected resource fingerprints,
+checks the available HTTP metadata, preserves separate dissemination
+scopes and publishes a deterministic report. It neither downloads
+nor alters the original resources. An existing identical report is
+retained; a conflicting report is rejected rather than overwritten.
+
+The investigation can be reproduced locally, from the repository root
+with the preserved inputs in their documented locations:
+
+```shell
+python -m scripts.research.run_estat_population_profile
+```
+
+The report is located at:
+
+`artifacts/research/estat/mesh/2020/pilot/population-profile.json`
+
+Its observed size is 5,754 bytes and its SHA-256 is:
+
+`ba2abca5783f2ca474fd68ae222e0193ad93e36711c9bf973ad7275be9110f33`
+
+The report was reproduced byte for byte in two execution environments.
+A second execution preserved the existing report without rewriting it.
+All original resource fingerprints remained unchanged, and the report
+was verified to be excluded from Git.
+
+At this checkpoint, 473 repository tests pass, including 121 e-Stat
+test cases. Dependency consistency, Ruff linting and formatting, and
+static type checking also pass. No additional external dependency
+was introduced for the pilot. The outputs remain local research
+artifacts, not accepted analytical datasets.
+
+## 8. What remains to be established?
+
+The pilot establishes the feasibility of interpreting two preserved
+2020 population resources. Neither its geographical precision nor
+its reproducibility is sufficient to establish meteorological
+representativeness.
+
+The next investigation must determine the availability of compatible
+historical vintages, the meaning of their administrative dissemination
+scopes, the treatment of meshes intersecting territorial boundaries,
+and their compatibility with historically applicable station positions
+and geodetic references. The source conditions governing use and
+redistribution also remain to be established for the intended
+application.
+
+Only then can candidate methods of assigning population locations
+to meteorological observations be examined. Assigning a mesh to the
+nearest eligible station might be computationally convenient, but
+geographical proximity alone does not establish meteorological
+representativeness. Changes in station configuration, measurement
+support, terrain and insular geography may matter.
+
+The existing equal-weight station indicators remain the descriptive
+baseline. No population weighting, age-share reconstruction,
+historical population selection rule, production aggregation policy
+or predictive improvement has been established.

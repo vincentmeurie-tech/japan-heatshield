@@ -943,3 +943,79 @@ The final feature policy will also need to define how continuity
 boundaries and unavailable prefecture-day vectors are treated.
 No production feature generation or model validation is implied
 by the completion of descriptive aggregation.
+
+## 17. Empirical follow-up: e-Stat population mesh pilot
+
+### 17.1. What has the demographic pilot established?
+
+The acquired T001100 dictionary identifies the 2020 Population Census
+reference date and the nominal 1 km JGD2000 grid. The pilot interprets
+1,611 mesh records in the Tokyo prefectural resource and 4,691 in
+primary grid square 5339.
+
+The demographic identity of an observation cannot be reduced to the
+identity of its cell. The two resources share 1,446 mesh codes, of
+which 160 have different published populations. Their totals differ
+by more than half a million persons on the common codes.
+
+A second distinction concerns the statistical support of age counts.
+On a recipient mesh, the published age counts can refer to several
+meshes while the published total concerns the recipient alone. The
+validated confidentiality partition preserves the local population
+totals exactly. It does not reveal the undisclosed age distribution
+within each group.
+
+### 17.2. Feasibility assessment
+
+| Design question | Empirical status |
+|---|---|
+| Physical interpretation of the 2020 pilot archives | Established |
+| Structural grid decoding | Established for the examined pilot codes |
+| Confidentiality linkage and population conservation | Established within each pilot resource |
+| Geographical population identity across dissemination scopes | Requires explicit boundary and scope reconciliation |
+| Nationwide and historical population coverage | Not established |
+| Historical publication and revision availability | Not established |
+| Meteorological representativeness for the population | Not established |
+
+FQ-005 is partially resolved within the examined pilot domain.
+FQ-004 remains open with respect to representativeness, and FQ-006
+remains open for demographic information availability.
+
+### 17.3. Engineering and design consequences
+
+The research rules distinguish the statistical meaning of an
+observation from its physical representation. Archive interpretation
+is deterministic and separated from provenance verification and
+publication. The offline pilot report was reproduced byte for byte
+in two execution environments, with the original resources preserved
+and the generated report excluded from Git.
+
+All 473 repository tests passed, including 121 e-Stat cases.
+Dependency verification, linting, formatting and static type
+checking also passed. The shared serialization and exclusive
+creation utilities were relocated without changing their behaviour.
+No additional external dependency was introduced.
+
+DC-006 remains the prefectural demographic contract. The pilot
+does not establish an accepted transformation from the source mesh
+observations to that contract, nor does it call for a replacement
+of the existing architecture.
+
+### 17.4. Next scientific investigation
+
+The existence of a population map permits the examination of
+population-informed weather indicators. It does not establish
+the validity of their construction.
+
+Compatible historical statistical vintages, publication dates,
+administrative boundary relationships and geodetic references
+must be investigated before combining the population maps with
+historical station locations. Any subsequent comparison of spatial
+assignments must retain the distinction between distance and
+representativeness, as well as the existing quality and temporal
+support diagnostics.
+
+No operational population selection policy, population weighting
+method or production feature is accepted at this checkpoint.
+
+See the [e-Stat demographic source investigation](data-sources/estat.md).
