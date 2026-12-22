@@ -1,4 +1,4 @@
-"""Pure interpretation rules for e-Stat T001100 population records."""
+"""Pure interpretation rules for historical e-Stat population records."""
 
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -16,17 +16,58 @@ class ConfidentialityStatus(StrEnum):
 
 
 @dataclass(frozen=True, slots=True)
+class PopulationSchema:
+    """Identify a calibrated census table and the disclosed age fields."""
+
+    table_id: str
+    field_count: int
+    prefectural_scope: bool
+    age_indices: tuple[int, int, int, int] | None
+
+    @property
+    def metadata_columns(self) -> tuple[str, ...]:
+        """Return the physical identifier and disclosure columns."""
+        if self.age_indices is None:
+            return ("KEY_CODE",)
+        return ("KEY_CODE", "HTKSYORI", "HTKSAKI", "GASSAN")
+
+    @property
+    def header(self) -> tuple[str, ...]:
+        """Return the expected source column identifiers in order."""
+        return self.metadata_columns + tuple(
+            f"{self.table_id}{index:03d}" for index in range(1, self.field_count + 1)
+        )
+
+
+SCHEMAS = {
+    2005: PopulationSchema("T000148", 4, False, None),
+    2010: PopulationSchema("T000608", 4, False, None),
+    2015: PopulationSchema("T000846", 41, True, (4, 10, 16, 19)),
+    2020: PopulationSchema("T001100", 50, True, (4, 10, 19, 22)),
+}
+
+
+def population_schema(reference_year: int) -> PopulationSchema:
+    """Resolve an established reference year without guessing a schema."""
+    try:
+        return SCHEMAS[reference_year]
+    except KeyError as exc:
+        raise ValueError(f"Unsupported population reference year: {reference_year}") from exc
+
+
+@dataclass(frozen=True, slots=True)
 class PopulationRecord:
-    """Preserve T001100 counts and their disclosed geographical support.
+    """Preserve population counts and their disclosed geographical support.
 
     Total and sex-specific counts refer to the individual mesh. Age counts
     refer to the mesh when unsuppressed and to the confidentiality group
-    when it receives aggregated counts. Suppressed age counts are None,
-    not zero. Grouped age counts must not be divided by the local population.
+    when it receives aggregated counts. Suppressed or undisclosed age counts
+    are None, not zero. An undisclosed confidentiality status is also None.
+    Grouped age counts must not be divided by the local population.
     """
 
     mesh_code: str
-    status: ConfidentialityStatus
+    status: ConfidentialityStatus | None
     population_total: int
     population_male: int
     population_female: int
@@ -46,19 +87,18 @@ def _parse_count(token: str, field: str) -> int:
     return int(token)
 
 
-def parse_population_record(row: Mapping[str, str]) -> PopulationRecord:
-    """Interpret one T001100 observation without reconstructing suppressed counts."""
-    age_fields = ("T001100004", "T001100010", "T001100019", "T001100022")
+def parse_population_record(
+    row: Mapping[str, str], *, reference_year: int = 2020
+) -> PopulationRecord:
+    """Interpret an identified census observation without reconstructing absent counts."""
+    schema = population_schema(reference_year)
+    total_field, male_field, female_field = (f"{schema.table_id}{i:03d}" for i in (1, 2, 3))
 
     try:
         mesh_code = row["KEY_CODE"]
-        status = ConfidentialityStatus(row["HTKSYORI"])
-        destination = row["HTKSAKI"] or None
-        sources_token = row["GASSAN"]
-        total = _parse_count(row["T001100001"], "T001100001")
-        male = _parse_count(row["T001100002"], "T001100002")
-        female = _parse_count(row["T001100003"], "T001100003")
-        age_tokens = tuple(row[field] for field in age_fields)
+        total = _parse_count(row[total_field], total_field)
+        male = _parse_count(row[male_field], male_field)
+        female = _parse_count(row[female_field], female_field)
     except KeyError as exc:
         raise ValueError(f"Missing required population field: {exc.args[0]}") from exc
 
@@ -66,6 +106,30 @@ def parse_population_record(row: Mapping[str, str]) -> PopulationRecord:
 
     if male + female != total:
         raise ValueError(f"Population by sex does not reconcile for {mesh_code}.")
+
+    if schema.age_indices is None:
+        return PopulationRecord(
+            mesh_code=mesh_code,
+            status=None,
+            population_total=total,
+            population_male=male,
+            population_female=female,
+            population_0_14=None,
+            population_15_64=None,
+            population_65_plus=None,
+            population_75_plus=None,
+            aggregation_destination=None,
+            aggregated_source_meshes=(),
+        )
+
+    age_fields = tuple(f"{schema.table_id}{index:03d}" for index in schema.age_indices)
+    try:
+        status = ConfidentialityStatus(row["HTKSYORI"])
+        destination = row["HTKSAKI"] or None
+        sources_token = row["GASSAN"]
+        age_tokens = tuple(row[field] for field in age_fields)
+    except KeyError as exc:
+        raise ValueError(f"Missing required population field: {exc.args[0]}") from exc
 
     sources = tuple(sources_token.split(";")) if sources_token else ()
 
@@ -137,6 +201,9 @@ def validate_closed_population_groups(
             raise ValueError(f"Duplicate population mesh code: {code}")
 
         by_code[code] = record
+
+        if record.status is None:
+            raise ValueError(f"Confidentiality status is not disclosed for {code}.")
 
         if record.status == ConfidentialityStatus.SUPPRESSED:
             destination = record.aggregation_destination

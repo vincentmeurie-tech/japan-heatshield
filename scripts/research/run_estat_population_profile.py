@@ -1,5 +1,6 @@
 """Publish the offline e-Stat population pilot investigation."""
 
+import argparse
 import json
 import re
 from dataclasses import dataclass
@@ -11,6 +12,8 @@ from typing import TypedDict
 from scripts.research.profile_estat_population import (
     DisseminationScope,
     PopulationProfile,
+    compare_population_support,
+    inspect_population_archive,
     profile_population_archive,
 )
 from scripts.research.research_io import json_bytes, write_new
@@ -33,11 +36,23 @@ class PopulationResource:
     source: SourceResource
     scope: DisseminationScope
     scope_code: str
+    reference_year: int = 2020
 
 
 PILOT_ROOT = Path("data/raw/estat/mesh/2020/pilot")
 REFERENCE_ROOT = Path("data/raw/estat/reference")
 OUTPUT = Path("artifacts/research/estat/mesh/2020/pilot/population-profile.json")
+
+PRIMARY_2020_RESOURCE = PopulationResource(
+    SourceResource(
+        PILOT_ROOT / "T001100-primary-5339.zip",
+        "3a3fbad283be760891cce8b2ccd6e82928b7768d99afd2b5a87eba1160e74d57",
+        "2c7d77c253a55505b76c2954c403c5c380c26f47466b0d1d3b4dbcf386abd752",
+        "https://www.e-stat.go.jp/gis/statmap-search/data?statsId=T001100&code=5339&downloadType=2",
+    ),
+    "primary_mesh",
+    "5339",
+)
 
 PILOT_RESOURCES = (
     PopulationResource(
@@ -48,17 +63,7 @@ PILOT_RESOURCES = (
         "prefecture",
         "13",
     ),
-    PopulationResource(
-        SourceResource(
-            PILOT_ROOT / "T001100-primary-5339.zip",
-            "3a3fbad283be760891cce8b2ccd6e82928b7768d99afd2b5a87eba1160e74d57",
-            "2c7d77c253a55505b76c2954c403c5c380c26f47466b0d1d3b4dbcf386abd752",
-            "https://www.e-stat.go.jp/gis/statmap-search/data?"
-            "statsId=T001100&code=5339&downloadType=2",
-        ),
-        "primary_mesh",
-        "5339",
-    ),
+    PRIMARY_2020_RESOURCE,
 )
 REFERENCE_RESOURCES = (
     SourceResource(
@@ -70,6 +75,110 @@ REFERENCE_RESOURCES = (
         "06af191368906d2f132d1457fbc76c659b0a6f4f51b70c72146db92790cdd06e",
         "c772803fce271529a15c2531fea86c43594525f3e3bb156f2830efe9d4df3f38",
         "https://www.e-stat.go.jp/help/data-definition-information/shuroku/00200511.xlsx",
+    ),
+)
+
+HISTORICAL_OUTPUT = Path("artifacts/research/estat/mesh/historical/pilot/population-profile.json")
+HISTORICAL_RESOURCES = (
+    PopulationResource(
+        SourceResource(
+            Path("data/raw/estat/mesh/2005/pilot/T000148-primary-5339.zip"),
+            "eca4eb658ddad4874cba2897f946ce37de4f6ff4df13c350641168714f1e0c78",
+            "21c7928de09c5d40608281752290e81862c27de71328dc6f02d74997aa547c2b",
+            "https://www.e-stat.go.jp/gis/statmap-search/data?"
+            "statsId=T000148&code=5339&downloadType=2",
+        ),
+        "primary_mesh",
+        "5339",
+        2005,
+    ),
+    PopulationResource(
+        SourceResource(
+            Path("data/raw/estat/mesh/2010/pilot/T000608-primary-5339.zip"),
+            "c1cc6ff4f3f5f13664059ae5a40deb44bddb5d4fc999b3f321667a11359bf62f",
+            "b1a923c48accfd4fdee1f59ba4aa04685820ccb12b474e664d75eae166586bfd",
+            "https://www.e-stat.go.jp/gis/statmap-search/data?"
+            "statsId=T000608&code=5339&downloadType=2",
+        ),
+        "primary_mesh",
+        "5339",
+        2010,
+    ),
+    PopulationResource(
+        SourceResource(
+            Path("data/raw/estat/mesh/2015/pilot/T000846-primary-5339.zip"),
+            "75d0995740a4c904ccab5d2bf6ccbbf4d26df48b923da9fa7391602d7ea3170f",
+            "0921d36f1f7bda9ef1c0a9674744169f4b9da4a47013ae94399a794e542bd666",
+            "https://www.e-stat.go.jp/gis/statmap-search/data?"
+            "statsId=T000846&code=5339&downloadType=2",
+        ),
+        "primary_mesh",
+        "5339",
+        2015,
+    ),
+    PRIMARY_2020_RESOURCE,
+)
+HISTORICAL_REFERENCE_RESOURCES = (
+    *REFERENCE_RESOURCES,
+    SourceResource(
+        Path("data/raw/estat/mesh/2005/pilot/T000148.pdf"),
+        "7fd97be512ed2655f6375ceb39e6b3bd71063856d966d52ce75a21fe269c29f5",
+        "fba00c3dd2c41ce3e4c349717b7ba66a624e55f838ff6fe0d30067ddc5aaf86e",
+        "https://www.e-stat.go.jp/help/data-definition-information/downloaddata/T000148.pdf",
+    ),
+    SourceResource(
+        Path("data/raw/estat/mesh/2010/pilot/T000608.pdf"),
+        "bff245fa7fdbd02d8f2e914058d9e5002fdaa1cf07965a4d5b2285f4e1b551df",
+        "72fa5e2a22b605cdc3fcba6a097e08e0c098dcd220722108a325b814554d12c0",
+        "https://www.e-stat.go.jp/help/data-definition-information/downloaddata/T000608.pdf",
+    ),
+    SourceResource(
+        Path("data/raw/estat/mesh/2015/pilot/T000846.pdf"),
+        "793910c7db50ce2bb07796999b154f95d1a336b56aa246443e108c425aaf9f48",
+        "f022a24df940ab86c64be921e00a1168fc49419f192f4bb41a9a19d42e451ef1",
+        "https://www.e-stat.go.jp/help/data-definition-information/downloaddata/T000846.pdf",
+    ),
+    SourceResource(
+        Path("data/raw/estat/reference/historical-availability/2005-summary.html"),
+        "16efd74141ffc705179aa70972f1ec9ad10f78aa129945bb68bfbd361ab4d36e",
+        "14a022b198e3a55adb78058f80ce0c92d031b2781a4aec494933453ff349371f",
+        "https://www.stat.go.jp/data/mesh/h17_w.html",
+    ),
+    SourceResource(
+        Path("data/raw/estat/reference/historical-availability/2010-summary.html"),
+        "c6d8ec3f44e8532888f33f6e49aba897acb8d9b3d47514a4c65c87d9d6bdd007",
+        "88de487599bdfe5edd5499431ed94c0d5800c3060b31e0e8819c73e5cbd5b7c0",
+        "https://www.stat.go.jp/data/mesh/h22_w.htm",
+    ),
+    SourceResource(
+        Path("data/raw/estat/reference/historical-availability/2015-summary.html"),
+        "26c709854f9a90bb77a7c0047dfefade336833efb5c560e8f97d316632f0ca4e",
+        "fda5e9e5cf79059336a05a54647e15f51fd954c10aaaf24e61ba6fbb8e1c86a3",
+        "https://www.stat.go.jp/data/mesh/h27_w.html",
+    ),
+    SourceResource(
+        Path("data/raw/estat/reference/historical-availability/2020-summary.html"),
+        "d18c292b4dbaca052044b91ae4289619bad9e453d59e79ea7fec820538d3e945",
+        "46ff7f5e85ef056f5056738af596137e36f9367a15bfef6a018075115f311b4b",
+        "https://www.stat.go.jp/data/mesh/r2_w.html",
+    ),
+    SourceResource(
+        Path("data/raw/estat/reference/historical-availability/estat-download-guide.html"),
+        "91ab69ea334c0189de8c3589bdb43582c82f0fa5642631a1b8a39f50a9258b56",
+        "fecc284cae5abfb4ad361cf24dcc2bc85a89dd869079350b15fab7c13e55d7b9",
+        "https://www.e-stat.go.jp/help/data-definition-information/download",
+    ),
+    SourceResource(
+        Path("data/raw/estat/reference/historical-availability/mesh-download-notes.pdf"),
+        "4743ae4c9085c9145925ff791c16f5101b91133b51b316361740f3b677858c95",
+        "62941c1cf5b005fd4b35bdaae5582d9d8b4b89a42cb8dc9ddbd0ebd6c9931747",
+        "https://www.stat.go.jp/data/mesh/pdf/ryuijikou.pdf",
+    ),
+    SourceResource(
+        Path("data/raw/estat/reference/historical-availability/mesh-index.html"),
+        "7323cb9226f5f85fe1bf7ee13d2edc66906d68cad33d6a9a37b1799b9a12de21",
+        "47649116da6301403ab4f3102d7d00244fdb969228fd08a91ec4f9065b5578a8",
+        "https://www.stat.go.jp/data/mesh/index.html",
     ),
 )
 
@@ -201,18 +310,22 @@ def run_pilot_profile(root: Path) -> Path:
             expected_sha256=resource.source.sha256,
             scope=resource.scope,
             scope_code=resource.scope_code,
+            reference_year=resource.reference_year,
         )
         population_resources.append({"source": evidence, "profile": profile})
 
-    report = json_bytes(
-        {
-            "scope": "ESTAT_POPULATION_PILOT_PROFILE",
-            "historical_availability_established": False,
-            "reference_resources": references,
-            "population_resources": population_resources,
-        }
-    )
-    output = root / OUTPUT
+    report = {
+        "scope": "ESTAT_POPULATION_PILOT_PROFILE",
+        "historical_availability_established": False,
+        "reference_resources": references,
+        "population_resources": population_resources,
+    }
+    return _publish_report(root / OUTPUT, report)
+
+
+def _publish_report(output: Path, value: object) -> Path:
+    """Publish a deterministic report without replacing existing bytes."""
+    report = json_bytes(value)
     output.parent.mkdir(parents=True, exist_ok=True)
 
     try:
@@ -224,9 +337,67 @@ def run_pilot_profile(root: Path) -> Path:
     return output
 
 
+def run_historical_profile(root: Path) -> Path:
+    """Compare preserved historical population tables on one primary-grid scope."""
+    years = [resource.reference_year for resource in HISTORICAL_RESOURCES]
+    if len(years) < 2 or years != sorted(set(years)):
+        raise ValueError("Historical resources require distinct increasing reference years.")
+    if any(
+        resource.scope != "primary_mesh" or resource.scope_code != "5339"
+        for resource in HISTORICAL_RESOURCES
+    ):
+        raise ValueError("Historical resources require the calibrated primary mesh 5339.")
+
+    references = [_read_source(root, source)[1] for source in HISTORICAL_REFERENCE_RESOURCES]
+    population_resources: list[PopulationEvidence] = []
+    populations: dict[int, dict[str, int]] = {}
+    for resource in HISTORICAL_RESOURCES:
+        content, evidence = _read_source(root, resource.source)
+        profile, totals = inspect_population_archive(
+            content,
+            expected_sha256=resource.source.sha256,
+            scope=resource.scope,
+            scope_code=resource.scope_code,
+            reference_year=resource.reference_year,
+        )
+        population_resources.append({"source": evidence, "profile": profile})
+        populations[resource.reference_year] = totals
+
+    pairs = list(zip(years[:-1], years[1:], strict=True))
+    if len(years) > 2:
+        pairs.append((years[0], years[-1]))
+    comparisons = [
+        {
+            "start": start,
+            "end": end,
+            **compare_population_support(populations[start], populations[end]),
+        }
+        for start, end in pairs
+    ]
+    supports = [set(totals) for totals in populations.values()]
+    return _publish_report(
+        root / HISTORICAL_OUTPUT,
+        {
+            "scope": "ESTAT_HISTORICAL_POPULATION_PILOT_PROFILE",
+            "historical_availability_established": False,
+            "reference_resources": references,
+            "population_resources": population_resources,
+            "union_mesh_count": len(set.union(*supports)),
+            "common_mesh_count": len(set.intersection(*supports)),
+            "comparisons": comparisons,
+        },
+    )
+
+
 def main() -> None:
     """Profile the preserved pilot resources from the repository root."""
-    print(run_pilot_profile(Path.cwd()))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--historical", action="store_true", help="Compare historical pilot vintages."
+    )
+    arguments = parser.parse_args()
+    run = run_historical_profile if arguments.historical else run_pilot_profile
+    print(run(Path.cwd()))
 
 
 if __name__ == "__main__":
