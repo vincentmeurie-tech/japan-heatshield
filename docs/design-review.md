@@ -1019,3 +1019,47 @@ No operational population selection policy, population weighting
 method or production feature is accepted at this checkpoint.
 
 See the [e-Stat demographic source investigation](data-sources/estat.md).
+
+
+## 18. Empirical follow-up: Historical population mesh support
+
+### 18.1. Feasibility and information availability
+
+The four census tables for primary grid square 5339 establish
+the feasibility of interpreting population totals from 2005,
+2010, 2015 and 2020. The examined publications contain 18,815
+observations associated with 4,790 distinct mesh codes. Of
+these codes, 4,637 occur in all four vintages.
+
+The reported population increases by approximately 9.45%
+between 2005 and 2020. Neither the number of published cells
+nor the persistence of their identifiers establishes that the
+population distribution has remained constant. The selected
+2005 and 2010 resources do not provide the age counts present
+in the 2015 and 2020 tables.
+
+Publication dates have been identified for the 2010, 2015
+and 2020 grid results. Availability of the specific preserved
+statistical versions at historical prediction cutoffs has not
+been established. DC-006 and the point-in-time requirements
+therefore remain unchanged.
+
+FQ-005 is partially resolved for the examined grid; FQ-006
+remains open for historical demographic information. FQ-004
+remains open for the representativeness of population-informed
+meteorological indicators.
+
+### 18.2. Design consequences
+
+The historical profiles retain the source-specific statistical
+meaning of absent fields and validate the population totals
+without reconstructing suppressed age counts. The historical
+comparison is an offline research artifact separate from
+the previously published 2020 profile.
+
+The next investigation must reconcile the population grid,
+administrative boundaries and historical meteorological
+station positions. No station assignment or demographic
+weighting rule has been accepted.
+
+See the [historical population investigation](data-sources/estat.md#9-historical-population-resources).

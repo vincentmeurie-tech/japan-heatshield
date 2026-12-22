@@ -239,9 +239,10 @@ mesh or group support, counting each group once:
 | Residual against total for the three disjoint age categories | 428,739 | 878,385 |
 
 The residual represents 3.05% and 2.91% of the respective total
-populations. Its statistical interpretation, including the treatment
-of unknown ages, requires further documentary examination. No age
-count is imputed to close that difference. The 75-and-over category
+populations. The table definition includes inhabitants of unknown age
+in the total population. With the disclosed age groups reconciled
+over their common support, the difference represents the population
+whose age is unknown. No age count is imputed to close that difference. The 75-and-over category
 is nested within the 65-and-over category and is not included a
 second time in the disjoint sum.
 
@@ -345,3 +346,148 @@ The existing equal-weight station indicators remain the descriptive
 baseline. No population weighting, age-share reconstruction,
 historical population selection rule, production aggregation policy
 or predictive improvement has been established.
+
+
+## 9. Historical population resources
+
+### 9.1. What changes between censuses?
+
+The same primary grid square, 5339, was examined in four census
+vintages. The point of examining the 2005 census is not that the
+study began in 2005. It is that the study began in 2008, before the
+next census had taken place.
+
+| Reference year | Table | Published meshes | Total population | Age counts |
+|---|---|---:|---:|---|
+| 2005 | T000148 | 4,709 | 27,605,318 | Not supplied |
+| 2010 | T000608 | 4,708 | 28,718,828 | Not supplied |
+| 2015 | T000846 | 4,707 | 29,333,587 | Supplied, with confidentiality grouping |
+| 2020 | T001100 | 4,691 | 30,215,026 | Supplied, with confidentiality grouping |
+
+The older selected tables each contain five columns, whereas the
+2015 and 2020 tables contain 45 and 54. Total population and its
+decomposition by sex reconcile in every inspected record. The
+older tables do not contain the selected age or confidentiality
+fields. Their absence cannot be interpreted as a zero count or
+as evidence that confidentiality treatment was unnecessary.
+
+The union of the four observed mesh supports contains 4,790
+codes; their intersection contains 4,637. It is possible, then,
+to compare a large common support without pretending that the
+four published populations occupy exactly the same set of cells.
+
+Let $B_i$ and $B_j$ denote the sets of mesh codes reported in two
+vintages, and let $P_i(c)$ and $P_j(c)$ denote the published
+population of a cell $c$ in those respective vintages. The change
+in the sum of reported populations decomposes exactly as follows:
+
+$$
+\Delta P =
+\sum_{c \in B_i \cap B_j} (P_j(c)-P_i(c))
++ \sum_{c \in B_j \setminus B_i} P_j(c)
+- \sum_{c \in B_i \setminus B_j} P_i(c)
+$$
+
+The decomposition uses each count only on its observed support.
+It neither assigns zero to an absent record nor identifies
+individual migrations.
+
+| Interval | Common meshes | Added keys | Lost keys | Change on common keys | Population on added keys | Population on lost keys |
+|---|---:|---:|---:|---:|---:|---:|
+| 2005 to 2010 | 4,677 | 31 | 32 | 1,113,370 | 353 | 213 |
+| 2010 to 2015 | 4,662 | 45 | 46 | 614,484 | 811 | 536 |
+| 2015 to 2020 | 4,672 | 19 | 35 | 881,517 | 75 | 153 |
+| 2005 to 2020 | 4,649 | 42 | 60 | 2,608,484 | 1,710 | 486 |
+
+The reported population increased by about 2.61 million persons
+between 2005 and 2020 (9.45%). The change on common codes
+accounts for almost all of the difference. Only 22 of the 4,649
+common codes have unchanged published totals. A fixed population
+map is therefore not an innocuous default even in a grid whose
+reported mesh count barely changes. The pilot does not establish
+how much that matters for a weather indicator, nor whether the
+same result holds elsewhere in Japan.
+
+The disclosed 65-and-over counts rise from 6,666,753 in 2015 to
+7,041,064 in 2020. Over the same interval, the difference between
+total population and the three disjoint age categories rises
+from 455,664 to 878,385. The selected age counts retain their
+group support; neither changes in age-specific coverage nor
+local age distributions can be inferred by ignoring that support.
+
+### 9.2. When did the information become available?
+
+A census dated 1 October is not necessarily published on 1 October.
+The institutional summaries provide the following publication
+dates for grid statistics. These dates concern the published
+results, not the availability of the precise archived table version
+retrieved by this project.
+
+| Census reference date | Documented publication date of grid results |
+|---|---|
+| 1 October 2005 | Not established by the archived summary |
+| 1 October 2010 | 20 November 2012 |
+| 1 October 2015 | 27 June 2017 |
+| 1 October 2020 | 27 July 2022 |
+
+The [2005](https://www.stat.go.jp/data/mesh/h17_w.html),
+[2010](https://www.stat.go.jp/data/mesh/h22_w.htm),
+[2015](https://www.stat.go.jp/data/mesh/h27_w.html) and
+[2020](https://www.stat.go.jp/data/mesh/r2_w.html)
+summaries have been preserved alongside the
+[grid statistics index](https://www.stat.go.jp/data/mesh/index.html),
+[download guide](https://www.e-stat.go.jp/help/data-definition-information/download)
+and [download notes](https://www.stat.go.jp/data/mesh/pdf/ryuijikou.pdf).
+
+For example, the 2020 census grid results were published after
+the beginning of the 2022 FDMA collection season. Using these
+results throughout that season would therefore require evidence
+that the specific information was available earlier. A retrospective
+analysis and a simulated historical forecast must not be assigned
+the same admissibility merely because they use the same calendar.
+
+The institutional index also identifies 9 October 2025 as the
+start of dissemination by prefecture for the 2015 and 2020
+census grid resources. The current prefectural archive cannot
+consequently be treated as evidence of historical availability
+in that dissemination form. This is separate from the question
+of whether equivalent information could have been constructed
+from resources available at the time.
+
+The first release and revision chronology of the exact archived
+tables remains unresolved. The reports retain null availability
+timestamps. No historical operational selection rule is accepted.
+
+### 9.3. Reproduction and remaining spatial questions
+
+The original 2020 pilot report is unchanged. The four historical
+primary-grid archives and their supporting references are verified
+offline by the same resource and acquisition checks. The historical
+report also records the decomposition of reported population
+changes, without merging the prefectural and primary-grid resources.
+
+From the repository root:
+
+```shell
+python -m scripts.research.run_estat_population_profile --historical
+```
+
+The report is located at
+`artifacts/research/estat/mesh/historical/pilot/population-profile.json`.
+Its SHA-256 on the preserved pilot inputs is:
+
+`9c09b6fbeb3038f720abc279ecb126b6eeb214a5b83058f3e94571460328da6d`
+
+The historical interpretation is supported by 488 passing repository
+tests at the preceding checkpoint. The comparison results have also
+been reproduced independently from the original archives. The new
+report does not establish nationwide coverage, equivalence of
+historical statistical boundaries, or station representativeness.
+
+The next question is geographical rather than arithmetical.
+A mesh may intersect several prefectures, and the residents of
+one mesh are not necessarily distributed in proportion to its
+area. The institutional notes distinguish geodetic reference
+systems and administrative dissemination scopes. These differences
+must be reconciled with historical station coordinates and
+boundary references before populations are assigned to stations.

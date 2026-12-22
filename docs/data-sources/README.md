@@ -20,7 +20,7 @@ The purpose of this investigation is to establish that foundation before constru
 |---|---|---|
 | Fire and Disaster Management Agency (FDMA) | Heat-related emergency transport counts | Historical audit and information availability investigation completed |
 | Japan Meteorological Agency (JMA) | Meteorological observations | National acquisition, normalization, historical association and descriptive prefectural indicator investigation completed; population exposure weighting under investigation |
-| Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | 2020 mesh pilot interpretation and offline profiling completed; historical and geographical compatibility under investigation |
+| Statistics Bureau of Japan / e-Stat | Population and demographic characteristics | Historical population pilot interpretation and comparison completed; publication chronology and geographical compatibility under investigation |
 | Ministry of the Environment (MOE) | Wet Bulb Globe Temperature observations | Pending |
 | Meteorological forecast archives | Historically available forecast information | Pending |
 
@@ -98,7 +98,9 @@ The two files share 1,446 mesh identifiers, of which 160 have different publishe
 
 The pilot preserves these distinctions, reproduces the separate population totals exactly and generates an integrity-verified local profile. It does not establish historical population availability or compatibility with meteorological station locations.
 
-The next investigation concerns the historical and geographical conditions required before geographically and demographically informed exposure indicators can be examined.
+The historical pilot has interpreted four census vintages within primary grid square 5339. Published total population increased from 27.61 million in 2005 to 30.22 million in 2020. Of 4,790 distinct reported mesh codes, 4,637 occur in all four vintages. The selected 2005 and 2010 tables contain no age counts.
+
+The institutional publication dates establish a distinction between the census reference date and the availability of grid statistics, but do not establish the release chronology of the exact archived versions. The next investigation concerns territorial and geodetic compatibility before population-informed weather indicators can be examined.
 
 ## 4. Investigation documents
 
@@ -111,7 +113,7 @@ The next investigation concerns the historical and geographical conditions requi
 | [JMA source investigation](jma.md) | Historical station references, pilot observation normalization, geographical reconciliation and integration constraints |
 | [JMA source anomaly register](jma-source-anomalies.md) | Historical metadata irregularities, source representation differences and unresolved findings |
 | [JMA data quality policy](jma-data-quality-policy.md) | Measurement quality, statistical homogeneity and proposed analytical eligibility policies |
-| [e-Stat demographic source investigation](estat.md) | 2020 population mesh pilot, dissemination scopes, confidentiality, provenance and remaining feasibility questions |
+| [e-Stat demographic source investigation](estat.md) | Historical population mesh pilots, dissemination scopes, confidentiality, provenance, publication chronology and remaining feasibility questions |
 
 
 Further source investigations will be added as their empirical basis becomes available.
@@ -152,8 +154,8 @@ The research scripts are maintained separately from the production package.
 | `scripts/research/profile_jma_prefecture_indicators.py` | National prefectural indicator investigation, geographical dispersion and estimator comparison |
 | `scripts/research/estat_mesh_rules.py` | Exact interpretation of tertiary grid bounds |
 | `scripts/research/estat_population_rules.py` | Population observation interpretation and closed confidentiality group validation |
-| `scripts/research/profile_estat_population.py` | Deterministic profiling of individual 2020 population archives |
-| `scripts/research/run_estat_population_profile.py` | Offline pilot resource verification, provenance preservation and controlled report publication |
+| `scripts/research/profile_estat_population.py` | Deterministic profiling and comparison of historical population archives |
+| `scripts/research/run_estat_population_profile.py` | Offline pilot resource verification, provenance preservation and controlled publication of separate pilot and historical reports |
 | `scripts/research/research_io.py` | Shared deterministic JSON serialization and exclusive resource creation |
 
 These tools serve to establish the properties that the future production components will need to accommodate.
