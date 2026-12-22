@@ -69,12 +69,19 @@ line-ending = "lf"
 python_version = "3.13"
 strict = true
 warn_unused_configs = true
-files = ["src", "tests"]
+files = ["src", "tests", "scripts/research"]
+mypy_path = "src"
+explicit_package_bases = true
+exclude = [
+    '^scripts/research/replay/',
+    '^scripts/research/(profile_fdma_schemas|investigate_fdma_anomalies)\.py$',
+]
 
 [tool.coverage.run]
-source = ["japan_heatshield"]
+source = ["src/japan_heatshield", "scripts/research"]
 branch = true
 
 [tool.coverage.report]
 show_missing = true
 skip_covered = false
+include_namespace_packages = true

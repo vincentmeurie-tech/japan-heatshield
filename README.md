@@ -338,17 +338,17 @@ Or on Linux:
 source .venv/bin/activate
 ```
 
-Install the project and development dependencies:
+Install the project, development and research dependencies:
 
 ```bash
-python -m pip install -e ".[dev]"
+python -m pip install -e ".[dev,research]"
 ```
 
 Run the automated quality checks:
 
 ```bash
 python -m pip check
-python -m pytest
+python -m pytest --cov --cov-report=term-missing
 python -m ruff check .
 python -m ruff format --check .
 python -m mypy

@@ -11,6 +11,7 @@ from datetime import date, datetime
 from hashlib import file_digest
 from importlib import import_module
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from typing import Protocol, TypedDict, cast
 
 # Support both the existing direct invocation and package imports in tests.
@@ -26,6 +27,7 @@ from scripts.research.fdma_validation_rules import (  # noqa: E402
     normalize_observation_date,
     normalize_prefecture_code,
 )
+from scripts.research.research_io import strict_json_loads  # noqa: E402
 
 ROOT = Path("data/raw/fdma")
 REFERENCE = "reference/heatstroke003_code.xlsx"
@@ -502,19 +504,36 @@ def summarize(
     }
 
 
+def publish_archive_report(root: Path, report: ArchiveReport) -> Path:
+    """Preserve existing evidence and keep failed audits separate."""
+    accepted = not report["baseline_failures"] and report["reference_matches_baseline"]
+    filename = (
+        "historical-validation-report.json"
+        if accepted
+        else "historical-validation-report.failed.json"
+    )
+    destination = root / filename
+    raw = json.dumps(report, ensure_ascii=False, indent=2, allow_nan=False).encode("utf-8")
+    expected = strict_json_loads(raw)
+    # Stage the complete file on the same filesystem and publish without replacement.
+    with TemporaryDirectory(dir=root) as staging:
+        temporary = Path(staging) / filename
+        temporary.write_bytes(raw)
+        try:
+            destination.hardlink_to(temporary)
+        except FileExistsError:
+            if strict_json_loads(destination.read_bytes()) != expected:
+                raise ValueError(f"Existing report differs: {destination}") from None
+    return destination
+
+
 def main() -> None:
     """Write a local report; fail on structural errors or baseline regressions."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
     args = parser.parse_args()
     report = inspect_archive(args.root)
-    destination = args.root / "historical-validation-report.json"
-    temporary = destination.with_suffix(".json.part")
-    try:
-        temporary.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-        temporary.replace(destination)
-    finally:
-        temporary.unlink(missing_ok=True)
+    destination = publish_archive_report(args.root, report)
     print("YEAR | EXPECTED | ADMISSIBLE | TRANSPORTS | MISSING | UNEXPECTED | AMBIGUOUS ROWS")
     for year, counts in report["annual"].items():
         print(
