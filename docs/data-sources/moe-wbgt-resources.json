@@ -1,0 +1,117 @@
+{
+    "source_root":  "data/raw/moe/wbgt",
+    "resources":  [
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/2010/pilot/tokyo-august.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getSurveyData?data_type=0\u0026data_type=1\u0026location_type=2\u0026pref_cds=44\u0026date_from=20100801000000\u0026date_to=20100803230000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getSurveyData?data_type=0\u0026data_type=1\u0026location_type=2\u0026pref_cds=44\u0026date_from=20100801000000\u0026date_to=20100803230000",
+                          "sha256":  "1b02170ccba7d44752e9ffd604d5f7bee95b56b1c2d0b7bbc5e541e974091fa7",
+                          "original_metadata_sha256":  "0969367555ce4c82e7bf69b0e56f6a6f7f14fb79f1429eca8ae448409cafad52",
+                          "size_bytes":  137411
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/2015/pilot/tokyo-august.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getSurveyData?data_type=0\u0026data_type=1\u0026location_type=2\u0026pref_cds=44\u0026date_from=20150801000000\u0026date_to=20150803230000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getSurveyData?data_type=0\u0026data_type=1\u0026location_type=2\u0026pref_cds=44\u0026date_from=20150801000000\u0026date_to=20150803230000",
+                          "sha256":  "d303329dae46b69588725bbbc4d86af40bfd0f07baebc5c9aa6475007958b00a",
+                          "original_metadata_sha256":  "3e35188e5da7b17c091dbc5fcf196e320a7c3940b9e85886d72bcc054ffe3add",
+                          "size_bytes":  125969
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/2020/pilot/ishikari-august.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getSurveyData?data_type=0\u0026data_type=1\u0026location_type=2\u0026pref_cds=14\u0026date_from=20200801000000\u0026date_to=20200803230000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getSurveyData?data_type=0\u0026data_type=1\u0026location_type=2\u0026pref_cds=14\u0026date_from=20200801000000\u0026date_to=20200803230000",
+                          "sha256":  "b9cf5096e7b68ae29d01783585453df1bea7d3afea0eb791989681b93520f8c7",
+                          "original_metadata_sha256":  "08b721e41ce73ad85f63a1ab5233de61d001e218563e5c8bbfbe6f619b24c4e2",
+                          "size_bytes":  103073
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/2020/pilot/okinawa-august.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getSurveyData?data_type=0\u0026data_type=1\u0026location_type=2\u0026pref_cds=9194\u0026date_from=20200801000000\u0026date_to=20200803230000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getSurveyData?data_type=0\u0026data_type=1\u0026location_type=2\u0026pref_cds=9194\u0026date_from=20200801000000\u0026date_to=20200803230000",
+                          "sha256":  "86578448388ff83ec18e4db2487c734009cbb0f00fb095a7e4bce7bbe443255f",
+                          "original_metadata_sha256":  "4153c58250581a9b51b9a7d8291b9c6c820d5cbfebf4e640e32429d484242267",
+                          "size_bytes":  186666
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/2020/pilot/tokyo-august.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getSurveyData?data_type=0\u0026data_type=1\u0026location_type=2\u0026pref_cds=44\u0026date_from=20200801000000\u0026date_to=20200803230000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getSurveyData?data_type=0\u0026data_type=1\u0026location_type=2\u0026pref_cds=44\u0026date_from=20200801000000\u0026date_to=20200803230000",
+                          "sha256":  "450c94002fedcc570e11d5b5f4b73bed733ad182fe88795c80c3fb268a440bee",
+                          "original_metadata_sha256":  "8098934bc7ae1ffef21d52ee7e55fc7c1633c370de0df3412700187cca988143",
+                          "size_bytes":  137417
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/2025/pilot/tokyo-august.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getSurveyData?data_type=0\u0026data_type=1\u0026location_type=2\u0026pref_cds=44\u0026date_from=20250801000000\u0026date_to=20250803230000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getSurveyData?data_type=0\u0026data_type=1\u0026location_type=2\u0026pref_cds=44\u0026date_from=20250801000000\u0026date_to=20250803230000",
+                          "sha256":  "70b6885330ba1c48dc11cb41887478e2b9aa7a22df30666fe7835b0fe82c0bb0",
+                          "original_metadata_sha256":  "d5cb75f9af998e3d7a88ada7174548fdc99a02999507c83088a35c32cba76383",
+                          "size_bytes":  125969
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/2026/pilot/tokyo-august.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getSurveyData?data_type=0\u0026data_type=1\u0026location_type=2\u0026pref_cds=44\u0026date_from=20260801000000\u0026date_to=20260803230000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getSurveyData?data_type=0\u0026data_type=1\u0026location_type=2\u0026pref_cds=44\u0026date_from=20260801000000\u0026date_to=20260803230000",
+                          "sha256":  "fd8f6bd3aa88f714a03169ffe68deb8d5ce44a90ca86d55254632be413978e43",
+                          "original_metadata_sha256":  "0849c55a1a07ffd12602399143bbc20e6e5d0bd236b482aa0ace62b01c0072be",
+                          "size_bytes":  125969
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/2026/pilot/tokyo-september.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getSurveyData?data_type=0\u0026data_type=1\u0026location_type=2\u0026pref_cds=44\u0026date_from=20260919000000\u0026date_to=20260921230000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getSurveyData?data_type=0\u0026data_type=1\u0026location_type=2\u0026pref_cds=44\u0026date_from=20260919000000\u0026date_to=20260921230000",
+                          "sha256":  "6283c5c0a40779efbe2576fe4a567fa7508bff80fcf2f941d64ca8cfd9acab28",
+                          "original_metadata_sha256":  "3367cba731ad7fa9cf232b1b0698f3cee4d18b039fb1b34b383d653f9aa0bb90",
+                          "size_bytes":  125969
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/reference/api-manual.pdf",
+                          "requested_url":  "https://www.wbgt.env.go.jp/man15NH/wbgt_data_api_service_manual.pdf",
+                          "effective_url":  "https://www.wbgt.env.go.jp/man15NH/wbgt_data_api_service_manual.pdf",
+                          "sha256":  "a29848c1fdab3d756261f548601741cadf8973c05fe2e6d0754fd2b4efdbc105",
+                          "original_metadata_sha256":  "a0fbc764392c86db5a0a7251d86d437955656ab9030bae9ff8537ebd597fb245",
+                          "size_bytes":  393925
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/reference/definition.html",
+                          "requested_url":  "https://www.wbgt.env.go.jp/wbgt_detail.php",
+                          "effective_url":  "https://www.wbgt.env.go.jp/wbgt_detail.php",
+                          "sha256":  "3944e4add4cfcc9bbdbba635a9bbe35cb4901118e616974b994c4ef3248b89bf",
+                          "original_metadata_sha256":  "80809b042ed81fa97e9ca43da30f9b2b055428b3eebf041187061b9ee3a7ea77",
+                          "size_bytes":  25357
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/reference/download.html",
+                          "requested_url":  "https://www.wbgt.env.go.jp/wbgt_data_download.php",
+                          "effective_url":  "https://www.wbgt.env.go.jp/wbgt_data_download.php",
+                          "sha256":  "d2bdaba5814f113bafbfee77f9270f2cb101d61adf54de78d137a3738f72ac46",
+                          "original_metadata_sha256":  "ef36ad2c2a614e56193e7f772b55dd3deae4182a7a3400aa42acbcd6f3a8a75e",
+                          "size_bytes":  25683
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/reference/download-help.html",
+                          "requested_url":  "https://www.wbgt.env.go.jp/wbgt_data_download_help.php",
+                          "effective_url":  "https://www.wbgt.env.go.jp/wbgt_data_download_help.php",
+                          "sha256":  "2c8f0b92acc3887fe6c7da13d3b10d8abbc0436f29f4518d650d990dc9a51e12",
+                          "original_metadata_sha256":  "550d58bf2929eec805c423a216d84e7d04f0a4964c044fddb8548feaeb7f18c6",
+                          "size_bytes":  22535
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/reference/revision-history.html",
+                          "requested_url":  "https://www.wbgt.env.go.jp/wbgt_data_download_history.php",
+                          "effective_url":  "https://www.wbgt.env.go.jp/wbgt_data_download_history.php",
+                          "sha256":  "4d2f5b92e7881577d0c0e16399f94ef1373f0d85617cb10e8833e78e127ac31c",
+                          "original_metadata_sha256":  "9230f6fb64e965bda9673f89e1b27db7b3de13f0ee4f922a858d3191ba23b4c5",
+                          "size_bytes":  13938
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/reference/station-master.csv",
+                          "requested_url":  "https://www.wbgt.env.go.jp/man15NH/wbgt_point_master-20260515.csv",
+                          "effective_url":  "https://www.wbgt.env.go.jp/man15NH/wbgt_point_master-20260515.csv",
+                          "sha256":  "684fd9b005eac994bed219d042e6b80f4444ab7896537078b0ce3b0ad4a0c5a4",
+                          "original_metadata_sha256":  "eb8f489a8a60a91166fa1a27008903d575da758a5552998d20f35c762ebbe2fa",
+                          "size_bytes":  130112
+                      }
+                  ]
+}

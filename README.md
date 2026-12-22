@@ -258,6 +258,11 @@ scientific artifacts are excluded from Git by default.
 | [Scientific Validation Strategy](docs/validation-strategy.md) | Evaluation methodology and scoring rules |
 | [Architecture Decision Records](docs/adr/README.md) | Rationale and consequences of architectural decisions |
 | [Initial Design Review](docs/design-review.md) | Design consistency and unresolved feasibility questions |
+| [Institutional Data Source Investigation](docs/data-sources/README.md) | Empirical assessment of institutional datasets |
+| [FDMA Source Investigation](docs/data-sources/fdma.md) | Emergency transport data, historical schemas and validation findings |
+| [FDMA Source Anomaly Register](docs/data-sources/fdma-source-anomalies.md) | Historical source irregularities and documented exceptions |
+| [FDMA Data Quality Policy](docs/data-sources/fdma-data-quality-policy.md) | Reconstruction rules, provenance and analytical eligibility |
+| [FDMA Historical Information Availability](docs/data-sources/fdma-information-availability.md) | Statistical revisions, publication granularity and historical information availability |
 
 ## Development status
 
@@ -268,18 +273,35 @@ protocol have been defined.
 The Python development environment and cross-platform
 continuous integration pipeline are established.
 
-The next step is to confront the proposed methodology
-with the actual institutional datasets, beginning
-with FDMA emergency transport records.
+The historical FDMA outcome audit has been completed.
 
-At this stage, no empirical conclusion regarding
-predictive performance can be drawn.
+The nineteen annual workbooks contain 120,262 admissible reported daily prefecture-level observations, representing approximately 1.16 million recorded emergency transports.
+
+The period 2015-2026 provides twelve consecutive collection seasons with complete reported target coverage.
+
+Historical anomalies have been investigated, and explicit policies have been established to distinguish reported information from deterministic reconstruction and unresolved missingness.
+
+A comparison of four preliminary weekly publications with archived
+observations establishes that 134 of the 188 prefecture-week counts
+examined were subsequently revised.
+
+The cumulative absolute revision represents 2.09% of the
+preliminary transport volume.
+
+The historical availability of recent daily prefecture-level
+transport counts has not been established. These counts are
+therefore excluded from the initial operational predictive inputs.
+
+The next investigation concerns the availability, quality and
+integration of historical meteorological observations.
+
+Data integration, statistical estimation and predictive evaluation have not yet been completed.
 
 | Phase | Scope | Status |
 | --- | --- | --- |
 | 0 | Environment setup | Complete |
 | 1 | Requirements and system design | Complete |
-| 2 | Data source investigation | Planned |
+| 2 | Data source investigation | In progress |
 | 3 | Data engineering | Planned |
 | 4 | Exploratory data analysis | Planned |
 | 5 | Statistical modelling | Planned |

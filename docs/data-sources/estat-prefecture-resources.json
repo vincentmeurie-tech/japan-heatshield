@@ -1,0 +1,320 @@
+{
+    "source_root":  "data/raw/estat/prefecture-population",
+    "resources":  [
+                      {
+                          "relative_path":  "annual/2006-table-03.xls",
+                          "requested_url":  "https://www.e-stat.go.jp/SG1/estat/Xlsdl.do?sinfid=000001075418",
+                          "effective_url":  "https://www.e-stat.go.jp/stat-search/files/data?sinfid=000001075418\u0026ext=xls",
+                          "sha256":  "fa782f2edd23d1b8c812e9f02b143731c619cb974844306b30c8012360cc3efa",
+                          "size_bytes":  29696
+                      },
+                      {
+                          "relative_path":  "annual/2007-table-02.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2007np/zuhyou/05k19-2.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2007np/zuhyou/05k19-2.xls",
+                          "sha256":  "1717afe40c8601acc4fb48e215a133807511bc99d988ab4dfece2c828b38076a",
+                          "size_bytes":  28160
+                      },
+                      {
+                          "relative_path":  "annual/2007-table-03.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2007np/zuhyou/05k19-3.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2007np/zuhyou/05k19-3.xls",
+                          "sha256":  "e57113c97fb9fd3231883521c8089d740f06426e0c44535484c549b4fb15e798",
+                          "size_bytes":  30208
+                      },
+                      {
+                          "relative_path":  "annual/2008-table-02.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2008np/zuhyou/05k20-2.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2008np/zuhyou/05k20-2.xls",
+                          "sha256":  "f5b85e5ff98632cc2ab6822101fa9eec8110dd6214e69cbf12d8bbca1a4eed80",
+                          "size_bytes":  28160
+                      },
+                      {
+                          "relative_path":  "annual/2008-table-03.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2008np/zuhyou/05k20-3.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2008np/zuhyou/05k20-3.xls",
+                          "sha256":  "2e59659999aa0566a3b52faef4f6e6626c551af7c107185a5752666a5c8af00a",
+                          "size_bytes":  29696
+                      },
+                      {
+                          "relative_path":  "annual/2009-table-02.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2009np/zuhyou/05k21-2.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2009np/zuhyou/05k21-2.xls",
+                          "sha256":  "ef30ecad60e59d2eba992e5acbe1078a7fd79610305c704898464912428dd61b",
+                          "size_bytes":  31744
+                      },
+                      {
+                          "relative_path":  "annual/2009-table-03.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2009np/zuhyou/05k21-3.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2009np/zuhyou/05k21-3.xls",
+                          "sha256":  "e387af4c610c6c12c4f6f74bbb04a8a7204702fda72f407b476386d53fdb5a33",
+                          "size_bytes":  33280
+                      },
+                      {
+                          "relative_path":  "annual/2010-table-02.xlsx",
+                          "requested_url":  "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=0\u0026statInfId=000012660889",
+                          "effective_url":  "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=0\u0026statInfId=000012660889",
+                          "sha256":  "026e7c31f51eef4d95a066ad6b05fff220a86c21c3aab3b22bfe3abe0af02ba1",
+                          "size_bytes":  37795
+                      },
+                      {
+                          "relative_path":  "annual/2011-table-02.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2011np/zuhyou/05k23-2.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2011np/zuhyou/05k23-2.xls",
+                          "sha256":  "1297ec0e69e84c69f8373272fa60535d4dc7517a90faadc9a497d2d9ad169cdc",
+                          "size_bytes":  32256
+                      },
+                      {
+                          "relative_path":  "annual/2011-table-03.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2011np/zuhyou/05k23-3.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2011np/zuhyou/05k23-3.xls",
+                          "sha256":  "e81b8a50f810e9ff873e906894bfa1541937de632f1f9fec922a7f39761f7098",
+                          "size_bytes":  33792
+                      },
+                      {
+                          "relative_path":  "annual/2012-table-02.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2012np/zuhyou/05k24-2.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2012np/zuhyou/05k24-2.xls",
+                          "sha256":  "65aeed6b5d6842438ebdcd52d23e7325e90640edd851aea03447c7c0948a4ca7",
+                          "size_bytes":  38400
+                      },
+                      {
+                          "relative_path":  "annual/2012-table-03.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2012np/zuhyou/05k24-3.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2012np/zuhyou/05k24-3.xls",
+                          "sha256":  "0d982f0352abfec0e79359285a7e894ca52e665e46372485288389576c9757b6",
+                          "size_bytes":  39936
+                      },
+                      {
+                          "relative_path":  "annual/2013-table-02.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2013np/zuhyou/05k25-2.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2013np/zuhyou/05k25-2.xls",
+                          "sha256":  "ede55525c5a8c0d888737f5e3da114e41e0905fbb6c3357e6250dedaffc41c99",
+                          "size_bytes":  37888
+                      },
+                      {
+                          "relative_path":  "annual/2013-table-03.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2013np/zuhyou/05k25-3.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2013np/zuhyou/05k25-3.xls",
+                          "sha256":  "b57638874dd1b5f8559b23d4fc4af0d9d7b92d10f1a930c1d3a17543b5a29032",
+                          "size_bytes":  39424
+                      },
+                      {
+                          "relative_path":  "annual/2014-table-02.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2014np/zuhyou/05k26-2.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2014np/zuhyou/05k26-2.xls",
+                          "sha256":  "5b324e36ae2f6cb8510b4d09ee1d12f7b84667df9da4693d93c8fb405d43a97c",
+                          "size_bytes":  41984
+                      },
+                      {
+                          "relative_path":  "annual/2014-table-03.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2014np/zuhyou/05k26-3.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2014np/zuhyou/05k26-3.xls",
+                          "sha256":  "e848765cdf08faf2a95c279136476e4584d3a3b5c4f83942a8260f22b5228c1f",
+                          "size_bytes":  45568
+                      },
+                      {
+                          "relative_path":  "annual/2015-table-02.xls",
+                          "requested_url":  "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=0\u0026statInfId=000031495550",
+                          "effective_url":  "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=0\u0026statInfId=000031495550",
+                          "sha256":  "501380d6dd363e37616a5fdf435ce759ceef2bb0164b72dda8d0d97f4283663c",
+                          "size_bytes":  103936
+                      },
+                      {
+                          "relative_path":  "annual/2016-table-02.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2016np/zuhyou/05k28-2.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2016np/zuhyou/05k28-2.xls",
+                          "sha256":  "4ef926d5c65e6b5db6bbc47db5d3ba1b1ca3d013bf0423a4b97fad30af749796",
+                          "size_bytes":  40960
+                      },
+                      {
+                          "relative_path":  "annual/2016-table-03.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2016np/zuhyou/05k28-3.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2016np/zuhyou/05k28-3.xls",
+                          "sha256":  "4fc086c7c052dd902ad57609481cb4568990abad1f854921baf4e945b6854de1",
+                          "size_bytes":  42496
+                      },
+                      {
+                          "relative_path":  "annual/2017-table-02.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2017np/zuhyou/05k29-2.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2017np/zuhyou/05k29-2.xls",
+                          "sha256":  "dda7042211cdf61acd2792eb1c1de4717697c40d99b2fab62a2314c934f83be4",
+                          "size_bytes":  42496
+                      },
+                      {
+                          "relative_path":  "annual/2017-table-03.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2017np/zuhyou/05k29-3.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2017np/zuhyou/05k29-3.xls",
+                          "sha256":  "02407b4e9c5c658269d8a47eca621c99f805381ddcd8d855d5b76e6d580dabe2",
+                          "size_bytes":  44544
+                      },
+                      {
+                          "relative_path":  "annual/2018-table-02.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2018np/zuhyou/05k30-2.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2018np/zuhyou/05k30-2.xls",
+                          "sha256":  "2b27acd9b8d42a1f56aad6b834ac8b66df9fb75d25844e28d6a6d0d31df83599",
+                          "size_bytes":  42496
+                      },
+                      {
+                          "relative_path":  "annual/2018-table-03.xls",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2018np/zuhyou/05k30-3.xls",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2018np/zuhyou/05k30-3.xls",
+                          "sha256":  "d9022aa25304d21755ebea6ba3984e88ce40ec42097a8b9bed5b031e59fab974",
+                          "size_bytes":  44544
+                      },
+                      {
+                          "relative_path":  "annual/2019-table-02.xlsx",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2019np/zuhyou/05k01-2.xlsx",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2019np/zuhyou/05k01-2.xlsx",
+                          "sha256":  "e675fc5660639f1fc29d732ed15333bea4f543dd1144c5070e35898b698513f4",
+                          "size_bytes":  20038
+                      },
+                      {
+                          "relative_path":  "annual/2019-table-03.xlsx",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2019np/zuhyou/05k01-3.xlsx",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2019np/zuhyou/05k01-3.xlsx",
+                          "sha256":  "99b0654f4b9e676d7941434f18b15b37edf26f1674451544f08d13ba9b4dfd1c",
+                          "size_bytes":  20336
+                      },
+                      {
+                          "relative_path":  "annual/2020-table-02.xls",
+                          "requested_url":  "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=4\u0026statInfId=000032153670",
+                          "effective_url":  "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=4\u0026statInfId=000032153670",
+                          "sha256":  "d1cdcf810f4eb8c5151e84a1a8417c47a8de516d732058a76269f7014975bcfe",
+                          "size_bytes":  104448
+                      },
+                      {
+                          "relative_path":  "annual/2021-table-02.xlsx",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2021np/zuhyou/05k2021-2.xlsx",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2021np/zuhyou/05k2021-2.xlsx",
+                          "sha256":  "5acd98b56ab29648d39c780098826c8916cd5daddf663bcf72d1198e32aef226",
+                          "size_bytes":  20471
+                      },
+                      {
+                          "relative_path":  "annual/2021-table-03.xlsx",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2021np/zuhyou/05k2021-3.xlsx",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2021np/zuhyou/05k2021-3.xlsx",
+                          "sha256":  "6b2e41908f2de3141232ef5d1b2a68939e9f9d745572f7399defc56a74e11f2e",
+                          "size_bytes":  20852
+                      },
+                      {
+                          "relative_path":  "annual/2022-table-02.xlsx",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2022np/zuhyou/05k2022-2.xlsx",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2022np/zuhyou/05k2022-2.xlsx",
+                          "sha256":  "c91ad5d7dd29f067f0d20d27575e8fcc1ab1fb8dc7871b1393080a3b5e682fc2",
+                          "size_bytes":  20427
+                      },
+                      {
+                          "relative_path":  "annual/2022-table-03.xlsx",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2022np/zuhyou/05k2022-3.xlsx",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2022np/zuhyou/05k2022-3.xlsx",
+                          "sha256":  "e512764a1168128ece0da99927da245d802d8f4487ce90556b23c9b39c9a27f5",
+                          "size_bytes":  20697
+                      },
+                      {
+                          "relative_path":  "annual/2023-table-02.xlsx",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2023np/zuhyou/05k2023-2.xlsx",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2023np/zuhyou/05k2023-2.xlsx",
+                          "sha256":  "53a63aea1b02c672f25a9e9e563f9c698901a52e651dd8d2e81c2ef1092d1a47",
+                          "size_bytes":  20586
+                      },
+                      {
+                          "relative_path":  "annual/2023-table-03.xlsx",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2023np/zuhyou/05k2023-3.xlsx",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2023np/zuhyou/05k2023-3.xlsx",
+                          "sha256":  "74e8eac39b36d9b7c33abb869b06e14539e538ed60a1ee40026c0f7a2afe4d43",
+                          "size_bytes":  20952
+                      },
+                      {
+                          "relative_path":  "annual/2024-table-02.xlsx",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2024np/zuhyou/05k2024-2.xlsx",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2024np/zuhyou/05k2024-2.xlsx",
+                          "sha256":  "171c9930a3c881c42ded00fbaace83b4e6dd226d1a90cfddecd1daca2e376e82",
+                          "size_bytes":  20612
+                      },
+                      {
+                          "relative_path":  "annual/2024-table-03.xlsx",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2024np/zuhyou/05k2024-3.xlsx",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2024np/zuhyou/05k2024-3.xlsx",
+                          "sha256":  "7016dc3f8d93f2c70674eec9c49a8d8a1a338d5b3e9939939d28633da239cc08",
+                          "size_bytes":  20855
+                      },
+                      {
+                          "relative_path":  "annual/2025-table-02.xlsx",
+                          "requested_url":  "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=4\u0026statInfId=000040526975",
+                          "effective_url":  "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=4\u0026statInfId=000040526975",
+                          "sha256":  "665affc75d0e4066063c92cb83c781067bbc07d2732376480ea09a7230c50454",
+                          "size_bytes":  74747
+                      },
+                      {
+                          "relative_path":  "reference/2006-publication.html",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2006np/index.html",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2006np/index.html",
+                          "sha256":  "79ad6708930c2f340d49ec5e5bbd58e915a2d7d80c742400916d1506b58e1593",
+                          "size_bytes":  17637
+                      },
+                      {
+                          "relative_path":  "reference/2010-census-catalogue.html",
+                          "requested_url":  "https://www.e-stat.go.jp/stat-search/files?lid=000001084274\u0026layout=datalist",
+                          "effective_url":  "https://www.e-stat.go.jp/stat-search/files?lid=000001084274\u0026layout=datalist",
+                          "sha256":  "258266c92489d6cb0aabd19e1de2127df9068287f633afda06432cfb366c453c",
+                          "size_bytes":  153448
+                      },
+                      {
+                          "relative_path":  "reference/2015-census-catalogue.html",
+                          "requested_url":  "https://www.e-stat.go.jp/stat-search/files?lid=000001163203\u0026layout=datalist",
+                          "effective_url":  "https://www.e-stat.go.jp/stat-search/files?lid=000001163203\u0026layout=datalist",
+                          "sha256":  "0590114e5af480c8afadd8eba0f839232eeaf0e8848d80b6dadebfc7e2f5c016",
+                          "size_bytes":  153466
+                      },
+                      {
+                          "relative_path":  "reference/2020-census-catalogue.html",
+                          "requested_url":  "https://www.e-stat.go.jp/stat-search/files?layout=datalist\u0026lid=000001285836\u0026page=1",
+                          "effective_url":  "https://www.e-stat.go.jp/stat-search/files?layout=datalist\u0026lid=000001285836\u0026page=1",
+                          "sha256":  "160ca86aad7af359c12864a4e7fffd7de9ed40d73c30d7c2407670e6fd902c31",
+                          "size_bytes":  153878
+                      },
+                      {
+                          "relative_path":  "reference/2025-publication.html",
+                          "requested_url":  "https://www.e-stat.go.jp/en/stat-search/files?stat_infid=000040526975",
+                          "effective_url":  "https://www.e-stat.go.jp/en/stat-search/files?stat_infid=000040526975",
+                          "sha256":  "54a1faeffda7533b0487619cb788852095ec024b130ed2c25b91303853162c84",
+                          "size_bytes":  103406
+                      },
+                      {
+                          "relative_path":  "reference/historical-catalogue.html",
+                          "requested_url":  "https://www.e-stat.go.jp/en/stat-search/files?cycle=0\u0026tclass=000001039703",
+                          "effective_url":  "https://www.e-stat.go.jp/en/stat-search/files?cycle=0\u0026tclass=000001039703",
+                          "sha256":  "450d326415521b2fb23635999e2c8fa51bb79c32275cc5b262cbab269a658964",
+                          "size_bytes":  136300
+                      },
+                      {
+                          "relative_path":  "reference/publication-chronology.html",
+                          "requested_url":  "https://www.stat.go.jp/data/jinsui/2.htm",
+                          "effective_url":  "https://www.stat.go.jp/data/jinsui/2.htm",
+                          "sha256":  "0dba0497103444f2e086a0bbc6e99ca904f05cfa6d3ba75341ea6567edab3a8b",
+                          "size_bytes":  24538
+                      },
+                      {
+                          "relative_path":  "revised/2000-2020-table-05.xlsx",
+                          "requested_url":  "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=4\u0026statInfId=000013168605",
+                          "effective_url":  "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=4\u0026statInfId=000013168605",
+                          "sha256":  "9e28da4c0ef8c2680577ad5ef0b0a78023d389113f66c85ab9e52bdbed89a1fc",
+                          "size_bytes":  38761
+                      },
+                      {
+                          "relative_path":  "revised/2000-2020-table-09.xlsx",
+                          "requested_url":  "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=4\u0026statInfId=000013168609",
+                          "effective_url":  "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=4\u0026statInfId=000013168609",
+                          "sha256":  "e978dbe684f2d38b6c86d35b59eaaa8a196b2e360e0271d5d7ef4a3f6b00d8ab",
+                          "size_bytes":  512350
+                      },
+                      {
+                          "relative_path":  "revised/2000-2020-table-10.xlsx",
+                          "requested_url":  "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=4\u0026statInfId=000013168610",
+                          "effective_url":  "https://www.e-stat.go.jp/en/stat-search/file-download?fileKind=4\u0026statInfId=000013168610",
+                          "sha256":  "171f76414f39348c6617891b49be2958f02bd91d4929cec9b6665090cc94ece8",
+                          "size_bytes":  139352
+                      }
+                  ]
+}

@@ -120,6 +120,81 @@ comparison.
 Excluded observations and exclusion reasons must
 be documented.
 
+### 5.1 Target provenance and sensitivity analysis
+
+The historical FDMA investigation establishes that structural admissibility does not necessarily imply suitability for statistical estimation.
+
+An admissible reported count may be contradicted by supplementary classifications. Conversely, an absent total may be uniquely determined by the statistical information supplied alongside it.
+
+These situations require distinct scientific eligibility decisions.
+
+Let $\Omega$ denote the expected observation domain and let $E_c(g,t)$ denote the eligibility predicate associated with scientific context $c$.
+
+The analytical sample is defined as:
+
+$$
+\Omega_c =
+\{(g,t)\in\Omega : E_c(g,t)=1\}
+$$
+
+The eligibility predicate must account for the observation status, value origin, relevant quality findings and applicable temporal restrictions.
+
+The primary evaluation sample should preferentially contain directly reported target counts without unresolved target-related contradictions.
+
+Deterministically reconstructed targets may be included in explicitly documented alternative samples when their reconstruction policies have been satisfied.
+
+The sensitivity analysis must distinguish two effects.
+
+First, the effect of including reconstructed values during model estimation can be assessed by comparing models trained under different eligibility policies and evaluated on the same reference sample.
+
+Second, the effect of including reconstructed values in the evaluation sample can be assessed using a fixed model configuration and explicitly identified alternative evaluation domains.
+
+Where evaluation domains differ, their composition, sample sizes and outcome distributions must be reported. Differences in aggregate scores must not be attributed solely to differences in predictive performance.
+
+Observations affected by unresolved daily reconciliation failures must remain identifiable. Their inclusion or exclusion must be determined before final model evaluation.
+
+Missing observation keys must not contribute fabricated outcomes to model estimation or predictive scoring.
+
+All eligibility policies must be established before examination of the final held-out test results.
+
+For operational forecast simulation, reconstructed values used as historical inputs must additionally satisfy the relevant information availability constraints.
+
+The empirical findings and authorized reconstruction conditions are documented in the [FDMA data quality policy](data-sources/fdma-data-quality-policy.md).
+
+### 5.2 Statistical versions and historical availability
+
+The FDMA publication investigation establishes that preliminary
+weekly transport counts and their subsequently archived equivalents
+are not generally identical.
+
+Operational forecast evaluation must not benefit from statistical
+revisions that were unavailable at the simulated issuance time.
+
+The eligibility of outcome-derived predictive information must
+therefore be established for the specific statistical version and
+observation resolution used.
+
+The initial operational evaluation excludes daily autoregressive
+transport variables and recent transport moving averages derived
+from the retrospectively available FDMA archive.
+
+Published weekly or monthly surveillance statistics may be considered
+in subsequent evaluation protocols if their historical availability
+can be established.
+
+Reference outcomes used for predictive scoring may originate from a
+later consolidated dataset version.
+
+The reference outcome version and eligibility policy must remain
+fixed throughout a comparative evaluation.
+
+Where a model using historically available surveillance statistics
+is compared with a model without such information, both models must
+be evaluated against the same reference outcomes and evaluation
+domain.
+
+See the [FDMA historical information availability investigation](data-sources/fdma-information-availability.md).
+
 ## 6. Reference models
 
 ### 6.1 Baseline registry
@@ -136,6 +211,16 @@ and evaluation context.
 
 Persistence requires evidence that recent outcome
 observations are available at prediction time.
+
+The FDMA historical investigation has not established the
+point-in-time availability of recent daily prefecture-level outcome
+counts.
+
+B03 is therefore excluded from the initial operational evaluation
+unless sufficient historical availability evidence is established.
+
+Its definition is retained in the baseline registry for compatible
+retrospective evaluations or subsequent operational extensions.
 
 ### 6.2 Baseline construction
 
@@ -199,6 +284,26 @@ historical training targets and explanatory variables.
 
 The fold construction must respect reporting delays,
 overlapping target periods and forecast issuance times.
+
+Let $c_j$ denote the simulated model training information cutoff
+for fold $j$.
+
+A training target associated with statistical version $v$ is
+eligible only if its availability is established and:
+
+$$
+a(g,t,v)\leq c_j
+$$
+
+The observation date alone is insufficient to establish this
+condition.
+
+Reference targets used for subsequent evaluation may originate from
+a later statistical version, provided that they do not influence
+model estimation, feature selection or prediction construction.
+
+The training and evaluation datasets must preserve the lineage
+required to distinguish these statistical versions.
 
 ### 7.3 Rolling-window sensitivity analysis
 

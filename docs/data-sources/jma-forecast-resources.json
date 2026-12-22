@@ -1,0 +1,85 @@
+{
+  "source_root": "data/raw/jma/forecast",
+  "resources": [
+    {
+      "relative_path": "pilot/mesmodel_171205.zip",
+      "requested_url": "https://www.data.jma.go.jp/developer/gpv_sample/mesmodel_171205.zip",
+      "effective_url": "https://www.data.jma.go.jp/developer/gpv_sample/mesmodel_171205.zip",
+      "sha256": "8DC4C542DF80174D0A53BE3926696189918046A1992A4FEF1B5ED35DF2FBE5BA",
+      "original_metadata_sha256": "4E7D4D2DE8F93F12F3E055B9977E7D314FAC1F31ECD2D3D3927C76DD1D9ED32E",
+      "size_bytes": 90522259
+    },
+    {
+      "relative_path": "reference/dias-download-help.html",
+      "requested_url": "https://diasjp.net/en/use/howto_download/",
+      "effective_url": "https://diasjp.net/en/use/howto_download/",
+      "sha256": "0116BE5A60BBCA2A646D27FB1A71F11A20EE36BD2989D648632013A774A32C9D",
+      "original_metadata_sha256": "A7F2F8C03A5CEBD016632086597EBEB00A065BDAE4E7C5979D4AE63A78718F99",
+      "size_bytes": 132981
+    },
+    {
+      "relative_path": "reference/dias-gpv.html",
+      "requested_url": "https://search.diasjp.net/en/dataset/GPV",
+      "effective_url": "https://search.diasjp.net/en/dataset/GPV",
+      "sha256": "714DF20AEE180C56A6BB601058B9A56EFCE9A76255FC4C40D706FC1563739A24",
+      "original_metadata_sha256": "F0BCAA3925121A2C5EB880ADC2722F01A0A10748A88DA3F6A5D7B674B537FB19",
+      "size_bytes": 20017
+    },
+    {
+      "relative_path": "reference/dias-terms.html",
+      "requested_url": "https://diasjp.net/en/terms/",
+      "effective_url": "https://diasjp.net/en/terms/",
+      "sha256": "567BFE4038C69B1F982F75DF531C1278B352185629AF5F436DE627D55E45A8C1",
+      "original_metadata_sha256": "904C9D63D4BBD0C81C4AA666A4E59B8CE48E695DB2556AC07845E11E59A4B761",
+      "size_bytes": 182956
+    },
+    {
+      "relative_path": "reference/jma-sample-catalogue.html",
+      "requested_url": "https://www.data.jma.go.jp/developer/gpv_sample.html",
+      "effective_url": "https://www.data.jma.go.jp/developer/gpv_sample.html",
+      "sha256": "CC1BAD61CF0993C083926384E71B77E3CAC49EBAC7C1EB76C050CBE7147B53A8",
+      "original_metadata_sha256": "9BB776D4D05633CD15764A2C6960123A6B310A6DDEB911B8FE948EEF23A0297A",
+      "size_bytes": 31984
+    },
+    {
+      "relative_path": "reference/jma-terms.html",
+      "requested_url": "https://www.jma.go.jp/jma/en/copyright.html",
+      "effective_url": "https://www.jma.go.jp/jma/en/copyright.html",
+      "sha256": "FF851548D5D8351C5B64ABB3B253A540469A98C8FC25AD539B8B51A4B89D6F62",
+      "original_metadata_sha256": "C49B65DCAAD047CAC822E67946F9200FEBBB08E9316520686C0DE73AAFB3F929",
+      "size_bytes": 13749
+    },
+    {
+      "relative_path": "reference/jma-wis-gsm.html",
+      "requested_url": "https://www.wis-jma.go.jp/cms/gsm/",
+      "effective_url": "https://www.wis-jma.go.jp/cms/gsm/",
+      "sha256": "7433D0CA3FDA4F76DFAC96563433504286F16BF4BFE0382172AAAC6BA6593B41",
+      "original_metadata_sha256": "96259AA0040411A712B632FCF514FDB848B58736C2BDC95395B19A2EA2901534",
+      "size_bytes": 4470
+    },
+    {
+      "relative_path": "reference/jmbsc-msm.html",
+      "requested_url": "https://www.jmbsc.or.jp/jp/online/file/f-online10200.html",
+      "effective_url": "https://www.jmbsc.or.jp/jp/online/file/f-online10200.html",
+      "sha256": "5DA2D9F774436F2D4BA99A56015D88B1CF7455BAF7D3FB65BC5B9F3D3D47E79C",
+      "original_metadata_sha256": "FD6E01AE61189A23AF27DD61384AF01F7B88C39F86CC0EB9C31FC949ACCE4539",
+      "size_bytes": 13458
+    },
+    {
+      "relative_path": "reference/kyoto-original-gpv.html",
+      "requested_url": "https://database.rish.kyoto-u.ac.jp/arch/jmadata/gpv-original.html",
+      "effective_url": "https://database.rish.kyoto-u.ac.jp/arch/jmadata/gpv-original.html",
+      "sha256": "922363C7264FF60C0D89E5E21FF2862ECF3005F6AEA4FFF7A9A966EAB2CB20D9",
+      "original_metadata_sha256": "9B6F7F8BA203A7A6AF4D97E728557128ED66220C20F59185AFF7A706B43985D1",
+      "size_bytes": 3856
+    },
+    {
+      "relative_path": "reference/kyoto-rish.html",
+      "requested_url": "https://database.rish.kyoto-u.ac.jp/arch/jmadata/",
+      "effective_url": "https://database.rish.kyoto-u.ac.jp/arch/jmadata/",
+      "sha256": "43F26DA89DA6E1650B0CF23CB9A38C017C3775034943EF0B387F6CCBEF580794",
+      "original_metadata_sha256": "A29FE08D4113DDBECF7C8215EF59EB414571D19CD4EC13F03DD674FAE0DB7F50",
+      "size_bytes": 8416
+    }
+  ]
+}

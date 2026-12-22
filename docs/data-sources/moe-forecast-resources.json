@@ -1,0 +1,85 @@
+{
+    "source_root":  "data/raw/moe/wbgt/forecast",
+    "resources":  [
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/forecast/2020/pilot/pre-archive-tokyo.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=3\u0026wbgt_nos=44132\u0026forecast_origin_date=20200801060000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=3\u0026wbgt_nos=44132\u0026forecast_origin_date=20200801060000",
+                          "sha256":  "7b05e06743e6b1a7293f6d6ca56105eb8e4dc7ee7dd852d1d7fcd017e3a4e7de",
+                          "original_metadata_sha256":  "6107b4e09412ce1031085314c3b685fbc30cd4bcc666b0bbaaf91a2bf3bcaae9",
+                          "size_bytes":  40
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/forecast/2021/pilot/august-origin.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=3\u0026wbgt_nos=44132\u0026wbgt_nos=14163\u0026wbgt_nos=91197\u0026forecast_origin_date=20210801060000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=3\u0026wbgt_nos=44132\u0026wbgt_nos=14163\u0026wbgt_nos=91197\u0026forecast_origin_date=20210801060000",
+                          "sha256":  "65b560e8534365b642d7ffb69f55a8afa90cac066cbf3d42910b36438565811a",
+                          "original_metadata_sha256":  "539cb06ff7e4eb45482b0cb1091d2d86ab2c99597b8a7bcec1018e1dd76b14bc",
+                          "size_bytes":  8290
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/forecast/2023/pilot/august-origin.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=3\u0026wbgt_nos=44132\u0026wbgt_nos=14163\u0026wbgt_nos=91197\u0026forecast_origin_date=20230801060000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=3\u0026wbgt_nos=44132\u0026wbgt_nos=14163\u0026wbgt_nos=91197\u0026forecast_origin_date=20230801060000",
+                          "sha256":  "6c43df4b4a182016f590a74733d7aeb305cb8b1a92963cfe5bd18817585805fe",
+                          "original_metadata_sha256":  "48d963c91f58576d5e740c193732d9dd485211ec70ec0e0c6d9d55a3bd09112b",
+                          "size_bytes":  8290
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/forecast/2025/pilot/august-origin.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=3\u0026wbgt_nos=44132\u0026wbgt_nos=14163\u0026wbgt_nos=91197\u0026forecast_origin_date=20250801060000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=3\u0026wbgt_nos=44132\u0026wbgt_nos=14163\u0026wbgt_nos=91197\u0026forecast_origin_date=20250801060000",
+                          "sha256":  "b3023cb15bd8abe249160111be46efc9eebab071b065e319ac6132ed66a004c7",
+                          "original_metadata_sha256":  "da2d8049adf9f5e861681b3e88f6be31d92ed015d456478d50bdbd291c2ed644",
+                          "size_bytes":  8290
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/forecast/2026/pilot/august-origin.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=3\u0026wbgt_nos=44132\u0026wbgt_nos=14163\u0026wbgt_nos=91197\u0026forecast_origin_date=20260801060000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=3\u0026wbgt_nos=44132\u0026wbgt_nos=14163\u0026wbgt_nos=91197\u0026forecast_origin_date=20260801060000",
+                          "sha256":  "c23cac305b5eaae52c64554d75730306de53e6bdcf1fdddd6fec46671429710d",
+                          "original_metadata_sha256":  "7667ded455bd5a280373bed9c1491b9fe36059477f2c045970c7673903c63f0a",
+                          "size_bytes":  8290
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/forecast/2026/pilot/nanao-august-correction.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=1\u0026wbgt_nos=56146\u0026range_date_from=20260828000000\u0026range_date_to=20260829230000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=1\u0026wbgt_nos=56146\u0026range_date_from=20260828000000\u0026range_date_to=20260829230000",
+                          "sha256":  "6b8d31888ad2be2c1d3c4e3ef7861f44fc24b179fd6a175d682fd2b00d00e7cb",
+                          "original_metadata_sha256":  "3fc1fc8bb59ed53fa466b4f284fadc8cfc283057c41db64984072799415c2c9d",
+                          "size_bytes":  123041
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/forecast/2026/pilot/tokyo-august-range.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=1\u0026wbgt_nos=44132\u0026range_date_from=20260801000000\u0026range_date_to=20260801230000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=1\u0026wbgt_nos=44132\u0026range_date_from=20260801000000\u0026range_date_to=20260801230000",
+                          "sha256":  "0d056bfa32915784369ffea12260ab09106e12bff99f0ffe5e9803e080abfe57",
+                          "original_metadata_sha256":  "b8cdef3c641f3dc55d5e6fb756d67634b79d6009c91c1a5d914a52606f8e26b7",
+                          "size_bytes":  61541
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/forecast/2026/pilot/tokyo-july-correction.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=1\u0026wbgt_nos=44132\u0026range_date_from=20260720000000\u0026range_date_to=20260720230000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=1\u0026wbgt_nos=44132\u0026range_date_from=20260720000000\u0026range_date_to=20260720230000",
+                          "sha256":  "1994871556bfa7c27e6ba5796c35048dbfba9890144c2339fc47a6ce6032afec",
+                          "original_metadata_sha256":  "2970e3a3f2ef5939d2dae5f7084355a4299877db53f6b8d41ee5f380214f256d",
+                          "size_bytes":  45041
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/forecast/2026/pilot/tokyo-september-outage.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=1\u0026wbgt_nos=44132\u0026range_date_from=20260919000000\u0026range_date_to=20260921230000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=1\u0026wbgt_nos=44132\u0026range_date_from=20260919000000\u0026range_date_to=20260921230000",
+                          "sha256":  "8980e8f09f2572fbd27ac1df746596b505c95ac9fb8d2257df5142378ad9e747",
+                          "original_metadata_sha256":  "316ba06745090542037caf9ae247294672a54124de7dda4dd1c840c458190c3d",
+                          "size_bytes":  184542
+                      },
+                      {
+                          "relative_path":  "data/raw/moe/wbgt/forecast/2026/pilot/tokyo-september-redistribution.json",
+                          "requested_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=1\u0026wbgt_nos=44132\u0026range_date_from=20260909000000\u0026range_date_to=20260909230000",
+                          "effective_url":  "https://www.wbgt.env.go.jp/api/v1/getForecastData?location_type=1\u0026date_search_type=1\u0026wbgt_nos=44132\u0026range_date_from=20260909000000\u0026range_date_to=20260909230000",
+                          "sha256":  "9b77540639212596d4e8d508d649a7248fcc285aaaa5788a9316e90cfef25e60",
+                          "original_metadata_sha256":  "409a1834d78be0c992ac4cca544cc26ce8fba7735215d24c33a7309caf21ab42",
+                          "size_bytes":  61541
+                      }
+                  ]
+}

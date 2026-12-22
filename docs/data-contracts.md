@@ -121,28 +121,31 @@ and traceable to supporting evidence.
 
 ## 5. Common observation status
 
-Candidate canonical observation statuses:
-
 | Status | Meaning |
-| --- | --- |
-| OBSERVED | Valid observed value |
-| MISSING | Expected observation unavailable |
-| NOT_COLLECTED | Outside established collection coverage |
+|---|---|
+| `OBSERVED` | Valid directly reported value |
+| `RECONSTRUCTED` | Valid value derived under an authorized deterministic reconstruction policy |
+| `MISSING` | Expected observation unavailable |
+| `NOT_COLLECTED` | Outside established collection coverage |
 
-Invalid source records are handled through validation
-failure or quarantine rather than admitted as valid
-analytical observations.
+Invalid source records are handled through validation failure or quarantine rather than admitted as valid analytical observations.
 
 For a count observation:
 
-- OBSERVED requires a non-negative integer.
-- MISSING requires a null count.
-- NOT_COLLECTED requires a null count.
+- `OBSERVED` requires a non-negative integer.
+- `RECONSTRUCTED` requires a non-negative integer and documented reconstruction provenance.
+- `MISSING` requires a null canonical count.
+- `NOT_COLLECTED` requires a null canonical count.
 
-Source-specific quality flags must be retained where
-scientifically relevant.
+Reconstruction must not erase the absence of the original source value.
 
-The final status mapping depends on source inspection.
+A quality flag describing a supplementary classification failure does not necessarily invalidate the primary outcome.
+
+Observation status, value origin, validation findings and analytical eligibility represent distinct concepts.
+
+Consumers must explicitly identify which observation statuses are eligible for their intended use.
+
+The introduction of `RECONSTRUCTED` does not authorize reconstruction for every observation contract. Each applicable reconstruction policy must be separately established.
 
 ## 6. Contract registry
 
@@ -161,7 +164,11 @@ The final status mapping depends on source inspection.
 | DC-011 | Prediction Result |
 | DC-012 | Evaluation Result |
 
-All contracts initially have draft version 0.1.0.
+DC-004 and DC-005 have draft version 0.3.0.
+
+DC-003 and DC-009 have draft version 0.2.0.
+
+All other contracts retain draft version 0.1.0.
 
 Unless otherwise specified, observation keys are
 defined within an immutable dataset version.
@@ -297,8 +304,13 @@ within an immutable dataset version.
 | prefecture_code | Identifier | Required |
 | period_start | Date | Required |
 | period_end_exclusive | Date | Required |
+| source_transport_count | Integer | Nullable |
 | transport_count | Integer | Conditional |
 | observation_status | Enum | Required |
+| value_origin | Enum | Required |
+| reconstruction_rule_id | Identifier | Conditional |
+| quality_flags | List[Identifier] | Required |
+| source_record_reference | String | Conditional |
 | available_at | Timestamp | Nullable |
 | source_resource_id | Identifier | Required |
 | dataset_version_id | Identifier | Required |
@@ -316,7 +328,7 @@ within an immutable dataset version.
 ### Constraints
 
 - Observation periods must have positive duration.
-- Observed counts must be non-negative integers.
+- Reported and deterministically reconstructed counts must be non-negative integers.
 - Missing and uncollected counts must be null.
 - Duplicate canonical observation keys are invalid.
 - Reporting definitions must remain traceable.
@@ -340,12 +352,122 @@ Related invariants:
 - DI-011
 - DI-020
 
+### Source schema variability and supplementary classifications
+
+The physical representation of emergency transport observations may vary across source versions and collection periods.
+
+Historical FDMA workbooks exhibit three identified schema families containing 14, 21 or 22 statistical fields. The primary outcome fields are common to all three families.
+
+Source-specific parsers must identify the applicable schema from its normalized column names. Physical column positions and observation years must not be used as the sole basis for field identification.
+
+The canonical emergency transport contract describes the primary outcome independently of supplementary age, severity and place-of-occurrence classifications.
+
+An incomplete supplementary classification must not automatically invalidate an otherwise valid primary outcome.
+
+However, invalid or incomplete supplementary values must remain identifiable and must not be presented as validated counts.
+
+The normalized representation must distinguish the following situations:
+
+| Source condition | Normalized interpretation |
+|---|---|
+| Category absent from the source schema | Category not supplied |
+| Category present with a valid zero count | Observed zero |
+| Category present with an empty value | Missing category value |
+| Category present with an invalid value | Validation violation |
+| Category present with a positive integer count | Observed positive count |
+
+These distinctions apply to supplementary fields independently of the observation status assigned to the primary outcome.
+
+Category reconciliation is applicable when the classification is known to be exhaustive and all required component counts are available and valid.
+
+A reconciliation check that cannot be performed must be reported as unevaluated rather than successful.
+
+Source-specific exceptions must be explicitly identified in the validation report and must not weaken the canonical constraints applied to unrelated observations.
+
+See the [FDMA source investigation](data-sources/fdma.md) and its [source anomaly register](data-sources/fdma-source-anomalies.md) for the empirical basis of these requirements.
+
+### Value origin and deterministic reconstruction
+
+The source transport count and canonical transport count must remain distinguishable.
+
+The value origin enumeration contains:
+
+- `REPORTED`
+- `DETERMINISTICALLY_RECONSTRUCTED`
+- `UNAVAILABLE`
+
+For a directly reported observation:
+
+$$
+Y_{\mathrm{canonical}}=Y_{\mathrm{source}}
+$$
+
+For a deterministically reconstructed observation, the canonical value must satisfy the constraints established by an authorized reconstruction policy.
+
+| Observation status | Source count | Canonical count | Value origin |
+|---|---|---|---|
+| `OBSERVED` | Valid count | Same count | `REPORTED` |
+| `RECONSTRUCTED` | Null | Valid count | `DETERMINISTICALLY_RECONSTRUCTED` |
+| `MISSING` | Null | Null | `UNAVAILABLE` |
+| `NOT_COLLECTED` | Null | Null | `UNAVAILABLE` |
+
+A reconstructed observation requires a reconstruction rule identifier and a source record reference.
+
+A directly reported or unavailable observation must not carry a reconstruction rule identifier.
+
+The source resource and its original contents must remain accessible through the recorded lineage.
+
+Quality flags must preserve relevant source anomalies, including contradictory supplementary classifications.
+
+The earliest established availability time of a reconstructed value cannot precede the availability of any information required to derive that value.
+
+The initial authorized reconstruction scope is defined by FDMA-009 in the [FDMA data quality policy](data-sources/fdma-data-quality-policy.md).
+
+Related additional invariants:
+
+- DI-022
+- DI-023
+- DI-024
+
+### Statistical versions and information availability
+
+The same geographical and temporal observation key may occur in
+successive statistical dataset versions.
+
+Uniqueness constraints apply within the relevant dataset version.
+
+The `available_at` field must refer to the specific statistical
+representation retained by that version.
+
+Availability must not be inherited automatically from an earlier
+statistical version or from the corresponding observation date.
+
+Similarly, the availability of an aggregated observation does not
+establish the availability of its constituent observations.
+
+In particular, the publication of a weekly prefectural count or a
+daily national count does not establish the availability of daily
+prefectural counts.
+
+Where historical availability cannot be established, `available_at`
+must remain null unless a documented conservative availability bound
+can be established.
+
+Such observations must not contribute to operational predictive
+inputs before their established availability time.
+
+Successive statistical representations must remain distinguishable
+through their source resource references and immutable dataset
+versions.
+
+
 ## 10. DC-004: Weather Station Reference
 
 ### Purpose
 
-Identify meteorological measurement locations and
-their geographical metadata.
+Identify meteorological measurement locations,
+their historical metadata and their documented
+measurement capabilities.
 
 ### Granularity
 
@@ -357,19 +479,28 @@ One record per station metadata version.
 | --- | --- | --- |
 | station_id | Identifier | Required |
 | station_version_id | Identifier | Required |
+| station_network | Identifier | Required |
+| source_station_id | Identifier | Required |
 | station_name | String | Required |
 | latitude | Float | Required |
 | longitude | Float | Required |
 | elevation_m | Float | Nullable |
+| source_region_label | String | Nullable |
 | prefecture_code | Identifier | Nullable |
+| measurement_capabilities | Object | Required |
 | valid_from | Date | Nullable |
 | valid_to_exclusive | Date | Nullable |
+| available_at | Timestamp | Nullable |
 | source_resource_id | Identifier | Required |
 
 ### Primary key
 
     station_id
     station_version_id
+
+### Foreign key
+
+    prefecture_code -> DC-002.prefecture_code
 
 ### Constraints
 
@@ -381,8 +512,44 @@ $$
 -180 \leq longitude \leq 180
 $$
 
+When both temporal bounds are established:
+
+$$
+valid\_from < valid\_to\_exclusive
+$$
+
 Station identity must remain distinguishable from
 historical station metadata.
+
+Station identity is defined within an explicitly
+identified measurement network.
+
+The original station identifier must be preserved,
+including significant leading zeros.
+
+Identifiers belonging to different networks must
+not be considered equivalent without documented
+evidence of correspondence.
+
+A correspondence established between two source
+identifier systems is restricted to the reference
+versions for which it has been validated.
+
+Station metadata changes must not overwrite
+previously established historical versions.
+
+Historical gaps and overlapping validity intervals
+must remain identifiable.
+
+Missing temporal bounds must not be interpreted
+as evidence of unrestricted historical validity.
+
+An observation may be associated with a station
+version only when the available evidence establishes
+that the version applies to its observation period.
+
+Ambiguous temporal assignments must not be resolved
+by arbitrary record selection.
 
 Station relocation, metadata changes and measurement
 coverage must be considered where relevant.
@@ -390,8 +557,106 @@ coverage must be considered where relevant.
 Station-to-prefecture mapping must be documented
 and valid for the observation period.
 
+The original geographical designation must remain
+recoverable independently of the assigned prefecture.
+
+A meteorological region label must not be assumed
+to identify a prefecture.
+
 Administrative membership does not establish
 meteorological representativeness.
+
+### Interpretation of geographical metadata
+
+Source coordinates and elevations may require conversion before
+they can be represented in canonical geographical units.
+
+The conversion must be supported by an established interpretation
+of the source representation.
+
+A numerical value does not establish its own unit of measurement.
+An elevation whose source scale cannot be established must therefore
+remain null in the canonical metre-based representation.
+
+The original value and the reason why its conversion could not
+be established must remain recoverable through source provenance
+and validation findings.
+
+A station-to-prefecture assignment must retain the evidence
+supporting the geographical correspondence and its historical
+applicability.
+
+An unresolved prefecture assignment must remain distinguishable
+from a station whose location is established to lie outside
+the supported geographical domain.
+
+### Measurement capabilities
+
+Measurement capabilities are represented separately
+for each meteorological element.
+
+The following states are distinguished:
+
+| State | Meaning |
+| --- | --- |
+| `SUPPORTED` | Measurement capability established by source evidence |
+| `NOT_SUPPORTED` | Absence of capability established by source evidence |
+| `UNKNOWN` | Measurement capability not established |
+
+An element absent from the capability description
+must be treated as unknown.
+
+A documented measurement capability establishes
+that a station can measure a meteorological element.
+It does not establish that a valid measurement
+exists for every observation period.
+
+Conversely, an incomplete capability description
+does not establish the absence of historical
+meteorological observations.
+
+Changes in measurement capability must remain
+associated with the applicable station metadata
+version.
+
+### Information availability
+
+The validity of station metadata and the
+availability of that information are distinct.
+
+A historical reference acquired after an observation
+period may document conditions that applied during
+that period without establishing when those
+conditions became known to an external user.
+
+The acquisition date of a reference resource must
+not be substituted for an unknown historical
+availability date.
+
+Station metadata used in operational forecast
+experiments must satisfy the applicable
+point-in-time integrity requirements.
+
+### Source provenance
+
+The original station identifier, reference resource
+and applicable metadata version must remain
+recoverable.
+
+Where identifier reconciliation, geographical
+assignment or capability interpretation requires
+additional reference resources, those resources
+and transformation rules must remain recoverable
+through dataset lineage.
+
+Related invariants:
+
+- DI-008
+- DI-013
+- DI-025
+- DI-026
+- DI-027
+
 
 ## 11. DC-005: Weather Observation
 
@@ -466,12 +731,122 @@ Station-level measurements must not be treated as
 prefecture-level observations without an explicit
 aggregation procedure.
 
+The referenced station metadata version must be
+applicable to the observation period.
+
+A station identifier alone is insufficient to
+establish the historical location, instrumentation
+or measurement conditions of an observation.
+
+Where an observation period intersects multiple
+station metadata versions, a canonical observation
+must not be assigned to an arbitrary version.
+
+The observation requires a documented resolution,
+a compatible subdivision of the observation period
+or exclusion from the applicable canonical dataset.
+
+Derived aggregates combining multiple station
+versions require an explicit aggregation policy
+and supporting lineage.
+
+A documented measurement capability must not be
+used as a substitute for an actual measurement.
+
+An unknown measurement capability must remain
+distinguishable from an established absence of
+capability.
+
+Contradictions between reported measurements and
+documented station capabilities must remain
+identifiable through validation findings.
+
+A change in station metadata does not necessarily
+imply a statistical discontinuity in every
+meteorological element.
+
+Conversely, an unchanged station identifier does
+not establish the statistical continuity of its
+measurement series.
+
+Documented discontinuities must be assessed for
+the affected meteorological elements and retained
+through observation quality information or
+dataset lineage.
+
+### Element-specific measurement quality
+
+Measurement quality must be represented independently for each
+meteorological element.
+
+A daily observation may contain measurements with different
+source quality classifications.
+
+The quality information associated with a measurement must
+preserve its original source classification and the applicable
+interpretation rules.
+
+Where the source provides statistical homogeneity information,
+its original representation and applicable scope must also
+remain recoverable.
+
+Homogeneity identifiers must not be interpreted independently
+of the source resource, station and meteorological element
+to which they refer.
+
+### Measurement preservation and analytical eligibility
+
+The preservation of a reported measurement and its selection
+for scientific analysis are distinct operations.
+
+A numerical measurement may be retained in the normalised
+representation while remaining ineligible for a particular
+analytical purpose.
+
+Conversely, an unavailable measurement must not acquire a
+numerical value merely to satisfy the expected feature schema.
+
+Analytical eligibility must be established through an explicit
+and reproducible quality policy.
+
+Different analytical policies may produce different observation
+subsets from the same preserved source measurements.
+
+Where an analysis requires several meteorological elements
+simultaneously, eligibility must be assessed for the complete
+required feature vector.
+
+The exclusion of one measurement from such a vector does not
+establish the invalidity of the remaining measurements.
+
+Source quality classifications must not be replaced by the
+resulting analytical eligibility decisions.
+
+### Historical information availability
+
+The timestamp associated with the download of a historical
+observation resource does not establish the original
+publication time of the measurements it contains.
+
+Where historical observation availability cannot be established,
+the corresponding available_at value must remain null.
+
+Retrospective observation availability does not establish
+eligibility for an operational forecasting experiment.
+
+
 Related invariants:
 
 - DI-005
 - DI-015
 - DI-016
 - DI-020
+- DI-024
+- DI-026
+- DI-027
+- DI-028
+- DI-029
+- DI-030
 
 ## 12. DC-006: Demographic Profile
 
@@ -710,6 +1085,8 @@ dataset version and information context.
 | population_total | Integer | Required |
 | transport_count | Integer | Conditional |
 | target_status | Enum | Conditional |
+| target_value_origin | Enum | Conditional |
+| target_quality_flags | List[Identifier] | Conditional |
 | information_cutoff | Timestamp | Conditional |
 | dataset_version_id | Identifier | Required |
 
@@ -764,13 +1141,16 @@ Candidate roles:
 - TEST
 - INFERENCE
 
-Training and evaluation datasets require admissible
-observed targets.
+Training and evaluation datasets require eligible
+canonical target counts.
 
-Inference datasets must not require future observed
+Eligibility must account for observation status,
+value origin and applicable quality findings.
+
+Inference datasets must not require future
 target values.
 
-Observed outcomes used for evaluation must remain
+Outcome labels used for evaluation must remain
 separate from prediction input construction.
 
 Retrospective and operational feature contexts must
@@ -797,17 +1177,68 @@ Related requirements:
 
 ### Feature and target isolation
 
-Model input schemas must explicitly exclude the target
-column and any inadmissible target-derived information.
+Model input schemas must explicitly exclude the target column and
+any inadmissible target-derived information.
 
-Inference interfaces must receive feature representations
-without access to future observed outcomes.
+Inference interfaces must receive feature representations without
+access to future observed outcomes.
 
-Evaluation targets must be associated with generated
-predictions only within the evaluation workflow.
+Evaluation targets must be associated with generated predictions
+only within the evaluation workflow.
 
-Admissible lagged outcome features require separate
-point-in-time availability verification.
+Admissible lagged outcome features require separate point-in-time
+availability verification.
+
+For a feature derived from multiple observations, sufficient lineage
+must be retained to identify every contributing statistical version.
+
+Let $E_f$ denote the set of information items required to compute
+feature $f$.
+
+The information availability of that feature must satisfy:
+
+$$
+a(f)\geq\max_{x\in E_f}a(x)
+$$
+
+Any additional processing or publication delay must also be
+considered where relevant.
+
+If the availability of a contributing information item cannot be
+established, the resulting feature must not be treated as
+historically available without further evidence.
+
+The initial operational analytical dataset excludes daily
+autoregressive FDMA variables and recent transport moving averages
+whose historical availability has not been demonstrated.
+
+### Target provenance and eligibility
+
+Analytical datasets containing outcome labels must preserve the observation status, value origin and relevant quality flags established by DC-003.
+
+The source observation and any applicable reconstruction rule must remain recoverable through dataset lineage.
+
+The scientific evaluation protocol must explicitly establish whether reconstructed observations and observations carrying reconciliation warnings are eligible for training or evaluation.
+
+For inference records without an available target, target provenance fields must remain absent or null according to the declared dataset schema.
+
+Outcome provenance and contemporaneous outcome classifications must not be used as predictors of the same future outcome.
+
+The statistical version associated with each reference target must
+remain recoverable through dataset lineage.
+
+When historical model training is simulated, training targets must
+satisfy the applicable training information cutoff.
+
+Reference targets used for subsequent predictive evaluation may
+originate from a statistical version published after forecast
+issuance.
+
+The use of an observation as an evaluation target does not establish
+its eligibility as a historical predictive input.
+
+The selected reference target version must remain fixed within a
+comparative evaluation.
 
 ## 16. DC-010: Dataset Version Manifest
 
@@ -1192,6 +1623,35 @@ rejection from explicitly authorised row quarantine.
 Quarantined observations must remain traceable to
 their source resources and rejection reasons.
 
+### 21.6 Independent validation dimensions
+
+Source validation must distinguish the physical structure of a resource from the statistical validity of its observations.
+
+The following validation dimensions are evaluated independently.
+
+| Dimension | Responsibility |
+|---|---|
+| Physical structure | Resource readability, worksheets, headers and unnamed cells |
+| Schema compatibility | Recognition of required and supplementary source fields |
+| Observation identity | Valid geographical identifiers and observation periods |
+| Primary outcome | Validity of the reported transport count |
+| Supplementary classifications | Validity and reconciliation of available category counts |
+| Coverage | Completeness and uniqueness within the expected observation domain |
+| External reconciliation | Agreement with independently documented reference totals |
+| Provenance | Resource identity, lineage and applicable exceptions |
+
+Each applicable validation check must distinguish success, failure and non-evaluation.
+
+Successful schema identification must not be interpreted as successful observation validation.
+
+Likewise, equality between an expected observation count and the physical row count of a worksheet must not be interpreted as proof of coverage.
+
+Coverage is established by comparing observed keys with the explicitly defined expected geographical and temporal domain.
+
+Where this domain cannot be established, completeness must be reported as undetermined.
+
+An exception recognized during schema profiling does not automatically authorize exclusion or transformation of data during subsequent processing. The relevant processing stage must enforce the same documented conditions or establish a separately justified treatment.
+
 ## 22. Validation report contract
 
 Each validation report should record:
@@ -1214,6 +1674,26 @@ with the implemented contract rules.
 It does not establish the absence of all possible
 scientific or reporting biases.
 
+### Validation dimension results
+
+In addition to the overall acceptance status, validation reports must retain the results of individual validation dimensions.
+
+Each evaluated rule must identify its scope and execution outcome.
+
+| Outcome | Meaning |
+|---|---|
+| `PASS` | The applicable constraint was evaluated and satisfied |
+| `FAIL` | The applicable constraint was evaluated and violated |
+| `NOT_EVALUATED` | The constraint could not be evaluated or was not applicable |
+
+A non-evaluated constraint must include the reason for its non-evaluation.
+
+Rule outcomes remain distinct from validation severities. A rule result describes the outcome of an individual check, whereas its severity determines the consequences of a detected issue.
+
+Recognized source exceptions must retain their documented identifiers, applicable resource fingerprints and affected source locations.
+
+Acceptance of a primary outcome does not establish acceptance of its supplementary statistical classifications.
+
 ## 23. Missing-value and imputation policies
 
 Missing values must remain distinguishable from:
@@ -1223,7 +1703,15 @@ Missing values must remain distinguishable from:
 - Uncollected periods.
 - Unavailable forecast inputs.
 
-Target counts must not be imputed by default.
+Statistical imputation of target counts is not authorized by default.
+
+Deterministic reconstruction is a distinct operation. It is permitted only when an explicit, source-specific policy establishes the constraints, supporting information, resource scope and resulting provenance.
+
+A reconstructed target must not be presented as a directly reported observation.
+
+Missing observation keys must not be assigned zero counts solely because the corresponding source records are absent.
+
+The inclusion of reconstructed outcomes in analytical datasets must follow an explicit scientific eligibility policy.
 
 Feature imputation requires:
 
@@ -1256,6 +1744,66 @@ even when physical field types remain unchanged.
 
 Dataset version and schema version represent
 different concepts and must remain distinguishable.
+
+### FDMA historical investigation revision
+
+The draft versions of DC-003 and DC-009 are advanced to 0.2.0
+to introduce explicit target provenance and deterministic
+reconstruction semantics.
+
+These contracts remain preliminary and have not yet been
+implemented in the production data pipeline.
+
+All other contract versions remain unchanged.
+
+### JMA historical reference investigation revision
+
+The draft versions of DC-004 and DC-005 are advanced
+from 0.1.0 to 0.2.0 following the historical
+meteorological reference investigation.
+
+The revised contracts distinguish station identity,
+historical station metadata, documented measurement
+capability and actual meteorological observations.
+
+They also introduce explicit requirements concerning
+temporal association, geographical correspondence
+and the preservation of element-specific statistical
+discontinuities.
+
+The revision reflects the properties of the inspected
+JMA reference resources rather than assumptions about
+the final meteorological observation network.
+
+### JMA meteorological observation pilot revision
+
+The draft versions of DC-004 and DC-005 are advanced
+from 0.2.0 to 0.3.0 following the examination of
+three original daily meteorological observation exports.
+
+The physical field definitions remain unchanged.
+
+DC-004 introduces additional requirements concerning
+the interpretation of geographical metadata and the
+evidence supporting historical prefecture assignments.
+
+DC-005 refines the representation of element-specific
+measurement quality, statistical homogeneity and
+analytical eligibility.
+
+The preservation of a reported measurement and the
+decision to use it in a scientific analysis are
+explicitly distinguished.
+
+These revisions concern draft contracts that have
+not yet been implemented in the production data
+pipeline.
+
+Compatibility with future production consumers must
+be assessed independently of the absence of physical
+schema modifications.
+
+All other contract versions remain unchanged.
 
 ## 25. Verification strategy
 
@@ -1295,11 +1843,15 @@ are implementation decisions.
 
 ## 27. Open contract questions
 
-- What is the actual FDMA historical file structure?
-- Which temporal and geographical resolutions exist?
-- Which source reporting categories must be retained?
-- Which administrative coding scheme is appropriate?
-- Which source-specific missing-value conventions exist?
+- Which historical FDMA observations satisfy the identified source schemas
+  and canonical observation constraints?
+- Which collection periods provide complete daily prefecture-level coverage?
+- Which supplementary reporting categories remain semantically comparable
+  across historical source versions?
+- Are the identified prefecture codes and administrative boundaries
+  historically compatible with the other institutional sources?
+- Which source-specific missing-value conventions can be established,
+  particularly for the incomplete historical panels and the 2026 age counts?
 - Which station metadata histories are accessible?
 - How are WBGT measurement locations identified?
 - Which demographic definitions are compatible?
