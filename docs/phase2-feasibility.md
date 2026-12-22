@@ -83,7 +83,7 @@ development phase.
 
 ## 4. Local engineering evidence
 
-The final local audit was performed on the Windows development machine
+The original Phase 2 local audit was performed on the Windows development machine
 at Git commit `45c15f58fabbf21ca629f8eeda1d62658c6170fb` using Python
 3.13.17. It verified the joint-support report and its 24 input
 fingerprints and preserved nine institutional terms snapshots.
@@ -129,6 +129,47 @@ evidence of the local run; they are not a claim that the final pull
 request has passed its remote CI checks. The standalone audit scripts
 are version-controlled under [research replay](../scripts/research/replay/README.md).
 A repeated audit measures the current environment, not the historical timings.
+
+### Review remediation and verification
+
+The original audit above is a historical observation and is retained
+unchanged. A subsequent local engineering review addressed the
+reproducibility of the exploratory probes, strict JSON parsing and
+metadata fingerprints for MOE, explicit static typing and test coverage
+scope, preservation of FDMA audit reports, package import behaviour and
+development instructions.
+
+The historical GRIB and packing probes reproduced the parsed reports;
+the joint-support report was reproduced with its original fingerprint.
+The strict MOE replay reproduced both original pilot reports byte for byte.
+The later FDMA replay reproduced the successful historical audit without
+rewriting it. The review retained all 390 local raw and artifact
+fingerprints during the strict MOE and final FDMA checks.
+
+The C12c local validation on Windows and Python 3.13.17 recorded:
+
+| Check | Observed result |
+|---|---|
+| Dependency consistency, Ruff lint and formatting | Passed |
+| Strict Mypy | No issues in 81 source files |
+| Pytest | 584 tests and 26 subtests passed |
+| Pytest with coverage | 11.59 seconds |
+| Combined instruction and branch coverage | 52% |
+| Original local evidence after FDMA replay | All 390 fingerprints unchanged |
+
+The coverage report includes historical research scripts, including
+standalone probes whose empirical executions are not captured by that
+test invocation. It does not measure scientific validity, nor does it
+remove the need for automated tests of unexercised paths. No minimum
+coverage threshold has been accepted for future production components.
+The static type-checking exclusions are recorded in
+[CONTRIBUTING.md](../CONTRIBUTING.md).
+
+The recorded [Windows dependency inventory](../constraints/research-windows-py313.txt)
+is a snapshot of installed distribution versions, not a fully locked or
+cross-platform environment. The isolated GRIB replay has its own decoder
+requirements. These findings do not establish model fitting cost or
+operational resource requirements.
 
 ## 5. Conditions of Phase 3
 
@@ -180,9 +221,10 @@ verified engineering observations and the unresolved limitations.
 It must not claim predictive accuracy, readiness for healthcare
 resource allocation or institutional endorsement.
 
-The Phase 2 branch is ready for final pull-request review after the
-documentation patch and checks succeed. Acceptance into the main branch
-requires successful applicable CI and review. Further development of
+The investigation and local review-remediation evidence support conditional
+progression to the retrospective path. Integration of the remediation
+branch still requires applicable remote CI and final review; local evidence
+does not substitute for either. Further development of
 the retrospective path is conditional on the dataset and evaluation
 gates above. The independent pre-publication assessment is separate
 from this internal feasibility decision.
