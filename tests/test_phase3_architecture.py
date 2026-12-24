@@ -6,7 +6,11 @@ from pathlib import Path
 
 def test_first_slice_dependency_boundaries() -> None:
     package = Path(__file__).resolve().parents[1] / "src" / "japan_heatshield"
-    for layer, allowed in (("domain", {"domain"}), ("scientific", {"domain", "scientific"})):
+    for layer, allowed in (
+        ("domain", {"domain"}),
+        ("scientific", {"domain", "scientific"}),
+        ("infrastructure", {"domain", "scientific", "application", "infrastructure"}),
+    ):
         for path in (package / layer).rglob("*.py"):
             for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
                 if isinstance(node, ast.Import):
