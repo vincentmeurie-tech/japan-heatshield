@@ -4,10 +4,16 @@ from calendar import monthrange
 from collections import Counter
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
-from datetime import date, datetime, time
+from datetime import date
 from enum import StrEnum
-from typing import TypeGuard
-from unicodedata import normalize
+
+from japan_heatshield.domain.source_values import is_valid_count as is_valid_count
+from japan_heatshield.domain.source_values import (
+    normalize_observation_date as normalize_observation_date,
+)
+from japan_heatshield.domain.source_values import (
+    normalize_prefecture_code as normalize_prefecture_code,
+)
 
 type ObservationKey = tuple[int, date]
 
@@ -63,40 +69,6 @@ class CoverageResult:
     def is_complete(self) -> bool:
         """Check exact domain coverage and uniqueness, not count validity."""
         return not (self.missing_keys or self.unexpected_keys or self.duplicate_keys)
-
-
-def is_valid_count(value: object) -> TypeGuard[int]:
-    """Accept only non-negative integers, excluding booleans."""
-    return type(value) is int and value >= 0
-
-
-def normalize_prefecture_code(value: object) -> int:
-    """Normalize documented identifier representations without coercing floats."""
-    if type(value) is int:
-        code = value
-    elif isinstance(value, str):
-        text = normalize("NFKC", value).strip()
-        if not text.isascii() or not text.isdecimal():
-            raise ValueError(f"Invalid prefecture code: {value!r}")
-        code = int(text)
-    else:
-        raise ValueError(f"Invalid prefecture code: {value!r}")
-
-    if not 1 <= code <= 47:
-        raise ValueError(f"Prefecture code outside reference domain: {code}")
-
-    return code
-
-
-def normalize_observation_date(value: object) -> date:
-    """Accept dates and naive midnight datetimes from the source."""
-    if isinstance(value, datetime):
-        if value.tzinfo is not None or value.time() != time.min:
-            raise ValueError(f"Invalid observation datetime: {value!r}")
-        return value.date()
-    if type(value) is date:
-        return value
-    raise ValueError(f"Invalid observation date: {value!r}")
 
 
 def expected_monthly_keys(
